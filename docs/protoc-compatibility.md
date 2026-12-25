@@ -1,4 +1,4 @@
-<!-- agent-updated: 2026-12-25T14:55:21Z -->
+<!-- agent-updated: 2026-12-25T15:35:31Z -->
 # Compatibility with protoc
 
 `protoc-rs` is meant to replace the official `protoc` 37.1 (runtime version
@@ -29,7 +29,6 @@ These flags do not exist in `protoc`:
 | Flag | Output |
 |---|---|
 | `--prost_out` | Rust types for `prost` |
-| `--runtime_out` | Rust types for `protoc-rs-runtime`; `--runtime_opt=json` adds the JSON format of Protobuf |
 | `--ts_out`, `--nodejs_out` | TypeScript interfaces |
 | `--dataclass_out` | Python dataclasses |
 
@@ -41,7 +40,10 @@ Some names have changed because `protoc` uses them for something else:
 |---|---|
 | `--rust_out` | `--prost_out` |
 | `--python_out` | `--dataclass_out` |
-| `--runtime_out_json` | `--runtime_opt=json` |
+
+`--runtime_out` and the crates `protoc-rs-runtime` and `protoc-rs-wkt` have been
+removed. Use [buffa](https://github.com/anthropics/buffa), which is pure Rust too,
+or another library of the list in the [README](../README.md#rust-code).
 
 As with `protoc`, the output directory must exist.
 
@@ -65,6 +67,10 @@ As with `protoc`, the output directory must exist.
    C++ code: all 6,461 pass, as with the official library. 1,753 of them use the
    compiler, the others test the C++ runtime. See [cpp-api.md](cpp-api.md).
 
+5. **Rust libraries**: `compiler/tests/rust_libraries_test.rs` uses the program in
+   place of `protoc` for `buffa-build`, `prost-build` and `google-protobuf`, and
+   reads with each library what another one has written.
+
 Results of the last comparison with the released `protoc` 37.1:
 
 - 478 `.proto` files of the upstream repository and 18,691 files from about 150
@@ -86,8 +92,8 @@ Files on which `protoc` itself crashes cannot be compared. With the Rust
 generator this is common: `protoc` crashes if an imported file is not generated in
 the same call and has no entry in `crate_mapping`.
 
-The generated code was compared as text. It was not compiled or run here: code
-that is identical to the output of `protoc` also behaves the same.
+Apart from the Rust test above, the generated code was compared as text and not
+compiled or run: code that is identical to the output of `protoc` also behaves the same.
 
 ## Known differences
 

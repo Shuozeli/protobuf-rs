@@ -603,13 +603,6 @@ impl DescriptorPool {
             && message.containing_type == scope
     }
 
-    /// Name of an enum value in JSON if it is set with the option
-    /// `(pb.enumvalue.json).string`.
-    pub fn json_name_of(&self, value: EnumValueId) -> Option<String> {
-        let options = self[value].settings.options.as_ref()?;
-        builtin::enum_value_json(&options.unknown_fields)?.string
-    }
-
     /// An enum of a closed type, or any enum used by a file that treats enums
     /// as closed.
     pub fn is_enum_field_closed(&self, field: FieldId) -> bool {

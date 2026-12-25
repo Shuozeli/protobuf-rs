@@ -1,0 +1,19 @@
+[package]
+name = "rust-libraries"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+buffa = "0.10"
+buffa-types = "0.10"
+prost = "0.14"
+prost-types = "0.14"
+# Generated code only works with the runtime of the same release.
+protobuf = { package = "google-protobuf", version = "=0.37.1" }
+
+[build-dependencies]
+buffa-build = "0.10"
+prost-build = "0.14"
+
+[workspace]

@@ -1,6 +1,6 @@
 # protobuf-rs
 
-A pure Rust implementation of the [Protocol Buffers](https://protobuf.dev/) compiler and runtime.
+A pure Rust implementation of the [Protocol Buffers](https://protobuf.dev/) compiler.
 
 `protoc-rs` is a drop-in replacement for the official `protoc` 37.1: the same flags, the same messages and the same output, byte for byte, without `protoc` or any C++ code. The C++ tests of protobuf 37.1 pass with it, see [docs/cpp-api.md](docs/cpp-api.md).
 
@@ -15,19 +15,6 @@ A pure Rust implementation of the [Protocol Buffers](https://protobuf.dev/) comp
 See [docs/protoc-compatibility.md](docs/protoc-compatibility.md) for the results of the comparison and the known differences.
 
 The program also has generators that `protoc` does not have:
-
-**Runtime Backend** (`--runtime_out`)
-- Own wire format encode/decode (no prost dependency)
-- Zero-copy view types (`FooView<'a>`) -- 2.2x faster decode by borrowing from wire buffer
-- Type-safe enums (`EnumValue<E>` with `Known`/`Unknown` preservation)
-- Ergonomic message fields (`MessageField<T>` with static default deref)
-- Unknown field preservation for round-trip fidelity
-- Two-pass O(n) serialization via `CachedSize`
-- The JSON format of Protobuf, also for serde (optional `json` feature)
-- `no_std + alloc` support
-- Deterministic map encoding (`BTreeMap`)
-- Extension field typed accessors
-- Passes the official conformance tests for the binary and JSON formats, but for one; see [Limits](#limits-of-the-runtime-backend)
 
 **Prost Backend** (`--prost_out`)
 - Generates `prost`-compatible Rust structs with derive macros
@@ -53,12 +40,9 @@ The program also has generators that `protoc` does not have:
 | `generators/*` | The generators of `protoc`, one crate per language |
 | `cpp-api` | The C++ library API of `protoc` on top of this compiler, to run the C++ tests of protobuf |
 | `codegen` | The generators that `protoc` does not have |
-| `runtime` | Wire format, `Message` trait, views, JSON, extensions |
-| `wkt` | Pre-generated well-known types for the runtime backend |
 | `annotator` | Binary walker with byte-level annotation |
 | `proto-gen` | Random `.proto` schema and binary data generator |
 | `conformance` | Tests with real-world `.proto` files |
-| `conformance-testee` | Runs the official conformance tests of Protobuf on the runtime backend |
 | `test-utils` | Shared test helpers |
 | `wasm-api` | WASM bindings for browser-based compilation |
 
@@ -81,7 +65,6 @@ protoc-rs -I src --java_out=lite:out --kotlin_out=lite:out file.proto
 protoc-rs -I src --plugin=protoc-gen-go=path/to/protoc-gen-go --go_out=out file.proto
 
 # Generators that protoc does not have
-protoc-rs -I src --runtime_out=out --runtime_opt=json file.proto
 protoc-rs -I src --prost_out=out file.proto
 protoc-rs -I src --ts_out=out file.proto
 protoc-rs -I src --dataclass_out=out file.proto
@@ -93,7 +76,6 @@ The output directory must exist, as with `protoc`.
 
 | Flag | Output | Runtime dependency | Notes |
 |------|--------|--------------------|-------|
-| `--runtime_out=DIR` | `package.rs` | `protoc-rs-runtime` | Rust types with wire encode/decode, owned and zero-copy views; `--runtime_opt=json` adds the JSON format of Protobuf |
 | `--prost_out=DIR` | `package.rs` | `prost` | Prost-compatible Rust structs and enums |
 | `--ts_out=DIR`, `--nodejs_out=DIR` | `package.ts` | none | TypeScript interfaces, enums, oneof unions, maps |
 | `--dataclass_out=DIR` | `package.py` | Python standard library | `dataclass(slots=True)` models and `IntEnum` enums |
@@ -102,102 +84,23 @@ For `.proto` files without a package, the output name is derived from the path. 
 
 The TypeScript and dataclass generators write types only, without code to read or write Protobuf data. Use `--python_out` for the official Python code.
 
-## Using the Runtime Backend
+## Rust Code
 
-### Generated code example
+This project has no Protobuf library for Rust of its own. The program works in place of `protoc` with these:
 
-For a proto message:
-```protobuf
-message Person {
-    string name = 1;
-    int32 id = 2;
-    repeated string tags = 3;
-}
-```
+| Library | How to use it | C code |
+|---|---|---|
+| [buffa](https://github.com/anthropics/buffa) | `buffa-build` in `build.rs`, or the plugin `protoc-gen-buffa` | none |
+| [prost](https://github.com/tokio-rs/prost) | `prost-build` in `build.rs`, or `--prost_out` | none |
+| [google-protobuf](https://crates.io/crates/google-protobuf) 0.37.1 | `--rust_out` with `--rust_opt=experimental-codegen=enabled,kernel=upb` | upb |
 
-The runtime generates both owned and zero-copy view types:
-
-```rust
-// Owned type -- full encode/decode/modify support
-let mut msg = Person::default();
-msg.name = "Alice".to_string();
-msg.id = 42;
-
-let bytes = protoc_rs_runtime::encode(&msg);
-let decoded: Person = protoc_rs_runtime::decode(&bytes).unwrap();
-
-// View type -- zero-copy, borrows from wire buffer
-let view: PersonView = protoc_rs_runtime::decode_view(&bytes).unwrap();
-assert_eq!(view.name, "Alice"); // &str pointing into `bytes`
-
-// Convert view to owned when needed
-let owned: Person = view.into();
-```
-
-### Modules
-
-Put the generated files into modules like their packages: the code of `a.b` finds the types of `a.c` in `super::c`. `protoc-rs-wkt` has the module `google` with the well-known types.
-
-```rust
-pub mod shop {
-    #[path = "shop.v1.rs"]
-    pub mod v1;
-}
-pub use protoc_rs_wkt::google;
-```
-
-Code for a `service` needs the crate `async-trait`. The view of a message `Role` is `RoleView`, or `RoleBorrowedView` if the schema has a type `RoleView` in the same place.
-
-### Presence, defaults and extensions
-
-- Fields that know whether they are set are `Option<T>`, `required` ones too. `decode` gives an error with the paths of missing `required` fields, unless `DecodeOptions::allow_partial` is set. `encode` does not check them; use `check_initialized`.
-- A field `port` with a default in the schema has a method `port_or_default()`.
-- An extension is a static such as `MY_EXTENSION`, with `get` and `set` for the unknown fields of a message.
-
-### JSON
-
-With `--runtime_opt=json` the messages have the JSON format of Protobuf, for `protoc_rs_runtime::json` and for serde. `--runtime_opt=json=NAME` puts that code behind the Cargo feature `NAME`. `google.protobuf.Any` needs a `TypeRegistry`, which the generated function `register_types` of each package fills.
-
-```rust
-let text = protoc_rs_runtime::json::to_string(&msg).unwrap();
-let read: Person = protoc_rs_runtime::json::from_str(&text).unwrap();
-```
-
-### Official conformance tests
-
-The runtime passes 5821 of the 5822 binary and JSON tests of Protobuf 37.1, the recommended ones included, for proto2, proto3 and all editions. The answers are recorded in `testdata/conformance/cases.bin` and `cargo test` checks them again. To run the official program:
+`buffa-build` and `prost-build` run the program in the environment variable `PROTOC`:
 
 ```bash
-conformance-testee/run.sh path/to/conformance_test_runner
+PROTOC=$(which protoc-rs) cargo build
 ```
 
-### Limits of the runtime backend
-
-- There is no text format. The official suite skips its 909 tests for it.
-- The content of extensions is only checked when they are read. This is the one test that fails, and it also means that missing `required` fields in extensions are not reported.
-- Strings that are not UTF-8 are an error in proto2 too, where the official libraries accept them.
-- Views do not keep unknown fields.
-
-## Performance
-
-Benchmarks on a message with string, int, float, repeated, and bytes fields (~350 bytes encoded):
-
-| Operation | Time |
-|---|---|
-| varint decode (1 byte) | 1.6 ns |
-| varint decode (10 bytes) | 7.5 ns |
-| message encode | 77 ns |
-| message decode (owned) | 184 ns |
-| **message decode (view)** | **83 ns** (2.2x faster) |
-| compute_size | 12 ns |
-
-Run benchmarks: `cargo bench -p protoc-rs-runtime`
-
-## Architecture
-
-See [docs/runtime-architecture.md](docs/runtime-architecture.md) for the full crate map, module breakdown, and design decisions.
-
-See [docs/runtime-roadmap.md](docs/runtime-roadmap.md) for implementation history and future work.
+With buffa or prost, no C or C++ code is needed from the `.proto` file to the program. A project that uses all three is in [testdata/rust_libraries](testdata/rust_libraries).
 
 ## License
 

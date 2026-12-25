@@ -4,7 +4,7 @@ use crate::feature_extensions::FeatureExtensions;
 use protoc_rs_analyzer::pool::FileId;
 use protoc_rs_analyzer::problem::{FileDatabase, Problem};
 use protoc_rs_analyzer::{features, BuildConfig, PoolBuilder, Severity};
-use protoc_rs_codegen::{CodeGenError, RuntimeCodeGenOptions};
+use protoc_rs_codegen::CodeGenError;
 use protoc_rs_generator::{Generate, Request};
 use protoc_rs_schema::plugin::{
     CodeGeneratorRequest, CodeGeneratorResponse, GeneratedFile, FEATURE_PROTO3_OPTIONAL,
@@ -42,7 +42,6 @@ pub(crate) enum Backend {
     /// A generator that `protoc` has too.
     Official(Generate),
     Prost,
-    Runtime,
     TypeScript,
     PythonDataclass,
     Custom(GenerateCustom),
@@ -186,12 +185,6 @@ pub(crate) fn built_in_generators() -> Vec<Generator> {
             Backend::Official(protoc_rs_ruby_generator::generate),
         ),
         generator(
-            "--runtime_out",
-            "--runtime_opt",
-            "Generate Rust for protoc-rs-runtime.",
-            Backend::Runtime,
-        ),
-        generator(
             "--rust_out",
             "--rust_opt",
             "Generate Rust sources.",
@@ -245,27 +238,6 @@ impl Generator {
         !matches!(self.backend, Backend::Official(_) | Backend::Custom(_))
     }
 
-    fn check_parameters(&self, parameters: &str) -> Result<RuntimeCodeGenOptions, String> {
-        let mut options = RuntimeCodeGenOptions::default();
-        for parameter in parameters
-            .split(',')
-            .filter(|parameter| !parameter.is_empty())
-        {
-            let (name, value) = match parameter.split_once('=') {
-                Some((name, value)) => (name, Some(value)),
-                None => (parameter, None),
-            };
-            match (&self.backend, name) {
-                (Backend::Runtime, "json") => {
-                    options.json = true;
-                    options.json_feature = value.map(str::to_string);
-                }
-                _ => return Err(format!("Unknown generator option: {parameter}")),
-            }
-        }
-        Ok(options)
-    }
-
     /// Generates code for a request like the one that plugins get.
     pub(crate) fn generate(
         &self,
@@ -298,13 +270,12 @@ impl Generator {
             ..Default::default()
         };
         let files = &files;
-        let parameters = parameters.as_str();
-        let options = self.check_parameters(parameters)?;
+        let mut parameters = parameters.split(',');
+        if let Some(parameter) = parameters.find(|parameter| !parameter.is_empty()) {
+            return Err(format!("Unknown generator option: {parameter}"));
+        }
         let generated = match self.backend {
             Backend::Prost => protoc_rs_codegen::generate_rust(files),
-            Backend::Runtime => {
-                protoc_rs_codegen::generate_rust_runtime_with_options(files, &options)
-            }
             Backend::TypeScript => protoc_rs_codegen::generate_typescript(files),
             Backend::PythonDataclass | Backend::Official(_) | Backend::Custom(_) => {
                 protoc_rs_codegen::generate_python(files)

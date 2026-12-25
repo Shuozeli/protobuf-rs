@@ -1,0 +1,9 @@
+edition = "2023";
+
+package shop.parcel;
+
+message Parcel {
+  int32 weight = 1;
+  Parcel inside = 2 [features.message_encoding = DELIMITED];
+  repeated int32 labels = 3 [features.repeated_field_encoding = EXPANDED];
+}
