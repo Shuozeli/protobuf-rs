@@ -54,14 +54,12 @@ Modules of `protoc-rs`:
 ## Quick Start
 
 ```bash
-# Build
-cargo build --workspace
-
-# Run all tests
-cargo test --workspace
-
 # Install the program
+cargo install protoc-rs
+
+# Or build it from a checkout, and run all tests
 cargo install --path compiler
+cargo test --workspace
 
 # Use it like protoc
 protoc-rs -I src -o out.pb file.proto

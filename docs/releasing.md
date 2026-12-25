@@ -19,9 +19,6 @@ crates of the workspace have `publish = false`.
 
 A published version cannot be replaced, only yanked.
 
-After the first release, change the README from `cargo install --path compiler` to
-`cargo install protoc-rs`.
-
 `compiler/LICENSE` is a copy, because the text is a part of the program
 (`--notices`) and symbolic links do not work everywhere. A test checks that it is
 the same as `LICENSE`.
