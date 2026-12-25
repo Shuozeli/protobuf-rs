@@ -16,8 +16,17 @@ path = "src/main.rs"
 protoc-rs-schema = { path = "../schema" }
 protoc-rs-parser = { path = "../parser" }
 protoc-rs-analyzer = { path = "../analyzer" }
-protoc-rs-annotator = { path = "../annotator" }
 protoc-rs-codegen = { path = "../codegen" }
+protoc-rs-generator = { path = "../generator" }
+protoc-rs-cpp-generator = { path = "../generators/cpp" }
+protoc-rs-csharp-generator = { path = "../generators/csharp" }
+protoc-rs-java-generator = { path = "../generators/java" }
+protoc-rs-kotlin-generator = { path = "../generators/kotlin" }
+protoc-rs-objc-generator = { path = "../generators/objc" }
+protoc-rs-php-generator = { path = "../generators/php" }
+protoc-rs-python-generator = { path = "../generators/python" }
+protoc-rs-ruby-generator = { path = "../generators/ruby" }
+protoc-rs-rust-generator = { path = "../generators/rust" }
 
 [dev-dependencies]
 tempfile = "3"

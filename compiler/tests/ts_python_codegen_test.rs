@@ -9,6 +9,8 @@ fn run_codegen_flags(proto_source: &str, test_name: &str, flags: &[&str], expect
     std::fs::create_dir_all(&proto_dir)
         .unwrap_or_else(|e| panic!("{test_name}: failed to create proto dir: {e}"));
     let proto_path = proto_dir.join("input.proto");
+    std::fs::create_dir_all(&out_dir)
+        .unwrap_or_else(|e| panic!("{test_name}: failed to create out dir: {e}"));
     std::fs::write(&proto_path, proto_source)
         .unwrap_or_else(|e| panic!("{test_name}: failed to write proto: {e}"));
 
@@ -74,7 +76,7 @@ fn cli_generates_typescript_and_python() {
             }
         "#,
         "cli_ts_python",
-        &["--ts_out", "--python_out"],
+        &["--ts_out", "--dataclass_out"],
         &["cli_codegen.ts", "cli_codegen.py"],
     );
 }
