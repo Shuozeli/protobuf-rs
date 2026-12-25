@@ -15,8 +15,10 @@
 //! - Views are immutable (no mutation, no re-serialization)
 //! - Views borrow from the input buffer (`'a` lifetime)
 //! - Repeated/map fields collect into `Vec` (each element borrows from buffer)
+//! - Unknown fields are skipped, also numbers that a closed enum does not have
 
 use crate::error::DecodeError;
+use crate::required::MissingFields;
 use crate::wire::{self, WireType};
 
 /// Default recursion limit for view decoding.
@@ -37,6 +39,9 @@ pub trait MessageView<'a>: Default {
         buf: &'a [u8],
         recursion_limit: u32,
     ) -> Result<usize, DecodeError>;
+
+    /// Adds the required fields that are not set.
+    fn check_required(&self, _missing: &mut MissingFields) {}
 }
 
 /// Decode a message view from a byte slice.
@@ -50,38 +55,50 @@ pub fn decode_view_with_limit<'a, V: MessageView<'a>>(
     recursion_limit: u32,
 ) -> Result<V, DecodeError> {
     let mut view = V::default();
-    let mut pos = 0;
-
-    while pos < buf.len() {
-        let (tag, tag_consumed) = wire::decode_tag(&buf[pos..])?;
-        pos += tag_consumed;
-
-        let field_consumed = view.merge_field_view(
-            tag.field_number,
-            tag.wire_type,
-            &buf[pos..],
-            recursion_limit,
-        )?;
-        pos += field_consumed;
+    merge_fields(&mut view, buf, recursion_limit)?;
+    let mut missing = MissingFields::default();
+    view.check_required(&mut missing);
+    let missing = missing.into_paths();
+    if missing.is_empty() {
+        return Ok(view);
     }
-
-    Ok(view)
+    Err(DecodeError::MissingRequiredFields(missing.join(", ")))
 }
 
-/// Decode a length-delimited sub-message view from a buffer.
-///
-/// Returns (view, total_bytes_consumed) where total includes the length prefix.
-pub fn decode_sub_view<'a, V: MessageView<'a>>(
+/// Reads fields until the end of the input.
+pub(crate) fn merge_fields<'a, V: MessageView<'a>>(
+    view: &mut V,
     buf: &'a [u8],
     recursion_limit: u32,
-) -> Result<(V, usize), DecodeError> {
-    let (len, header) = wire::decode_varint(buf)?;
-    let end = header + len as usize;
-    if end > buf.len() {
-        return Err(DecodeError::UnexpectedEof);
+) -> Result<(), DecodeError> {
+    let mut pos = 0;
+    while pos < buf.len() {
+        let (tag, consumed) = wire::decode_tag(&buf[pos..])?;
+        pos += consumed;
+        let buf = &buf[pos..];
+        pos += view.merge_field_view(tag.field_number, tag.wire_type, buf, recursion_limit)?;
     }
-    let view = decode_view_with_limit(&buf[header..end], recursion_limit)?;
-    Ok((view, end))
+    Ok(())
+}
+
+/// Reads fields until the end of the group with that number. Returns the
+/// number of bytes consumed.
+pub(crate) fn merge_group<'a, V: MessageView<'a>>(
+    view: &mut V,
+    number: u32,
+    buf: &'a [u8],
+    recursion_limit: u32,
+) -> Result<usize, DecodeError> {
+    let mut pos = 0;
+    loop {
+        let (tag, consumed) = wire::decode_tag(&buf[pos..])?;
+        pos += consumed;
+        if tag.wire_type == WireType::EndGroup && tag.field_number == number {
+            return Ok(pos);
+        }
+        let buf = &buf[pos..];
+        pos += view.merge_field_view(tag.field_number, tag.wire_type, buf, recursion_limit)?;
+    }
 }
 
 #[cfg(test)]
@@ -131,7 +148,7 @@ mod tests {
                     self.id = v as i32;
                     Ok(consumed)
                 }
-                _ => wire::skip_field(buf, wire_type, 100),
+                _ => wire::skip_field(buf, field_number, wire_type, 100),
             }
         }
     }

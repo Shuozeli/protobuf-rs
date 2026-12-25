@@ -246,13 +246,20 @@ impl Generator {
     }
 
     fn check_parameters(&self, parameters: &str) -> Result<RuntimeCodeGenOptions, String> {
-        let mut options = RuntimeCodeGenOptions { emit_serde: false };
+        let mut options = RuntimeCodeGenOptions::default();
         for parameter in parameters
             .split(',')
             .filter(|parameter| !parameter.is_empty())
         {
-            match (&self.backend, parameter) {
-                (Backend::Runtime, "json") => options.emit_serde = true,
+            let (name, value) = match parameter.split_once('=') {
+                Some((name, value)) => (name, Some(value)),
+                None => (parameter, None),
+            };
+            match (&self.backend, name) {
+                (Backend::Runtime, "json") => {
+                    options.json = true;
+                    options.json_feature = value.map(str::to_string);
+                }
                 _ => return Err(format!("Unknown generator option: {parameter}")),
             }
         }

@@ -77,6 +77,8 @@ pub enum CodeGenError {
     MissingFieldName,
     MissingMessageName,
     MissingEnumName,
+    /// The files have errors, one per line.
+    InvalidFiles(String),
 }
 
 impl std::fmt::Display for CodeGenError {
@@ -85,6 +87,7 @@ impl std::fmt::Display for CodeGenError {
             Self::MissingFieldName => write!(f, "missing field name in message"),
             Self::MissingMessageName => write!(f, "missing message name"),
             Self::MissingEnumName => write!(f, "missing enum name"),
+            Self::InvalidFiles(errors) => f.write_str(errors),
         }
     }
 }

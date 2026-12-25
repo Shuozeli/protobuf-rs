@@ -4,10 +4,11 @@
 //! interface for two-pass serialization, deserialization, and size computation.
 
 #[cfg(not(feature = "std"))]
-use alloc::vec::Vec;
+use alloc::{string::String, vec::Vec};
 
 use crate::cached_size::CachedSize;
 use crate::error::DecodeError;
+use crate::required::MissingFields;
 use crate::unknown_fields::UnknownFields;
 use crate::wire::{self, WireType};
 
@@ -15,12 +16,29 @@ use crate::wire::{self, WireType};
 pub const DEFAULT_RECURSION_LIMIT: u32 = 100;
 
 /// Options for decoding protobuf messages.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Copy)]
 pub struct DecodeOptions {
     /// Maximum recursion depth for nested messages.
     pub recursion_limit: u32,
     /// Maximum message size in bytes (0 = unlimited).
     pub max_message_size: usize,
+    /// Accept messages without all their required fields.
+    pub allow_partial: bool,
+}
+
+impl DecodeOptions {
+    /// The options for a message inside of another one.
+    #[inline]
+    pub fn nested(&self) -> Result<Self, DecodeError> {
+        let recursion_limit = self
+            .recursion_limit
+            .checked_sub(1)
+            .ok_or(DecodeError::RecursionLimitExceeded)?;
+        Ok(Self {
+            recursion_limit,
+            ..*self
+        })
+    }
 }
 
 impl Default for DecodeOptions {
@@ -28,6 +46,7 @@ impl Default for DecodeOptions {
         Self {
             recursion_limit: DEFAULT_RECURSION_LIMIT,
             max_message_size: 0,
+            allow_partial: false,
         }
     }
 }
@@ -66,6 +85,12 @@ pub trait Message: Default + Clone + PartialEq {
         options: &DecodeOptions,
     ) -> Result<usize, DecodeError>;
 
+    /// Adds the required fields that are not set, also those of messages inside
+    /// of this one.
+    ///
+    /// Extensions are not checked: they are not decoded before they are used.
+    fn check_required(&self, _missing: &mut MissingFields) {}
+
     /// Reset all fields to their default values.
     fn clear(&mut self);
 
@@ -82,10 +107,10 @@ pub trait Message: Default + Clone + PartialEq {
     fn full_name() -> &'static str;
 }
 
-/// Extension methods for `Message` types.
+/// Encodes a message.
 ///
-/// These are provided as free functions rather than default methods to keep
-/// the `Message` trait minimal for implementors.
+/// Required fields that are not set are left out; see
+/// [`missing_required_fields`].
 pub fn encode<M: Message>(msg: &M) -> Vec<u8> {
     let size = msg.compute_size() as usize;
     let mut buf = Vec::with_capacity(size);
@@ -101,6 +126,22 @@ pub fn encode<M: Message>(msg: &M) -> Vec<u8> {
     buf
 }
 
+/// Paths of the required fields that are not set, such as `items[2].name`.
+pub fn missing_required_fields<M: Message>(msg: &M) -> Vec<String> {
+    let mut missing = MissingFields::default();
+    msg.check_required(&mut missing);
+    missing.into_paths()
+}
+
+/// Fails if a message does not have all its required fields.
+pub fn check_initialized<M: Message>(msg: &M) -> Result<(), DecodeError> {
+    let missing = missing_required_fields(msg);
+    if missing.is_empty() {
+        return Ok(());
+    }
+    Err(DecodeError::MissingRequiredFields(missing.join(", ")))
+}
+
 /// Decode a message from a byte slice.
 pub fn decode<M: Message>(buf: &[u8]) -> Result<M, DecodeError> {
     decode_with_options(buf, &DecodeOptions::default())
@@ -111,45 +152,63 @@ pub fn decode_with_options<M: Message>(
     buf: &[u8],
     options: &DecodeOptions,
 ) -> Result<M, DecodeError> {
+    let mut msg = M::default();
+    merge(&mut msg, buf, options)?;
+    Ok(msg)
+}
+
+/// Decodes a byte slice into a message that may already have values. Singular
+/// fields are replaced, messages are merged and repeated fields get longer.
+pub fn merge<M: Message>(
+    msg: &mut M,
+    buf: &[u8],
+    options: &DecodeOptions,
+) -> Result<(), DecodeError> {
     if options.max_message_size > 0 && buf.len() > options.max_message_size {
         return Err(DecodeError::MessageTooLarge {
             size: buf.len(),
             limit: options.max_message_size,
         });
     }
-
-    let mut msg = M::default();
-    let mut pos = 0;
-
-    while pos < buf.len() {
-        let (tag, tag_consumed) = wire::decode_tag(&buf[pos..])?;
-        pos += tag_consumed;
-
-        let field_consumed =
-            msg.merge_field(tag.field_number, tag.wire_type, &buf[pos..], options)?;
-        pos += field_consumed;
+    merge_fields(msg, buf, options)?;
+    if options.allow_partial {
+        return Ok(());
     }
-
-    Ok(msg)
+    check_initialized(msg)
 }
 
-/// Write a length-delimited (nested message) field.
-///
-/// Uses the message's cached size to write the length prefix without
-/// recomputing. `compute_size()` must have been called first.
-pub fn write_message_field<M: Message>(field_number: u32, msg: &M, buf: &mut Vec<u8>) {
-    wire::encode_tag(field_number, WireType::LengthDelimited, buf);
-    wire::encode_varint(msg.cached_size().get() as u64, buf);
-    msg.write_to(buf);
+/// Reads fields until the end of the input.
+pub(crate) fn merge_fields<M: Message>(
+    msg: &mut M,
+    buf: &[u8],
+    options: &DecodeOptions,
+) -> Result<(), DecodeError> {
+    let mut pos = 0;
+    while pos < buf.len() {
+        let (tag, consumed) = wire::decode_tag(&buf[pos..])?;
+        pos += consumed;
+        pos += msg.merge_field(tag.field_number, tag.wire_type, &buf[pos..], options)?;
+    }
+    Ok(())
 }
 
-/// Compute the encoded size of a length-delimited (nested message) field.
-pub fn message_field_size<M: Message>(field_number: u32, msg: &M) -> u32 {
-    let tag_size =
-        wire::varint_len(((field_number as u64) << 3) | WireType::LengthDelimited as u64);
-    let msg_size = msg.compute_size();
-    let len_prefix_size = wire::varint_len(msg_size as u64);
-    (tag_size + len_prefix_size + msg_size as usize) as u32
+/// Reads fields until the end of the group with that number. Returns the
+/// number of bytes consumed.
+pub(crate) fn merge_group<M: Message>(
+    msg: &mut M,
+    number: u32,
+    buf: &[u8],
+    options: &DecodeOptions,
+) -> Result<usize, DecodeError> {
+    let mut pos = 0;
+    loop {
+        let (tag, consumed) = wire::decode_tag(&buf[pos..])?;
+        pos += consumed;
+        if tag.wire_type == WireType::EndGroup && tag.field_number == number {
+            return Ok(pos);
+        }
+        pos += msg.merge_field(tag.field_number, tag.wire_type, &buf[pos..], options)?;
+    }
 }
 
 #[cfg(test)]

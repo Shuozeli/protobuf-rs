@@ -29,6 +29,12 @@ pub enum DecodeError {
     #[error("recursion limit exceeded")]
     RecursionLimitExceeded,
 
+    #[error("end of a group that was not started: field {field_number}")]
+    UnexpectedEndGroup { field_number: u32 },
+
+    #[error("missing required fields: {0}")]
+    MissingRequiredFields(String),
+
     #[error("invalid UTF-8 in string field")]
     InvalidUtf8,
 

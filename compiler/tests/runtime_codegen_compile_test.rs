@@ -225,7 +225,10 @@ fn runtime_compile_complex() {
 fn compile_check_runtime_serde(proto_source: &str, test_name: &str) {
     let fds = protoc_rs_analyzer::analyze(proto_source)
         .unwrap_or_else(|e| panic!("{test_name}: analyzer failed: {e}"));
-    let options = protoc_rs_codegen::RuntimeCodeGenOptions { emit_serde: true };
+    let options = protoc_rs_codegen::RuntimeCodeGenOptions {
+        json: true,
+        json_feature: None,
+    };
     let files = protoc_rs_codegen::generate_rust_runtime_with_options(&fds, &options)
         .unwrap_or_else(|e| panic!("{test_name}: codegen failed: {e}"));
 
@@ -247,7 +250,6 @@ edition = "2021"
 
 [dependencies]
 protoc-rs-runtime = {{ path = "{}", features = ["json"] }}
-serde = {{ version = "1", features = ["derive"] }}
 serde_json = "1"
 "#,
         runtime_path.display()

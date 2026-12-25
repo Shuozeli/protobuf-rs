@@ -4,5 +4,8 @@ version = "0.1.0"
 edition = "2021"
 description = "Pre-generated runtime-backed well-known protobuf types (Timestamp, Duration, Any, etc.)"
 
+[features]
+json = ["protoc-rs-runtime/json"]
+
 [dependencies]
 protoc-rs-runtime = { path = "../runtime" }

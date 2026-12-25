@@ -8,7 +8,7 @@
 //! # Features
 //!
 //! - `std` (default) — use the standard library
-//! - `json` — Proto3 JSON mapping via serde (requires `std`)
+//! - `json` — the JSON format of Protobuf, also through `serde` (requires `std`)
 //!
 //! # no_std
 //!
@@ -23,11 +23,16 @@
 extern crate alloc;
 
 pub mod cached_size;
+pub mod codec;
 pub mod enumeration;
 pub mod error;
 pub mod extension;
+pub mod field;
+#[cfg(feature = "json")]
+pub mod json;
 pub mod message;
 pub mod message_field;
+pub mod required;
 pub mod unknown_fields;
 pub mod view;
 pub mod wire;
@@ -36,7 +41,10 @@ pub mod wire;
 pub use cached_size::CachedSize;
 pub use enumeration::{EnumValue, Enumeration};
 pub use error::DecodeError;
-pub use message::{decode, decode_with_options, encode, DecodeOptions, Message};
+pub use message::{
+    check_initialized, decode, decode_with_options, encode, merge, missing_required_fields,
+    DecodeOptions, Message,
+};
 pub use message_field::{DefaultInstance, MessageField};
 pub use unknown_fields::UnknownFields;
 pub use view::{decode_view, MessageView};

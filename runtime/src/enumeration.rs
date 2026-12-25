@@ -9,19 +9,32 @@ use core::hash::{Hash, Hasher};
 
 /// Trait implemented by all generated protobuf enum types.
 pub trait Enumeration: Copy + Eq + Hash + fmt::Debug + Sized {
+    /// Whether this is `google.protobuf.NullValue`, which is `null` in JSON.
+    const IS_NULL_VALUE: bool = false;
+
     /// Try to convert from a wire value. Returns `None` for unknown values.
     fn from_i32(value: i32) -> Option<Self>;
 
     /// Convert to the wire value.
     fn to_i32(&self) -> i32;
 
-    /// The proto field name of this variant (for JSON serialization).
+    /// The name of this variant in the schema.
     fn proto_name(&self) -> &'static str;
 
-    /// Convert from a proto field name (for JSON deserialization).
+    /// Convert from a name in the schema.
     fn from_proto_name(name: &str) -> Option<Self>;
 
-    /// The default value (wire value 0).
+    /// The name in JSON, which the schema can set.
+    fn json_name(&self) -> &'static str {
+        self.proto_name()
+    }
+
+    /// Convert from a name in JSON or in the schema.
+    fn from_json_name(name: &str) -> Option<Self> {
+        Self::from_proto_name(name)
+    }
+
+    /// The first value of the schema, which has the number 0 in open enums.
     fn default_value() -> Self;
 }
 
@@ -129,7 +142,7 @@ impl<E: Enumeration + fmt::Display> fmt::Display for EnumValue<E> {
 impl<E: Enumeration> serde::Serialize for EnumValue<E> {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
-            EnumValue::Known(e) => serializer.serialize_str(e.proto_name()),
+            EnumValue::Known(e) => serializer.serialize_str(e.json_name()),
             EnumValue::Unknown(v) => serializer.serialize_i32(*v),
         }
     }
@@ -148,7 +161,7 @@ impl<'de, E: Enumeration> serde::Deserialize<'de> for EnumValue<E> {
             }
 
             fn visit_str<Err: serde::de::Error>(self, v: &str) -> Result<Self::Value, Err> {
-                match E::from_proto_name(v) {
+                match E::from_json_name(v) {
                     Some(e) => Ok(EnumValue::Known(e)),
                     None => Err(serde::de::Error::unknown_variant(v, &[])),
                 }

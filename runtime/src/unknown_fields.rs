@@ -5,7 +5,7 @@
 //! re-encoding the message without losing data.
 
 #[cfg(not(feature = "std"))]
-use alloc::{format, string::ToString, vec::Vec};
+use alloc::vec::Vec;
 
 use crate::error::DecodeError;
 use crate::wire::{self, WireType};
@@ -42,7 +42,7 @@ impl UnknownFields {
         self.fields.iter()
     }
 
-    /// Remove all fields with the given field number.
+    /// Keep only the fields for which the predicate is true.
     pub fn retain(&mut self, mut predicate: impl FnMut(&UnknownField) -> bool) {
         self.fields.retain(|f| predicate(f));
     }
@@ -200,50 +200,33 @@ pub fn decode_unknown_field(
             (UnknownFieldData::Fixed32(v), consumed)
         }
         WireType::LengthDelimited => {
-            let (len, header_consumed) = wire::decode_varint(buf)?;
-            let len = len as usize;
-            let end = header_consumed + len;
-            if end > buf.len() {
-                return Err(DecodeError::UnexpectedEof);
-            }
-            let bytes = buf[header_consumed..end].to_vec();
-            (UnknownFieldData::LengthDelimited(bytes), end)
+            let (bytes, end) = wire::decode_length_delimited(buf)?;
+            (UnknownFieldData::LengthDelimited(bytes.to_vec()), end)
         }
         WireType::StartGroup => {
-            if recursion_limit == 0 {
-                return Err(DecodeError::RecursionLimitExceeded);
-            }
+            let recursion_limit = recursion_limit
+                .checked_sub(1)
+                .ok_or(DecodeError::RecursionLimitExceeded)?;
             let mut pos = 0;
             let mut inner = UnknownFields::new();
             loop {
                 let (tag, tag_consumed) = wire::decode_tag(&buf[pos..])?;
                 pos += tag_consumed;
-                if tag.wire_type == WireType::EndGroup {
-                    if tag.field_number != field_number {
-                        return Err(DecodeError::Custom(format!(
-                            "mismatched end-group field number: expected {}, got {}",
-                            field_number, tag.field_number
-                        )));
-                    }
+                if tag.wire_type == WireType::EndGroup && tag.field_number == field_number {
                     break;
                 }
                 let (field, field_consumed) = decode_unknown_field(
                     &buf[pos..],
                     tag.field_number,
                     tag.wire_type,
-                    recursion_limit - 1,
+                    recursion_limit,
                 )?;
                 pos += field_consumed;
                 inner.push(field);
             }
             (UnknownFieldData::Group(inner), pos)
         }
-        WireType::EndGroup => {
-            // EndGroup should be handled by the caller (StartGroup decoder).
-            return Err(DecodeError::Custom(
-                "unexpected EndGroup wire type".to_string(),
-            ));
-        }
+        WireType::EndGroup => return Err(DecodeError::UnexpectedEndGroup { field_number }),
     };
 
     Ok((

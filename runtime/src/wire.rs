@@ -58,6 +58,7 @@ impl Tag {
 ///
 /// Uses an unbounded loop (no iteration counter) so LLVM can optimize
 /// without loop-counter overhead (~40% faster than bounded `for _ in 0..10`).
+#[inline]
 pub fn encode_varint(mut value: u64, buf: &mut Vec<u8>) {
     loop {
         if value < 0x80 {
@@ -70,6 +71,7 @@ pub fn encode_varint(mut value: u64, buf: &mut Vec<u8>) {
 }
 
 /// Return the number of bytes needed to encode a varint.
+#[inline]
 pub fn varint_len(value: u64) -> usize {
     // Each byte encodes 7 bits. We need ceil((bits_needed) / 7).
     // Special case: 0 still needs 1 byte.
@@ -84,6 +86,7 @@ pub fn varint_len(value: u64) -> usize {
 ///
 /// Uses a fast path for single-byte varints (field numbers 1-15 and small
 /// values), which covers the vast majority of real-world protobuf data.
+#[inline]
 pub fn decode_varint(buf: &[u8]) -> Result<(u64, usize), DecodeError> {
     if buf.is_empty() {
         return Err(DecodeError::UnexpectedEof);
@@ -124,16 +127,31 @@ fn decode_varint_slow(buf: &[u8]) -> Result<(u64, usize), DecodeError> {
 // ---------------------------------------------------------------------------
 
 /// Encode a tag (field number + wire type) into the buffer.
+#[inline]
 pub fn encode_tag(field_number: u32, wire_type: WireType, buf: &mut Vec<u8>) {
     let tag_value = ((field_number as u64) << 3) | (wire_type as u64);
     encode_varint(tag_value, buf);
 }
 
+/// Size of an encoded tag. The wire type makes no difference.
+#[inline]
+pub fn tag_len(field_number: u32) -> usize {
+    varint_len(u64::from(field_number) << 3)
+}
+
+/// Bytes that the tag of the largest field number takes.
+const MAX_TAG_LEN: usize = 5;
+
 /// Decode a tag from the buffer. Returns (Tag, bytes_consumed).
+#[inline]
 pub fn decode_tag(buf: &[u8]) -> Result<(Tag, usize), DecodeError> {
     let (raw, consumed) = decode_varint(buf)?;
-    let wire_type_val = (raw & 0x07) as u32;
-    let field_number = (raw >> 3) as u32;
+    if consumed > MAX_TAG_LEN {
+        return Err(DecodeError::VarintTooLong);
+    }
+    let raw = u32::try_from(raw).map_err(|_| DecodeError::InvalidFieldNumber)?;
+    let wire_type_val = raw & 0x07;
+    let field_number = raw >> 3;
 
     if field_number == 0 {
         return Err(DecodeError::InvalidFieldNumber);
@@ -155,10 +173,12 @@ pub fn decode_tag(buf: &[u8]) -> Result<(Tag, usize), DecodeError> {
 // Fixed-width encoding/decoding
 // ---------------------------------------------------------------------------
 
+#[inline]
 pub fn encode_fixed32(value: u32, buf: &mut Vec<u8>) {
     buf.extend_from_slice(&value.to_le_bytes());
 }
 
+#[inline]
 pub fn decode_fixed32(buf: &[u8]) -> Result<(u32, usize), DecodeError> {
     if buf.len() < 4 {
         return Err(DecodeError::UnexpectedEof);
@@ -167,10 +187,12 @@ pub fn decode_fixed32(buf: &[u8]) -> Result<(u32, usize), DecodeError> {
     Ok((value, 4))
 }
 
+#[inline]
 pub fn encode_fixed64(value: u64, buf: &mut Vec<u8>) {
     buf.extend_from_slice(&value.to_le_bytes());
 }
 
+#[inline]
 pub fn decode_fixed64(buf: &[u8]) -> Result<(u64, usize), DecodeError> {
     if buf.len() < 8 {
         return Err(DecodeError::UnexpectedEof);
@@ -182,25 +204,43 @@ pub fn decode_fixed64(buf: &[u8]) -> Result<(u64, usize), DecodeError> {
 }
 
 // ---------------------------------------------------------------------------
+// Length-delimited values
+// ---------------------------------------------------------------------------
+
+/// Reads a length prefix and the bytes it covers. Returns (bytes, bytes_consumed).
+#[inline]
+pub fn decode_length_delimited(buf: &[u8]) -> Result<(&[u8], usize), DecodeError> {
+    let (len, header) = decode_varint(buf)?;
+    let len = usize::try_from(len).map_err(|_| DecodeError::UnexpectedEof)?;
+    let end = header.checked_add(len).ok_or(DecodeError::UnexpectedEof)?;
+    let bytes = buf.get(header..end).ok_or(DecodeError::UnexpectedEof)?;
+    Ok((bytes, end))
+}
+
+// ---------------------------------------------------------------------------
 // Zigzag encoding (for sint32/sint64)
 // ---------------------------------------------------------------------------
 
 /// Zigzag-encode a signed 32-bit integer.
+#[inline]
 pub fn zigzag_encode_32(v: i32) -> u32 {
     ((v << 1) ^ (v >> 31)) as u32
 }
 
 /// Zigzag-decode a 32-bit value to a signed integer.
+#[inline]
 pub fn zigzag_decode_32(v: u32) -> i32 {
     ((v >> 1) as i32) ^ (-((v & 1) as i32))
 }
 
 /// Zigzag-encode a signed 64-bit integer.
+#[inline]
 pub fn zigzag_encode_64(v: i64) -> u64 {
     ((v << 1) ^ (v >> 63)) as u64
 }
 
 /// Zigzag-decode a 64-bit value to a signed integer.
+#[inline]
 pub fn zigzag_decode_64(v: u64) -> i64 {
     ((v >> 1) as i64) ^ (-((v & 1) as i64))
 }
@@ -214,50 +254,35 @@ pub fn zigzag_decode_64(v: u64) -> i64 {
 /// `recursion_limit` prevents stack overflow on malicious deeply-nested groups.
 pub fn skip_field(
     buf: &[u8],
+    field_number: u32,
     wire_type: WireType,
     recursion_limit: u32,
 ) -> Result<usize, DecodeError> {
     match wire_type {
-        WireType::Varint => {
-            let (_, consumed) = decode_varint(buf)?;
-            Ok(consumed)
-        }
-        WireType::Fixed64 => {
-            if buf.len() < 8 {
-                return Err(DecodeError::UnexpectedEof);
-            }
-            Ok(8)
-        }
-        WireType::Fixed32 => {
-            if buf.len() < 4 {
-                return Err(DecodeError::UnexpectedEof);
-            }
-            Ok(4)
-        }
-        WireType::LengthDelimited => {
-            let (len, header_consumed) = decode_varint(buf)?;
-            let total = header_consumed + len as usize;
-            if total > buf.len() {
-                return Err(DecodeError::UnexpectedEof);
-            }
-            Ok(total)
-        }
+        WireType::Varint => decode_varint(buf).map(|(_, consumed)| consumed),
+        WireType::Fixed64 => decode_fixed64(buf).map(|(_, consumed)| consumed),
+        WireType::Fixed32 => decode_fixed32(buf).map(|(_, consumed)| consumed),
+        WireType::LengthDelimited => decode_length_delimited(buf).map(|(_, consumed)| consumed),
         WireType::StartGroup => {
-            if recursion_limit == 0 {
-                return Err(DecodeError::RecursionLimitExceeded);
-            }
+            let recursion_limit = recursion_limit
+                .checked_sub(1)
+                .ok_or(DecodeError::RecursionLimitExceeded)?;
             let mut pos = 0;
             loop {
                 let (tag, tag_consumed) = decode_tag(&buf[pos..])?;
                 pos += tag_consumed;
-                if tag.wire_type == WireType::EndGroup {
+                if tag.wire_type == WireType::EndGroup && tag.field_number == field_number {
                     return Ok(pos);
                 }
-                let field_consumed = skip_field(&buf[pos..], tag.wire_type, recursion_limit - 1)?;
-                pos += field_consumed;
+                pos += skip_field(
+                    &buf[pos..],
+                    tag.field_number,
+                    tag.wire_type,
+                    recursion_limit,
+                )?;
             }
         }
-        WireType::EndGroup => Ok(0),
+        WireType::EndGroup => Err(DecodeError::UnexpectedEndGroup { field_number }),
     }
 }
 
@@ -266,6 +291,7 @@ pub fn skip_field(
 // ---------------------------------------------------------------------------
 
 /// Encode a packed repeated varint field (tag + length prefix + values).
+#[inline]
 pub fn encode_packed_varints(field_number: u32, values: &[u64], buf: &mut Vec<u8>) {
     if values.is_empty() {
         return;
@@ -279,6 +305,7 @@ pub fn encode_packed_varints(field_number: u32, values: &[u64], buf: &mut Vec<u8
 }
 
 /// Encode a packed repeated fixed32 field.
+#[inline]
 pub fn encode_packed_fixed32(field_number: u32, values: &[u32], buf: &mut Vec<u8>) {
     if values.is_empty() {
         return;
@@ -291,6 +318,7 @@ pub fn encode_packed_fixed32(field_number: u32, values: &[u32], buf: &mut Vec<u8
 }
 
 /// Encode a packed repeated fixed64 field.
+#[inline]
 pub fn encode_packed_fixed64(field_number: u32, values: &[u64], buf: &mut Vec<u8>) {
     if values.is_empty() {
         return;
@@ -303,6 +331,7 @@ pub fn encode_packed_fixed64(field_number: u32, values: &[u64], buf: &mut Vec<u8
 }
 
 /// Compute the encoded size of a packed varint field (tag + length prefix + values).
+#[inline]
 pub fn packed_varints_size(field_number: u32, values: &[u64]) -> usize {
     if values.is_empty() {
         return 0;
@@ -314,6 +343,7 @@ pub fn packed_varints_size(field_number: u32, values: &[u64]) -> usize {
 }
 
 /// Compute the encoded size of a packed fixed32 field.
+#[inline]
 pub fn packed_fixed32_size(field_number: u32, count: usize) -> usize {
     if count == 0 {
         return 0;
@@ -325,6 +355,7 @@ pub fn packed_fixed32_size(field_number: u32, count: usize) -> usize {
 }
 
 /// Compute the encoded size of a packed fixed64 field.
+#[inline]
 pub fn packed_fixed64_size(field_number: u32, count: usize) -> usize {
     if count == 0 {
         return 0;
@@ -337,16 +368,13 @@ pub fn packed_fixed64_size(field_number: u32, count: usize) -> usize {
 
 /// Decode packed varints from a length-delimited buffer.
 /// `buf` starts after the tag. Returns (values, total_bytes_consumed).
+#[inline]
 pub fn decode_packed_varints(buf: &[u8]) -> Result<(Vec<u64>, usize), DecodeError> {
-    let (len, header) = decode_varint(buf)?;
-    let end = header + len as usize;
-    if end > buf.len() {
-        return Err(DecodeError::UnexpectedEof);
-    }
+    let (content, end) = decode_length_delimited(buf)?;
     let mut values = Vec::new();
-    let mut pos = header;
-    while pos < end {
-        let (v, consumed) = decode_varint(&buf[pos..])?;
+    let mut pos = 0;
+    while pos < content.len() {
+        let (v, consumed) = decode_varint(&content[pos..])?;
         values.push(v);
         pos += consumed;
     }
@@ -354,13 +382,9 @@ pub fn decode_packed_varints(buf: &[u8]) -> Result<(Vec<u64>, usize), DecodeErro
 }
 
 /// Decode packed fixed32 values from a length-delimited buffer.
+#[inline]
 pub fn decode_packed_fixed32(buf: &[u8]) -> Result<(Vec<u32>, usize), DecodeError> {
-    let (len, header) = decode_varint(buf)?;
-    let end = header + len as usize;
-    if end > buf.len() {
-        return Err(DecodeError::UnexpectedEof);
-    }
-    let content = &buf[header..end];
+    let (content, end) = decode_length_delimited(buf)?;
     if !content.len().is_multiple_of(4) {
         return Err(DecodeError::Custom(
             "packed fixed32 length not multiple of 4".into(),
@@ -382,13 +406,9 @@ pub fn decode_packed_fixed32(buf: &[u8]) -> Result<(Vec<u32>, usize), DecodeErro
 }
 
 /// Decode packed fixed64 values from a length-delimited buffer.
+#[inline]
 pub fn decode_packed_fixed64(buf: &[u8]) -> Result<(Vec<u64>, usize), DecodeError> {
-    let (len, header) = decode_varint(buf)?;
-    let end = header + len as usize;
-    if end > buf.len() {
-        return Err(DecodeError::UnexpectedEof);
-    }
-    let content = &buf[header..end];
+    let (content, end) = decode_length_delimited(buf)?;
     if !content.len().is_multiple_of(8) {
         return Err(DecodeError::Custom(
             "packed fixed64 length not multiple of 8".into(),
@@ -483,6 +503,18 @@ mod tests {
     }
 
     #[test]
+    fn tag_with_more_bytes_than_needed_is_rejected() {
+        // Arrange: field 1 as varint, with six bytes.
+        let buf = [0x88, 0x80, 0x80, 0x80, 0x80, 0x00];
+
+        // Act
+        let result = decode_tag(&buf);
+
+        // Assert
+        assert_eq!(result, Err(DecodeError::VarintTooLong));
+    }
+
+    #[test]
     fn tag_field_number_zero_rejected() {
         // field 0, wire type 0
         let buf = [0x00];
@@ -536,19 +568,22 @@ mod tests {
     fn skip_varint_field() {
         let mut buf = Vec::new();
         encode_varint(300, &mut buf);
-        assert_eq!(skip_field(&buf, WireType::Varint, 100).unwrap(), buf.len());
+        assert_eq!(
+            skip_field(&buf, 1, WireType::Varint, 100).unwrap(),
+            buf.len()
+        );
     }
 
     #[test]
     fn skip_fixed32_field() {
         let buf = [0u8; 4];
-        assert_eq!(skip_field(&buf, WireType::Fixed32, 100).unwrap(), 4);
+        assert_eq!(skip_field(&buf, 1, WireType::Fixed32, 100).unwrap(), 4);
     }
 
     #[test]
     fn skip_fixed64_field() {
         let buf = [0u8; 8];
-        assert_eq!(skip_field(&buf, WireType::Fixed64, 100).unwrap(), 8);
+        assert_eq!(skip_field(&buf, 1, WireType::Fixed64, 100).unwrap(), 8);
     }
 
     #[test]
@@ -557,7 +592,7 @@ mod tests {
         encode_varint(5, &mut buf); // length = 5
         buf.extend_from_slice(&[0x41, 0x42, 0x43, 0x44, 0x45]);
         assert_eq!(
-            skip_field(&buf, WireType::LengthDelimited, 100).unwrap(),
+            skip_field(&buf, 1, WireType::LengthDelimited, 100).unwrap(),
             buf.len()
         );
     }
@@ -571,7 +606,7 @@ mod tests {
         // End group: field 1, EndGroup
         encode_tag(1, WireType::EndGroup, &mut buf);
         assert_eq!(
-            skip_field(&buf, WireType::StartGroup, 100).unwrap(),
+            skip_field(&buf, 1, WireType::StartGroup, 100).unwrap(),
             buf.len()
         );
     }

@@ -8,7 +8,6 @@
 use alloc::boxed::Box;
 
 use core::fmt;
-use core::hash::{Hash, Hasher};
 use core::ops::Deref;
 
 /// A lazily-initialized static default instance for a message type.
@@ -37,7 +36,10 @@ pub unsafe trait DefaultInstance: Default {
 /// // Usage -- no allocation if inner is unset:
 /// println!("{}", msg.inner.some_field);
 /// ```
-#[derive(Clone)]
+///
+/// A set field is never equal to an unset one, even if it has only defaults:
+/// the encoded messages differ, too.
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub struct MessageField<T: DefaultInstance + 'static> {
     inner: Option<Box<T>>,
 }
@@ -128,24 +130,6 @@ impl<T: DefaultInstance + 'static> Deref for MessageField<T> {
 impl<T: DefaultInstance + 'static> Default for MessageField<T> {
     fn default() -> Self {
         Self::none()
-    }
-}
-
-impl<T: DefaultInstance + PartialEq + 'static> PartialEq for MessageField<T> {
-    fn eq(&self, other: &Self) -> bool {
-        // An unset field equals a set-to-default field (protobuf semantics).
-        let a: &T = self;
-        let b: &T = other;
-        a == b
-    }
-}
-
-impl<T: DefaultInstance + Eq + 'static> Eq for MessageField<T> {}
-
-impl<T: DefaultInstance + Hash + 'static> Hash for MessageField<T> {
-    fn hash<H: Hasher>(&self, state: &mut H) {
-        let val: &T = self;
-        val.hash(state);
     }
 }
 
@@ -250,10 +234,16 @@ mod tests {
     }
 
     #[test]
-    fn unset_equals_default() {
+    fn unset_differs_from_set_to_default() {
+        // Arrange
         let unset: MessageField<TestMsg> = MessageField::none();
         let default_set = MessageField::some(TestMsg::default());
-        assert_eq!(unset, default_set);
+
+        // Act
+        let is_equal = unset == default_set;
+
+        // Assert
+        assert!(!is_equal);
     }
 
     #[test]

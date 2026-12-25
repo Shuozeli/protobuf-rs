@@ -210,7 +210,7 @@ impl<'a> protoc_rs_runtime::view::MessageView<'a> for BenchMsgView<'a> {
                 self.data = &buf[h..end];
                 Ok(end)
             }
-            _ => wire::skip_field(buf, wire_type, recursion_limit),
+            _ => wire::skip_field(buf, field_number, wire_type, recursion_limit),
         }
     }
 }

@@ -3,15 +3,19 @@
 //! Generates service traits and client stubs that use `protoc_rs_runtime::Message`
 //! instead of `prost::Message`.
 
-use heck::{ToSnakeCase, ToUpperCamelCase};
+use heck::ToUpperCamelCase;
 use protoc_rs_schema::{FileDescriptorProto, ServiceDescriptorProto};
 
-use crate::rust_gen::fqn_to_rust_path;
+use crate::runtime_model::to_snake;
 
 /// Generate runtime-backed gRPC service code for all services in a file.
 ///
-/// Returns Rust source code with server traits and client stubs.
-pub fn generate_runtime_services(file: &FileDescriptorProto, package: &str) -> String {
+/// Returns Rust source code with server traits and client stubs. `type_path`
+/// turns the full name of a message, with a dot before it, into a Rust path.
+pub fn generate_runtime_services(
+    file: &FileDescriptorProto,
+    type_path: &dyn Fn(&str) -> String,
+) -> String {
     let mut buf = String::new();
 
     if file.service.is_empty() {
@@ -19,16 +23,16 @@ pub fn generate_runtime_services(file: &FileDescriptorProto, package: &str) -> S
     }
 
     for svc in &file.service {
-        buf.push_str(&gen_service_trait(svc, package));
+        buf.push_str(&gen_service_trait(svc, type_path));
         buf.push('\n');
-        buf.push_str(&gen_client_stub(svc, package));
+        buf.push_str(&gen_client_stub(svc, type_path));
         buf.push('\n');
     }
 
     buf
 }
 
-fn gen_service_trait(svc: &ServiceDescriptorProto, package: &str) -> String {
+fn gen_service_trait(svc: &ServiceDescriptorProto, type_path: &dyn Fn(&str) -> String) -> String {
     let name = svc.name.as_deref().unwrap_or("Unknown");
     let trait_name = format!("{}Server", name.to_upper_camel_case());
 
@@ -40,9 +44,9 @@ fn gen_service_trait(svc: &ServiceDescriptorProto, package: &str) -> String {
     ));
 
     for method in &svc.method {
-        let method_name = method.name.as_deref().unwrap_or("unknown").to_snake_case();
-        let input = resolve_type(method.input_type.as_deref().unwrap_or(""), package);
-        let output = resolve_type(method.output_type.as_deref().unwrap_or(""), package);
+        let method_name = to_snake(method.name.as_deref().unwrap_or("unknown"));
+        let input = type_path(method.input_type.as_deref().unwrap_or(""));
+        let output = type_path(method.output_type.as_deref().unwrap_or(""));
 
         let client_streaming = method.client_streaming.unwrap_or(false);
         let server_streaming = method.server_streaming.unwrap_or(false);
@@ -79,7 +83,7 @@ fn gen_service_trait(svc: &ServiceDescriptorProto, package: &str) -> String {
     buf
 }
 
-fn gen_client_stub(svc: &ServiceDescriptorProto, package: &str) -> String {
+fn gen_client_stub(svc: &ServiceDescriptorProto, type_path: &dyn Fn(&str) -> String) -> String {
     let name = svc.name.as_deref().unwrap_or("Unknown");
     let client_name = format!("{}Client", name.to_upper_camel_case());
 
@@ -95,15 +99,9 @@ fn gen_client_stub(svc: &ServiceDescriptorProto, package: &str) -> String {
     buf.push_str("    }\n");
 
     for method in &svc.method {
-        let method_name = method.name.as_deref().unwrap_or("unknown").to_snake_case();
-        let input = resolve_type(method.input_type.as_deref().unwrap_or(""), package);
-        let output = resolve_type(method.output_type.as_deref().unwrap_or(""), package);
-        let _proto_method_path = format!(
-            "/{}.{}/{}",
-            package,
-            name,
-            method.name.as_deref().unwrap_or("Unknown")
-        );
+        let method_name = to_snake(method.name.as_deref().unwrap_or("unknown"));
+        let input = type_path(method.input_type.as_deref().unwrap_or(""));
+        let output = type_path(method.output_type.as_deref().unwrap_or(""));
 
         buf.push_str(&format!(
             "\n    /// Stub for `{method_name}` -- implement transport layer to connect.\n"
@@ -117,10 +115,6 @@ fn gen_client_stub(svc: &ServiceDescriptorProto, package: &str) -> String {
 
     buf.push_str("}\n");
     buf
-}
-
-fn resolve_type(fqn: &str, current_scope: &str) -> String {
-    fqn_to_rust_path(fqn, current_scope)
 }
 
 /// Error type for service operations.

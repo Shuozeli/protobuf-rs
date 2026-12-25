@@ -87,8 +87,13 @@ fn conformance_simple() {
 // that aren't self-contained. Skipped for single-file conformance test.
 // TODO: Use analyze_files() with proper file resolver for multi-file tests.
 
-// proto2_features.proto uses Group fields which aren't supported in runtime codegen yet.
-// TODO: Add group field support to runtime codegen.
+#[test]
+fn conformance_proto2_features() {
+    conformance_check(
+        &std::fs::read_to_string(workspace_root().join("testdata/proto2_features.proto")).unwrap(),
+        "proto2_features",
+    );
+}
 
 // ---------------------------------------------------------------------------
 // Upstream protos (parser compatibility tests)
