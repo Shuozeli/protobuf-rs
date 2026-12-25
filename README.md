@@ -23,11 +23,11 @@ The program also has generators that `protoc` does not have:
 - Ergonomic message fields (`MessageField<T>` with static default deref)
 - Unknown field preservation for round-trip fidelity
 - Two-pass O(n) serialization via `CachedSize`
-- Proto3 JSON mapping via serde (optional `json` feature)
+- The JSON format of Protobuf, also for serde (optional `json` feature)
 - `no_std + alloc` support
 - Deterministic map encoding (`BTreeMap`)
 - Extension field typed accessors
-- Wire-compatible with prost and protoc for the types that are tested; see [Limits](#limits-of-the-runtime-backend)
+- Passes the official conformance tests for the binary and JSON formats, but for one; see [Limits](#limits-of-the-runtime-backend)
 
 **Prost Backend** (`--prost_out`)
 - Generates `prost`-compatible Rust structs with derive macros
@@ -53,11 +53,12 @@ The program also has generators that `protoc` does not have:
 | `generators/*` | The generators of `protoc`, one crate per language |
 | `cpp-api` | The C++ library API of `protoc` on top of this compiler, to run the C++ tests of protobuf |
 | `codegen` | The generators that `protoc` does not have |
-| `runtime` | Wire format, `Message` trait, views, serde, extensions |
+| `runtime` | Wire format, `Message` trait, views, JSON, extensions |
 | `wkt` | Pre-generated well-known types for the runtime backend |
 | `annotator` | Binary walker with byte-level annotation |
 | `proto-gen` | Random `.proto` schema and binary data generator |
 | `conformance` | Tests with real-world `.proto` files |
+| `conformance-testee` | Runs the official conformance tests of Protobuf on the runtime backend |
 | `test-utils` | Shared test helpers |
 | `wasm-api` | WASM bindings for browser-based compilation |
 
@@ -92,7 +93,7 @@ The output directory must exist, as with `protoc`.
 
 | Flag | Output | Runtime dependency | Notes |
 |------|--------|--------------------|-------|
-| `--runtime_out=DIR` | `package.rs` | `protoc-rs-runtime` | Rust types with wire encode/decode, owned and zero-copy views; `--runtime_opt=json` adds serde |
+| `--runtime_out=DIR` | `package.rs` | `protoc-rs-runtime` | Rust types with wire encode/decode, owned and zero-copy views; `--runtime_opt=json` adds the JSON format of Protobuf |
 | `--prost_out=DIR` | `package.rs` | `prost` | Prost-compatible Rust structs and enums |
 | `--ts_out=DIR`, `--nodejs_out=DIR` | `package.ts` | none | TypeScript interfaces, enums, oneof unions, maps |
 | `--dataclass_out=DIR` | `package.py` | Python standard library | `dataclass(slots=True)` models and `IntEnum` enums |
@@ -133,13 +134,49 @@ assert_eq!(view.name, "Alice"); // &str pointing into `bytes`
 let owned: Person = view.into();
 ```
 
+### Modules
+
+Put the generated files into modules like their packages: the code of `a.b` finds the types of `a.c` in `super::c`. `protoc-rs-wkt` has the module `google` with the well-known types.
+
+```rust
+pub mod shop {
+    #[path = "shop.v1.rs"]
+    pub mod v1;
+}
+pub use protoc_rs_wkt::google;
+```
+
+Code for a `service` needs the crate `async-trait`. The view of a message `Role` is `RoleView`, or `RoleBorrowedView` if the schema has a type `RoleView` in the same place.
+
+### Presence, defaults and extensions
+
+- Fields that know whether they are set are `Option<T>`, `required` ones too. `decode` gives an error with the paths of missing `required` fields, unless `DecodeOptions::allow_partial` is set. `encode` does not check them; use `check_initialized`.
+- A field `port` with a default in the schema has a method `port_or_default()`.
+- An extension is a static such as `MY_EXTENSION`, with `get` and `set` for the unknown fields of a message.
+
+### JSON
+
+With `--runtime_opt=json` the messages have the JSON format of Protobuf, for `protoc_rs_runtime::json` and for serde. `--runtime_opt=json=NAME` puts that code behind the Cargo feature `NAME`. `google.protobuf.Any` needs a `TypeRegistry`, which the generated function `register_types` of each package fills.
+
+```rust
+let text = protoc_rs_runtime::json::to_string(&msg).unwrap();
+let read: Person = protoc_rs_runtime::json::from_str(&text).unwrap();
+```
+
+### Official conformance tests
+
+The runtime passes 5821 of the 5822 binary and JSON tests of Protobuf 37.1, the recommended ones included, for proto2, proto3 and all editions. The answers are recorded in `testdata/conformance/cases.bin` and `cargo test` checks them again. To run the official program:
+
+```bash
+conformance-testee/run.sh path/to/conformance_test_runner
+```
+
 ### Limits of the runtime backend
 
-- `features` on single fields and enums are ignored; only those of the file count.
-- Missing `required` fields are not reported.
-- Unknown values of closed enums are kept in the field.
-- Groups are not supported.
-- The JSON output is that of serde, not the official Protobuf JSON format.
+- There is no text format. The official suite skips its 909 tests for it.
+- The content of extensions is only checked when they are read. This is the one test that fails, and it also means that missing `required` fields in extensions are not reported.
+- Strings that are not UTF-8 are an error in proto2 too, where the official libraries accept them.
+- Views do not keep unknown fields.
 
 ## Performance
 

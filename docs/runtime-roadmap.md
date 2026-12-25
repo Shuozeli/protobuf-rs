@@ -1,4 +1,4 @@
-<!-- agent-updated: 2026-12-25T00:50:35Z -->
+<!-- agent-updated: 2026-12-25T14:55:21Z -->
 # Runtime Roadmap
 
 ## Completed (Phases 1-5)
@@ -47,75 +47,23 @@
 - [x] Extension support (ExtensionDescriptor + MessageExtensionDescriptor with typed accessors)
 - [x] gRPC service generation (server traits + client stubs with runtime Message types)
 
-### High Priority (Original tasks, now done)
+- [x] Groups, `DELIMITED` encoding, closed enums and features on single fields
+- [x] Errors for missing `required` fields
+- [x] Official JSON format, with well-known types, `Any` and custom enum names
+- [x] Official conformance tests (`conformance-testee`)
 
-#### Packed repeated ENCODING in codegen
-- **What**: Codegen emits unpacked encoding for repeated scalars. Proto3 default is packed.
-- **Why**: Wire output won't match protoc. Other decoders expect packed for proto3.
-- **Where**: `codegen/src/rust_gen_runtime.rs` -> `gen_field_write_to` and `gen_field_compute_size`
-  for `FieldLabel::Repeated` with packable types.
-- **How**: Use `wire::encode_packed_varints` / `wire::encode_packed_fixed32` etc. from runtime.
-  Gate on `features.packed_by_default` (true for proto3/editions, false for proto2).
-- **Test**: Add e2e test that encodes with our runtime, decodes with prost, and verifies equality.
+### Open
 
-#### Into<Owned> conversion: FooView<'a> -> Foo
-- **What**: Generate `impl<'a> From<FooView<'a>> for Foo` on every message.
-- **Why**: Views are read-only. Users need to promote to owned for storage/mutation.
-- **Where**: `codegen/src/rust_gen_runtime.rs` -> add `gen_view_into_owned` after view struct.
-- **How**: For each field: `&str -> String` (`.to_string()`), `&[u8] -> Vec<u8>` (`.to_vec()`),
-  scalars copy, nested views recurse. `MessageField::some(inner.into())` for nested.
-- **Test**: e2e test that decodes as view, converts to owned, re-encodes, verifies match.
-
-#### Conformance test: 29 real-world protos through runtime codegen
-- **What**: Run all protos in `testdata/` through `--runtime_out`, compile the output.
-- **Why**: Will flush out edge cases in real schemas (Kubernetes, gRPC, Envoy, etc.).
-- **Where**: New test file `compiler/tests/runtime_conformance_test.rs`.
-- **How**: Similar to `codegen_compile_test.rs` but using `generate_rust_runtime`.
-  For each proto in testdata, generate runtime code, write to temp project, `cargo check`.
-- **Expected issues**: Cross-package references, deeply nested types, group fields,
-  proto2-specific features, keyword field names.
-
-### Medium Priority
-
-#### Map field deterministic encoding
-- **What**: HashMap iteration order is non-deterministic. Re-encoded messages aren't byte-stable.
-- **Why**: Some systems (caching, dedup) rely on deterministic encoding.
-- **Where**: `codegen/src/rust_gen_runtime.rs` -> `gen_field_write_to` for map fields.
-- **How**: Sort map entries by key before writing. Use `BTreeMap` instead of `HashMap`,
-  or sort in `write_to`. Prefer BTreeMap in generated structs for determinism.
-- **Note**: This is a breaking API change if users depend on HashMap. Consider a codegen option.
-
-#### Extension support in runtime codegen
-- **What**: Parser handles `extend` blocks but runtime codegen ignores them.
-- **Where**: `codegen/src/rust_gen_runtime.rs` -- need new `gen_extension` method.
-- **How**: Extensions store values in `UnknownFields`. Generate typed accessor methods
-  that decode from unknown fields on access (lazy, like buffa).
-- **Reference**: See buffa's extension design in `buffa/src/extension.rs`.
-
-#### gRPC integration with runtime types
-- **What**: `pure-grpc-rs` currently works with prost types. Update for runtime types.
-- **Where**: `codegen/src/service_gen.rs` (behind `grpc` feature).
-- **How**: Generated service traits need `Message` bound instead of `prost::Message`.
-  The `tonic`-compatible layer needs adaptation.
-
-## Phase 7: Polish
-
-#### build.rs helper crate (removed)
-- **What**: `protoc-rs-build` crate for compile-time code generation from `build.rs`.
-- **Why**: Standard pattern for protobuf in Rust (like `prost-build`).
-- **How**: Wraps `protoc_rs_analyzer::analyze_files` + `protoc_rs_codegen::generate_rust_runtime`.
-  Writes output to `OUT_DIR`, emits `include!()` instructions.
-
-#### Proto2 custom default values
-- **What**: Proto2 fields can have `[default = 42]`. Currently ignored.
-- **Where**: `codegen/src/rust_gen_runtime.rs` -> `field_default_value` and `gen_default_impl`.
-- **How**: Read `FieldDescriptorProto.default_value` string, parse to Rust literal.
-  Affects Default impl and MessageField deref behavior.
+- Text format.
+- Check extensions while decoding, with a registry in `DecodeOptions`.
+- Keep strings of proto2 that are not UTF-8.
+- Client and server code for a gRPC library. The generated traits do not
+  depend on one.
 
 ## Architecture Notes for Future Work
 
 ### Codegen string generation pattern
-The codegen uses `push_line()` to emit Rust source as strings. All runtime type
+The codegen uses `CodeWriter` to emit Rust source as strings. All runtime type
 references must be fully-qualified (`protoc_rs_runtime::CachedSize`, not `CachedSize`)
 to prevent name collisions with proto types. See `docs/runtime-architecture.md`.
 
@@ -128,19 +76,13 @@ to prevent name collisions with proto types. See `docs/runtime-architecture.md`.
 - **Serde tests**: Gated behind `#[cfg(feature = "json")]`
 
 ### WKT regeneration
-The WKT crate (`wkt/`) contains checked-in generated code. To regenerate:
-```bash
-cargo run -p protoc-rs-compiler -- --runtime_out /tmp/wkt_gen \
-  analyzer/src/well_known_protos/google/protobuf/*.proto \
-  analyzer/src/well_known_protos/google/rpc/*.proto \
-  -I analyzer/src/well_known_protos/
-```
-Then copy, remove `#![allow(...)]` inner attributes, deduplicate imports,
-and fix `google::protobuf::` -> `crate::google_protobuf::` in google_rpc.rs.
+The files in `wkt/src/google` are generated code. `wkt/regenerate.sh` writes
+them again.
 
 ### Key files to read first
-1. `runtime/src/message.rs` -- Message trait definition
-2. `runtime/src/wire.rs` -- wire format primitives
-3. `codegen/src/rust_gen_runtime.rs` -- the codegen (2300+ lines)
-4. `codegen/src/features.rs` -- editions feature resolution
-5. `compiler/tests/runtime_e2e_test.rs` -- how e2e tests work
+1. `runtime/src/field.rs`, `runtime/src/codec.rs` -- how fields are read and written
+2. `runtime/src/message.rs` -- Message trait definition
+3. `runtime/src/wire.rs` -- wire format primitives
+4. `codegen/src/rust_gen_runtime.rs` -- the codegen
+5. `codegen/src/runtime_model.rs` -- from the descriptor pool to Rust fields
+6. `compiler/tests/runtime_e2e_test.rs` -- how e2e tests work

@@ -1,4 +1,4 @@
-<!-- agent-updated: 2026-12-25T04:00:00Z -->
+<!-- agent-updated: 2026-12-25T14:55:21Z -->
 # Compatibility with protoc
 
 `protoc-rs` is meant to replace the official `protoc` 37.1 (runtime version
@@ -29,7 +29,7 @@ These flags do not exist in `protoc`:
 | Flag | Output |
 |---|---|
 | `--prost_out` | Rust types for `prost` |
-| `--runtime_out` | Rust types for `protoc-rs-runtime`; `--runtime_opt=json` adds serde support |
+| `--runtime_out` | Rust types for `protoc-rs-runtime`; `--runtime_opt=json` adds the JSON format of Protobuf |
 | `--ts_out`, `--nodejs_out` | TypeScript interfaces |
 | `--dataclass_out` | Python dataclasses |
 
