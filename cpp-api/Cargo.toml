@@ -1,0 +1,16 @@
+[package]
+name = "protoc-rs-cpp-api"
+version = "0.1.0"
+edition = "2021"
+description = "The C++ library API of protoc (Parser, Importer, CommandLineInterface, generators), implemented by protoc-rs"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+doctest = false
+
+[dependencies]
+protoc-rs-analyzer = { path = "../analyzer" }
+protoc-rs-compiler = { path = "../compiler" }
+protoc-rs-parser = { path = "../parser" }
+protoc-rs-schema = { path = "../schema" }

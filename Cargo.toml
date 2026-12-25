@@ -7,6 +7,7 @@ members = [
     "annotator",
     "codegen",
     "compiler",
+    "cpp-api",
     "generator",
     "generators/cpp",
     "generators/csharp",
