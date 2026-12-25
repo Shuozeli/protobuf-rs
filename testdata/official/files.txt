@@ -1,0 +1,717 @@
+file 25
+google/protobuf/any.proto
+exit 1
+0
+stderr 0
+
+output 21
+5459 b91f7ede2d5417e7
+
+file 30
+google/protobuf/any_test.proto
+exit 1
+0
+stderr 0
+
+output 21
+6336 675a7c4517978d35
+
+file 25
+google/protobuf/api.proto
+exit 1
+0
+stderr 0
+
+output 22
+28523 fec5e5ce3803b541
+
+file 34
+google/protobuf/cpp_features.proto
+exit 1
+0
+stderr 0
+
+output 22
+82513 17f9c5923b8c53d7
+
+file 38
+google/protobuf/cpp_file_options.proto
+exit 1
+0
+stderr 0
+
+output 22
+80562 9e6f53d6ffa044e2
+
+file 33
+google/protobuf/cpp_options.proto
+exit 1
+0
+stderr 0
+
+output 22
+81088 cd9ff07836d02114
+
+file 32
+google/protobuf/descriptor.proto
+exit 1
+0
+stderr 0
+
+output 22
+79678 0cdb8f867dfaf6a4
+
+file 30
+google/protobuf/duration.proto
+exit 1
+0
+stderr 0
+
+output 21
+4826 776bea7ce86260b8
+
+file 38
+google/protobuf/edition_unittest.proto
+exit 1
+0
+stderr 395
+PROTOS/google/protobuf/edition_unittest.proto: warning: Generic services (cc_generic_services, java_generic_services, and py_generic_services) are deprecated in favor of using plugins that generate code specific to your particular RPC system. Additional code generator options may be required to enable generic services and total removal of these options is planned in future breaking releases.
+
+output 23
+231676 06aa640ce7f073c0
+
+file 27
+google/protobuf/empty.proto
+exit 1
+0
+stderr 0
+
+output 21
+2306 d9ecf8883d03fb15
+
+file 32
+google/protobuf/field_mask.proto
+exit 1
+0
+stderr 0
+
+output 21
+7681 0764bfa97d1da6ce
+
+file 52
+google/protobuf/internal_metadata_locator_test.proto
+exit 1
+0
+stderr 0
+
+output 20
+355 cabeb9d901516fa7
+
+file 38
+google/protobuf/internal_options.proto
+exit 1
+0
+stderr 0
+
+output 22
+81385 1340eaae3ba18d15
+
+file 44
+google/protobuf/json_enumvalue_options.proto
+exit 1
+0
+stderr 0
+
+output 22
+80737 8a278a8def2c50b4
+
+file 34
+google/protobuf/json_options.proto
+exit 1
+0
+stderr 0
+
+output 22
+81342 45e1b5dfe2bd5e5e
+
+file 40
+google/protobuf/late_loaded_option.proto
+exit 1
+0
+stderr 0
+
+output 22
+80122 96b3a0b31771bed7
+
+file 45
+google/protobuf/late_loaded_option_user.proto
+exit 1
+0
+stderr 0
+
+output 22
+80373 3567725ccb6feaf9
+
+file 39
+google/protobuf/map_lite_unittest.proto
+exit 1
+0
+stderr 0
+
+output 22
+60186 979bba6b11998747
+
+file 41
+google/protobuf/map_proto2_unittest.proto
+exit 1
+0
+stderr 0
+
+output 22
+15459 4727756afa8417e9
+
+file 41
+google/protobuf/map_proto3_unittest.proto
+exit 1
+0
+stderr 0
+
+output 21
+1459 ed6706abf1771fba
+
+file 34
+google/protobuf/map_unittest.proto
+exit 1
+0
+stderr 0
+
+output 23
+178023 59a42cffccfccf83
+
+file 40
+google/protobuf/only_one_enum_test.proto
+exit 1
+0
+stderr 0
+
+output 20
+462 d4a2a0e38effde6e
+
+file 45
+google/protobuf/sample_messages_edition.proto
+exit 1
+0
+stderr 0
+
+output 23
+116835 519e3e0e1cc9b93e
+
+file 36
+google/protobuf/source_context.proto
+exit 1
+0
+stderr 0
+
+output 21
+2369 13f22578172c8e37
+
+file 28
+google/protobuf/struct.proto
+exit 1
+0
+stderr 0
+
+output 21
+4984 3ea6c1beb04e6215
+
+file 42
+google/protobuf/test_messages_proto2.proto
+exit 1
+0
+stderr 0
+
+output 22
+38108 3e9fda39cb668cd5
+
+file 42
+google/protobuf/test_messages_proto3.proto
+exit 1
+0
+stderr 0
+
+output 22
+63721 62450d52cfecbef5
+
+file 31
+google/protobuf/timestamp.proto
+exit 1
+0
+stderr 0
+
+output 21
+6484 4efeafd5f476fde4
+
+file 26
+google/protobuf/type.proto
+exit 1
+0
+stderr 0
+
+output 22
+18683 af4116caf6b24432
+
+file 30
+google/protobuf/unittest.proto
+exit 1
+0
+stderr 387
+PROTOS/google/protobuf/unittest.proto: warning: Generic services (cc_generic_services, java_generic_services, and py_generic_services) are deprecated in favor of using plugins that generate code specific to your particular RPC system. Additional code generator options may be required to enable generic services and total removal of these options is planned in future breaking releases.
+
+output 23
+163072 b0f68a69129e6df4
+
+file 36
+google/protobuf/unittest_arena.proto
+exit 1
+0
+stderr 0
+
+output 20
+794 1ec3ec5dd84ea94a
+
+file 46
+google/protobuf/unittest_custom_features.proto
+exit 1
+0
+stderr 0
+
+output 22
+88952 ef98660bd66b941c
+
+file 45
+google/protobuf/unittest_custom_options.proto
+exit 1
+0
+stderr 402
+PROTOS/google/protobuf/unittest_custom_options.proto: warning: Generic services (cc_generic_services, java_generic_services, and py_generic_services) are deprecated in favor of using plugins that generate code specific to your particular RPC system. Additional code generator options may be required to enable generic services and total removal of these options is planned in future breaking releases.
+
+output 23
+109449 65fce4c8e0fa8610
+
+file 54
+google/protobuf/unittest_custom_options_unlinked.proto
+exit 1
+0
+stderr 0
+
+output 22
+81025 bebe72e67b27818f
+
+file 40
+google/protobuf/unittest_delimited.proto
+exit 1
+0
+stderr 0
+
+output 21
+4289 6bdace8fa28a45b6
+
+file 47
+google/protobuf/unittest_delimited_import.proto
+exit 1
+0
+stderr 0
+
+output 20
+309 828ad563bb32fc97
+
+file 50
+google/protobuf/unittest_drop_unknown_fields.proto
+exit 1
+0
+stderr 0
+
+output 21
+1692 40661de854fd2f96
+
+file 49
+google/protobuf/unittest_embed_optimize_for.proto
+exit 1
+0
+stderr 0
+
+output 23
+166158 4e395ebe66ccf5a0
+
+file 36
+google/protobuf/unittest_empty.proto
+exit 1
+0
+stderr 0
+
+output 20
+610 8479132c8657b52b
+
+file 50
+google/protobuf/unittest_enormous_descriptor.proto
+exit 1
+0
+stderr 0
+
+output 23
+434993 0c5e68cc389d7e3b
+
+file 44
+google/protobuf/unittest_extension_set.proto
+exit 1
+0
+stderr 0
+
+output 20
+973 3f46cc2f9db254cd
+
+file 39
+google/protobuf/unittest_features.proto
+exit 1
+0
+stderr 0
+
+output 22
+90749 cee61ac924c56792
+
+file 46
+google/protobuf/unittest_fuzz_extensions.proto
+exit 1
+0
+stderr 0
+
+output 23
+112405 a8fa9d4a38ca739c
+
+file 37
+google/protobuf/unittest_import.proto
+exit 1
+0
+stderr 0
+
+output 21
+2302 468cc6811e681cbc
+
+file 42
+google/protobuf/unittest_import_lite.proto
+exit 1
+0
+stderr 0
+
+output 21
+1639 73444265a9744400
+
+file 44
+google/protobuf/unittest_import_option.proto
+exit 1
+0
+stderr 0
+
+output 23
+111833 a40caf5aaff212cc
+
+file 44
+google/protobuf/unittest_import_public.proto
+exit 1
+0
+stderr 0
+
+output 20
+594 75cd1641fd781db6
+
+file 49
+google/protobuf/unittest_import_public_lite.proto
+exit 1
+0
+stderr 0
+
+output 20
+620 8f6c0df116b194f7
+
+file 47
+google/protobuf/unittest_invalid_features.proto
+exit 1
+0
+stderr 0
+
+output 22
+80490 f6073c125c3f3c0e
+
+file 48
+google/protobuf/unittest_lazy_dependencies.proto
+exit 1
+0
+stderr 405
+PROTOS/google/protobuf/unittest_lazy_dependencies.proto: warning: Generic services (cc_generic_services, java_generic_services, and py_generic_services) are deprecated in favor of using plugins that generate code specific to your particular RPC system. Additional code generator options may be required to enable generic services and total removal of these options is planned in future breaking releases.
+
+output 22
+84985 aaab0c692cd772be
+
+file 62
+google/protobuf/unittest_lazy_dependencies_custom_option.proto
+exit 1
+0
+stderr 419
+PROTOS/google/protobuf/unittest_lazy_dependencies_custom_option.proto: warning: Generic services (cc_generic_services, java_generic_services, and py_generic_services) are deprecated in favor of using plugins that generate code specific to your particular RPC system. Additional code generator options may be required to enable generic services and total removal of these options is planned in future breaking releases.
+
+output 22
+83047 c2f8857c0051dbb8
+
+file 53
+google/protobuf/unittest_lazy_dependencies_enum.proto
+exit 1
+0
+stderr 410
+PROTOS/google/protobuf/unittest_lazy_dependencies_enum.proto: warning: Generic services (cc_generic_services, java_generic_services, and py_generic_services) are deprecated in favor of using plugins that generate code specific to your particular RPC system. Additional code generator options may be required to enable generic services and total removal of these options is planned in future breaking releases.
+
+output 21
+1579 23b3c60dcbb4c231
+
+file 46
+google/protobuf/unittest_legacy_features.proto
+exit 1
+0
+stderr 0
+
+output 22
+85296 d5327f1db4f1fe3c
+
+file 35
+google/protobuf/unittest_lite.proto
+exit 1
+0
+stderr 0
+
+output 22
+48430 d0cc77da821e4eef
+
+file 48
+google/protobuf/unittest_lite_edition_2024.proto
+exit 1
+0
+stderr 0
+
+output 20
+343 aa2972185c6f1998
+
+file 51
+google/protobuf/unittest_lite_imports_nonlite.proto
+exit 1
+0
+stderr 0
+
+output 23
+164012 9f92447d5eb3064e
+
+file 35
+google/protobuf/unittest_mset.proto
+exit 1
+0
+stderr 0
+
+output 21
+5347 0ac04bb873ae51ec
+
+file 47
+google/protobuf/unittest_mset_wire_format.proto
+exit 1
+0
+stderr 0
+
+output 21
+1139 ea802e72405f1abd
+
+file 48
+google/protobuf/unittest_no_field_presence.proto
+exit 1
+0
+stderr 0
+
+output 23
+255461 41162989a5c096f9
+
+file 50
+google/protobuf/unittest_no_generic_services.proto
+exit 1
+0
+stderr 0
+
+output 21
+1146 25f5eb39e4d9c816
+
+file 41
+google/protobuf/unittest_no_package.proto
+exit 1
+0
+stderr 0
+
+output 22
+82406 20643a625ee63d34
+
+file 43
+google/protobuf/unittest_optimize_for.proto
+exit 1
+0
+stderr 0
+
+output 23
+164939 d5731b7bada33046
+
+file 52
+google/protobuf/unittest_preserve_unknown_enum.proto
+exit 1
+0
+stderr 0
+
+output 21
+3031 994be45e4a65faba
+
+file 53
+google/protobuf/unittest_preserve_unknown_enum2.proto
+exit 1
+0
+stderr 0
+
+output 21
+1762 b0da51bbb1c67d66
+
+file 37
+google/protobuf/unittest_proto3.proto
+exit 1
+0
+stderr 0
+
+output 22
+22806 74498db09efe1327
+
+file 43
+google/protobuf/unittest_proto3_arena.proto
+exit 1
+0
+stderr 0
+
+output 22
+19525 4676659a7e05f8f2
+
+file 48
+google/protobuf/unittest_proto3_arena_lite.proto
+exit 1
+0
+stderr 0
+
+output 22
+15900 4a199e1ac246b3e6
+
+file 48
+google/protobuf/unittest_proto3_bad_macros.proto
+exit 1
+0
+stderr 0
+
+output 21
+3458 d18fdee928c152e8
+
+file 48
+google/protobuf/unittest_proto3_extensions.proto
+exit 1
+0
+stderr 0
+
+output 22
+80272 61aaa69c4b097c94
+
+file 42
+google/protobuf/unittest_proto3_lite.proto
+exit 1
+0
+stderr 0
+
+output 22
+15767 a497e76cb355312b
+
+file 46
+google/protobuf/unittest_proto3_optional.proto
+exit 1
+0
+stderr 0
+
+output 22
+85077 b1ddbb46ba9f5207
+
+file 40
+google/protobuf/unittest_redaction.proto
+exit 1
+0
+stderr 0
+
+output 22
+89025 95ff6ca601b24bfe
+
+file 40
+google/protobuf/unittest_retention.proto
+exit 1
+0
+stderr 0
+
+output 22
+85101 adfd155a8d002837
+
+file 42
+google/protobuf/unittest_string_type.proto
+exit 1
+0
+stderr 0
+
+output 22
+83094 1ecadbd211a2b6c8
+
+file 42
+google/protobuf/unittest_string_view.proto
+exit 1
+0
+stderr 0
+
+output 21
+1563 23a6af393e777adb
+
+file 53
+google/protobuf/unittest_utf8_string_extensions.proto
+exit 1
+0
+stderr 0
+
+output 20
+797 aa9ea1ff467e5fc4
+
+file 47
+google/protobuf/unittest_well_known_types.proto
+exit 1
+0
+stderr 0
+
+output 22
+73309 7fed62eefcd112f1
+
+file 30
+google/protobuf/wrappers.proto
+exit 1
+0
+stderr 0
+
+output 21
+5880 92b5818a9a7ee1df
+
+file 37
+google/protobuf/compiler/plugin.proto
+exit 1
+0
+stderr 0
+
+output 22
+89404 6218d2db419f60b5
+

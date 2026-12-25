@@ -1,0 +1,9311 @@
+set 505
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2024
+    message_type {
+      name: "ExportMessage"
+      visibility: VISIBILITY_EXPORT
+
+      nested_type { name: "LocalMessage" visibility: VISIBILITY_EXPORT }
+      enum_type {
+        name: "LocalEnum"
+        value { name: "DEFAULT" number: 0 }
+        visibility: VISIBILITY_LOCAL
+      }
+    }
+    enum_type {
+      name: "ExportEnum"
+      value { name: "DEFAULT" number: 0 }
+      visibility: VISIBILITY_EXPORT
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+120 0790790f7f6b0e0e
+
+set 46
+file { name: "foo.proto" package: "Package"
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+22 3f13de3ffc9a67ff
+
+set 84
+file { name: "foo.proto"
+                        message_type { name: "Message" }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+24 89ad2c248337efd5
+
+set 127
+file { name: "foo.proto"
+                        package: "Package"
+                        message_type { name: "Message" }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+33 9ffd81ae3e090a03
+
+set 127
+file { name: "foo.proto"
+           package: "Package"
+           message_type { name: "Message" reserved_name: "Reserved" }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+43 7c9b64dcbc5e8df1
+
+set 254
+file { name: "foo.proto"
+                        package: "Package"
+                        message_type {
+                          name: "Message"
+                          field { name: 'field' number: 1 type: TYPE_INT64 }
+                        }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+55 e4e1c91aa8af4d54
+
+set 411
+file { name: "foo.proto"
+                        package: "Package"
+                        message_type {
+                          name: "Message"
+                          field {
+                            name: 'field'
+                            number: 1
+                            type: TYPE_INT64
+                            json_name: "other"
+                          }
+                        }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+55 98ff636f65de017a
+
+set 427
+file { name: "foo.proto"
+                        message_type {
+                          name: "Message"
+                          extension_range { start: 1 end: 2 }
+                        }
+                        extension {
+                          name: "extension"
+                          number: 1
+                          type: TYPE_INT32
+                          extendee: "Message"
+                        }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+70 3b69641100313df2
+
+set 470
+file { name: "foo.proto"
+                        package: "Package"
+                        message_type {
+                          name: "Message"
+                          extension_range { start: 1 end: 2 }
+                        }
+                        extension {
+                          name: "extension"
+                          number: 1
+                          type: TYPE_INT32
+                          extendee: "Message"
+                        }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+87 1787fbf025c2a65a
+
+set 223
+file { name: "foo.proto"
+           message_type {
+             name: "Message"
+             oneof_decl { name: "oneof" }
+             field { name: 'field' number: 1 type: TYPE_INT64 oneof_index: 0 }
+           }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+57 1d32682a10ca6977
+
+set 188
+file { name: "foo.proto"
+                        enum_type {
+                          name: "Enum"
+                          value { name: "VALUE" number: 1 }
+                        }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+32 19f69a8d5b9c5a50
+
+set 231
+file { name: "foo.proto"
+                        package: "Package"
+                        enum_type {
+                          name: "Enum"
+                          value { name: "VALUE" number: 1 }
+                        }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+41 e3f13b79219bf436
+
+set 240
+file { name: "foo.proto"
+                        enum_type {
+                          name: "Enum"
+                          value { name: "VALUE" number: 1 }
+                          reserved_name: "reserved"
+                        }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+42 0ebf3b990d0e9e7a
+
+set 122
+file { name: "foo.proto"
+                        package: "Package"
+                        service { name: "Service" }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+33 0fcb6e1786a26cc7
+
+set 260
+file { name: "foo.proto"
+                        message_type { name: "M" }
+                        service {
+                          name: "Service"
+                          method { name: "A" input_type: "M" output_type: "M" }
+                        }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+42 ee39e74dffbee038
+
+set 566
+file { name: 'foo.proto'
+                                package: 'foo'
+                                syntax: 'proto2'
+                                message_type {
+                                  name: 'FooMessage'
+                                  field {
+                                    name: 'f'
+                                    number: 1
+                                    type: TYPE_INT64
+                                    label: LABEL_OPTIONAL
+                                  }
+                                }
+                           
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+46 e2a017bb63e19b23
+
+set 387
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'proto2'
+                 message_type {
+                   name: 'FooMessage'
+                   field {
+                     name: 'f'
+                     number: 1
+                     type: TYPE_STRING
+                     label: LABEL_REPEATED
+                   }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+46 7ce92048eceb98ab
+
+set 566
+file { name: 'foo.proto'
+                                package: 'foo'
+                                syntax: 'proto3'
+                                message_type {
+                                  name: 'FooMessage'
+                                  field {
+                                    name: 'f'
+                                    number: 1
+                                    type: TYPE_INT64
+                                    label: LABEL_OPTIONAL
+                                  }
+                                }
+                           
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+54 04f8128ad0dbc670
+
+set 519
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'proto3'
+                 message_type {
+                   name: 'Foo'
+                   field {
+                     name: 'int_field'
+                     number: 1
+                     type: TYPE_INT32
+                     label: LABEL_OPTIONAL
+                     oneof_index: 0
+                     proto3_optional: true
+                   }
+                   oneof_decl { name: '_int_field' }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+81 5a155ad97ea5f4c9
+
+set 387
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'proto3'
+                 message_type {
+                   name: 'FooMessage'
+                   field {
+                     name: 'f'
+                     number: 1
+                     type: TYPE_STRING
+                     label: LABEL_REPEATED
+                   }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+54 d32b33ef71efe168
+
+set 582
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'proto2'
+                 message_type {
+                   name: "FooMessage"
+                   extension {
+                     name: "foo"
+                     number: 1
+                     label: LABEL_OPTIONAL
+                     type: TYPE_INT32
+                     extendee: "FooMessage2"
+                   }
+                 }
+                 message_type {
+                   name: "FooMessage2"
+                   extension_range { start: 1 end: 2 }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+89 acf4ca44c27c1a51
+
+set 455
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'editions'
+                 edition: EDITION_2023
+                 message_type {
+                   name: 'FooMessage'
+                   field {
+                     name: 'f'
+                     number: 1
+                     type: TYPE_INT64
+                     options { features { field_presence: EXPLICIT } }
+                   }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+66 053a208f5da773c6
+
+set 455
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'editions'
+                 edition: EDITION_2023
+                 message_type {
+                   name: 'FooMessage'
+                   field {
+                     name: 'f'
+                     number: 1
+                     type: TYPE_INT64
+                     options { features { field_presence: IMPLICIT } }
+                   }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+66 953304a0842084a3
+
+set 470
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'editions'
+                 edition: EDITION_2023
+                 message_type {
+                   name: 'FooMessage'
+                   field {
+                     name: 'f'
+                     number: 1
+                     type: TYPE_STRING
+                     oneof_index: 0
+                   }
+                   oneof_decl { name: "onebar" }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+71 370a8a7075d0d33f
+
+set 580
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'editions'
+                 edition: EDITION_2023
+                 message_type {
+                   name: 'FooMessage'
+                   field {
+                     name: 'f'
+                     number: 1
+                     type: TYPE_MESSAGE
+                     type_name: "Bar"
+                   }
+                 }
+                 message_type {
+                   name: 'Bar'
+                   field { name: 'int_field' number: 1 type: TYPE_INT32 }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+105 343826706c7e5c7d
+
+set 428
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'editions'
+                 edition: EDITION_2023
+                 message_type {
+                   name: 'FooMessage'
+                   field {
+                     name: 'f'
+                     number: 1
+                     type: TYPE_STRING
+                     label: LABEL_REPEATED
+                   }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+59 9eaa8b441b586bae
+
+set 623
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'editions'
+                 edition: EDITION_2023
+                 message_type {
+                   name: "FooMessage"
+                   extension {
+                     name: "foo"
+                     number: 1
+                     label: LABEL_OPTIONAL
+                     type: TYPE_INT32
+                     extendee: "FooMessage2"
+                   }
+                 }
+                 message_type {
+                   name: "FooMessage2"
+                   extension_range { start: 1 end: 2 }
+                 }
+            
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+102 c72694d581f1717c
+
+set 945
+file { 
+          name: 'foo.proto'
+          edition: EDITION_2024
+          dependency: 'bar.proto'
+          dependency: 'baz.proto'
+          option_dependency: 'qux.proto'
+          message_type {
+            name: 'Foo'
+            field {
+              name: 'bar'
+              number: 1
+              label: LABEL_OPTIONAL
+              type_name: 'Bar'
+            }
+            field {
+              name: 'baz'
+              number: 2
+              label: LABEL_OPTIONAL
+              type_name: 'Baz'
+            }
+            field {
+              name: 'moo'
+              number: 3
+              label: LABEL_OPTIONAL
+              type_name: '.corge.Moo'
+              type: TYPE_ENUM
+              options {
+                uninterpreted_option {
+                  name { name_part: 'grault' is_extension: true }
+                  positive_int_value: 1234
+                }
+              }
+            }
+          }
+        
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 283
+foo.proto: Import "bar.proto" was not found or had errors.
+foo.proto: Import "baz.proto" was not found or had errors.
+foo.proto: "Bar" is not defined.
+foo.proto: "Baz" is not defined.
+foo.proto: ".corge.Moo" is not defined.
+foo.proto: Import "qux.proto" was not found or had errors.
+
+output 4
+none
+
+set 194
+file { 
+                                              name: 'bar.proto'
+                                              message_type { name: 'Bar' }
+                                            
+ }
+file 9
+bar.proto
+exit 1
+0
+stderr 0
+
+output 19
+20 16aeca70abc4f3bc
+
+set 227
+file { 
+        name: 'extension.proto'
+        extension {
+          extendee: 'UnknownType'
+          name: 'some_extension'
+          number: 123
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+        }
+      
+ }
+file 15
+extension.proto
+exit 1
+1
+stderr 47
+extension.proto: "UnknownType" is not defined.
+
+output 4
+none
+
+set 151
+file { name: 'extension.proto'extension { extendee: 'UnknownType' name:'some_extension' number:123            label:LABEL_OPTIONAL type:TYPE_INT32 }
+ }
+file 15
+extension.proto
+exit 1
+1
+stderr 47
+extension.proto: "UnknownType" is not defined.
+
+output 4
+none
+
+set 786
+file { 
+        name: "unknown_custom_options.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          extendee: "google.protobuf.FileOptions"
+          name: "some_option"
+          number: 123456
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "some_option" is_extension: true }
+            positive_int_value: 1234
+          }
+          uninterpreted_option {
+            name { name_part: "unknown_option" is_extension: true }
+            positive_int_value: 1234
+          }
+          uninterpreted_option {
+            name { name_part: "optimize_for" is_extension: false }
+            identifier_value: "SPEED"
+          }
+        }
+      
+ }
+file 28
+unknown_custom_options.proto
+exit 1
+1
+stderr 177
+unknown_custom_options.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+unknown_custom_options.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 550
+file { 
+        name: "unknown_custom_options.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          extendee: "google.protobuf.FileOptions"
+          name: "some_option"
+          number: 123456
+          label: LABEL_OPTIONAL
+          type: TYPE_MESSAGE
+          type_name: "some_package.MissingMessage"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "some_option" is_extension: true }
+            aggregate_value: "foo: 1 bar { baz: FOO }"
+          }
+        }
+ }
+file 28
+unknown_custom_options.proto
+exit 1
+1
+stderr 177
+unknown_custom_options.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+unknown_custom_options.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 1209
+file { 
+        name: "unknown_custom_options.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          extendee: "google.protobuf.MessageOptions"
+          name: "some_option"
+          number: 123456
+          label: LABEL_OPTIONAL
+          type: TYPE_MESSAGE
+          type_name: "ExtensionType"
+        }
+        message_type {
+          name: "ExtensionType"
+          field { name: "int" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: "msg"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_MESSAGE
+            type_name: "some_package.MissingMessage"
+          }
+        }
+        message_type {
+          name: "MessageMissing"
+          options {
+            uninterpreted_option {
+              name { name_part: "some_option" is_extension: true }
+              aggregate_value: "int: 1 msg { baz: FOO }"
+            }
+          }
+        }
+        message_type {
+          name: "MessageValid"
+          options {
+            uninterpreted_option {
+              name { name_part: "some_option" is_extension: true }
+              aggregate_value: "int: 9"
+            }
+          }
+        }
+ }
+file 28
+unknown_custom_options.proto
+exit 1
+1
+stderr 256
+unknown_custom_options.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+unknown_custom_options.proto: "some_package.MissingMessage" is not defined.
+unknown_custom_options.proto: "google.protobuf.MessageOptions" is not defined.
+
+output 4
+none
+
+set 378
+file { 
+        name: "invalid_file_as_undeclared_dep.proto"
+        package: "undeclared"
+        message_type: {
+          name: "Mooo"
+          field { name: 'moo' number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: 'mooo'
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT64
+          }
+        }
+      
+ }
+file 36
+invalid_file_as_undeclared_dep.proto
+exit 1
+1
+stderr 146
+invalid_file_as_undeclared_dep.proto: Field number 1 has already been used in "undeclared.Mooo" by field "moo". Next available field number is 2.
+
+output 4
+none
+
+set 285
+file { 
+        name: "test.proto"
+        message_type: {
+          name: "Corge"
+          field {
+            name: 'mooo'
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: 'undeclared.Mooo'
+            type: TYPE_MESSAGE
+          }
+        }
+      
+ }
+file 10
+test.proto
+exit 1
+1
+stderr 46
+test.proto: "undeclared.Mooo" is not defined.
+
+output 4
+none
+
+set 846
+file { 
+        name: "custom_options_import.proto"
+        package: "proto2_unittest"
+        dependency: "google/protobuf/unittest_custom_options.proto"
+        options {
+          uninterpreted_option {
+            name { name_part: "file_opt1" is_extension: true }
+            positive_int_value: 1234
+          }
+          # Test a non-extension option too.  (At one point this failed due to a
+          # bug.)
+          uninterpreted_option {
+            name { name_part: "java_package" is_extension: false }
+            string_value: "foo"
+          }
+          # Test that enum-typed options still work too.  (At one point this
+          # also failed due to a bug.)
+          uninterpreted_option {
+            name { name_part: "optimize_for" is_extension: false }
+            identifier_value: "SPEED"
+          }
+        }
+      
+ }
+file 27
+custom_options_import.proto
+exit 1
+1
+stderr 113
+custom_options_import.proto: Import "google/protobuf/unittest_custom_options.proto" was not found or had errors.
+
+output 4
+none
+
+set 385
+file { name: "custom_options_import.proto"
+           edition: EDITION_2024
+           package: "proto2_unittest"
+           option_dependency: "google/protobuf/unittest_custom_options.proto"
+           options {
+             uninterpreted_option {
+               name { name_part: "file_opt1" is_extension: true }
+               positive_int_value: 1234
+             }
+           }
+ }
+file 27
+custom_options_import.proto
+exit 1
+1
+stderr 113
+custom_options_import.proto: Import "google/protobuf/unittest_custom_options.proto" was not found or had errors.
+
+output 4
+none
+
+set 517
+file { name: "custom_options_import.proto"
+           syntax: "editions"
+           edition: EDITION_2024
+           package: "proto2_unittest"
+           option_dependency: "google/protobuf/unittest_custom_options.proto"
+           message_type {
+             name: "Foo"
+             options {
+               uninterpreted_option {
+                 name { name_part: "complex_opt1" is_extension: true }
+                 aggregate_value: "[proto2_unittest.mooo]: 1234"
+               }
+             }
+           }
+ }
+file 27
+custom_options_import.proto
+exit 1
+1
+stderr 113
+custom_options_import.proto: Import "google/protobuf/unittest_custom_options.proto" was not found or had errors.
+
+output 4
+none
+
+set 938
+file { 
+        name: "custom_options_import.proto"
+        edition: EDITION_2024
+        package: "proto2_unittest"
+        option_dependency: "google/protobuf/unittest_custom_options.proto"
+        message_type {
+          name: "Foo"
+          options {
+            uninterpreted_option {
+              name { name_part: "complex_opt1" is_extension: true }
+              name { name_part: "foo" is_extension: false }
+              positive_int_value: 1234
+            }
+            uninterpreted_option {
+              name { name_part: "complex_opt1" is_extension: true }
+              name { name_part: "foo2" is_extension: false }
+              positive_int_value: 1234
+            }
+            uninterpreted_option {
+              name { name_part: "complex_opt1" is_extension: true }
+              name { name_part: "foo3" is_extension: false }
+              positive_int_value: 1234
+            }
+          }
+        }
+      
+ }
+file 27
+custom_options_import.proto
+exit 1
+1
+stderr 113
+custom_options_import.proto: Import "google/protobuf/unittest_custom_options.proto" was not found or had errors.
+
+output 4
+none
+
+set 933
+file { 
+        name: "custom_options_import.proto"
+        edition: EDITION_2024
+        package: "proto2_unittest"
+        option_dependency: "google/protobuf/unittest_custom_options.proto"
+        message_type {
+          name: "Foo"
+          options {
+            uninterpreted_option {
+              name { name_part: "complex_opt1" is_extension: true }
+              name { name_part: "foo4" is_extension: false }
+              positive_int_value: 12
+            }
+            uninterpreted_option {
+              name { name_part: "complex_opt1" is_extension: true }
+              name { name_part: "foo4" is_extension: false }
+              positive_int_value: 34
+            }
+            uninterpreted_option {
+              name { name_part: "complex_opt1" is_extension: true }
+              name { name_part: "foo4" is_extension: false }
+              positive_int_value: 56
+            }
+          }
+        }
+      
+ }
+file 27
+custom_options_import.proto
+exit 1
+1
+stderr 113
+custom_options_import.proto: Import "google/protobuf/unittest_custom_options.proto" was not found or had errors.
+
+output 4
+none
+
+set 957
+file { 
+        name: "custom_options_import.proto"
+        edition: EDITION_2024
+        package: "proto2_unittest"
+        option_dependency: "google/protobuf/unittest_custom_options.proto"
+        message_type {
+          name: "Foo"
+          options {
+            uninterpreted_option {
+              name { name_part: "complex_opt2" is_extension: true }
+              name { name_part: "barney" is_extension: false }
+              aggregate_value: "waldo: 1"
+            }
+            uninterpreted_option {
+              name { name_part: "complex_opt2" is_extension: true }
+              name { name_part: "barney" is_extension: false }
+              aggregate_value: "waldo: 10"
+            }
+            uninterpreted_option {
+              name { name_part: "complex_opt2" is_extension: true }
+              name { name_part: "barney" is_extension: false }
+              aggregate_value: "waldo: 100"
+            }
+          }
+        }
+      
+ }
+file 27
+custom_options_import.proto
+exit 1
+1
+stderr 113
+custom_options_import.proto: Import "google/protobuf/unittest_custom_options.proto" was not found or had errors.
+
+output 4
+none
+
+set 164
+file { 
+        name: "custom_options_import.proto"
+        package: "proto2_unittest"
+        dependency: "google/protobuf/unittest_custom_options.proto"
+      
+ }
+file 27
+custom_options_import.proto
+exit 1
+1
+stderr 113
+custom_options_import.proto: Import "google/protobuf/unittest_custom_options.proto" was not found or had errors.
+
+output 4
+none
+
+set 201
+file { 
+        name: "custom_options_import.proto"
+        edition: EDITION_2024
+        package: "proto2_unittest"
+        option_dependency: "google/protobuf/unittest_custom_options.proto"
+      
+ }
+file 27
+custom_options_import.proto
+exit 1
+0
+stderr 0
+
+output 20
+108 4f952e19c0157a11
+
+set 1189
+file { 
+        name: "foo.proto"
+        package: "proto2_unittest"
+        dependency: "google/protobuf/descriptor.proto"
+        options {
+          uninterpreted_option {
+            name { name_part: "proto2_unittest.cc_option1" is_extension: true }
+            positive_int_value: 1
+          }
+          uninterpreted_option {
+            name { name_part: "proto2_unittest.cc_option2" is_extension: true }
+            positive_int_value: 2
+          }
+        }
+        extension {
+          name: "cc_option1"
+          extendee: ".google.protobuf.FileOptions"
+          # This field number is intentionally chosen to be the same as
+          # (.fileopt1) defined in unittest_custom_options.proto (linked
+          # in this test binary). This is to test whether we are messing
+          # generated pool with custom descriptor pools when dealing with
+          # custom options.
+          number: 7736974
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+        }
+        extension {
+          name: "cc_option2"
+          extendee: ".google.protobuf.FileOptions"
+          number: 7736975
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 198
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: ".google.protobuf.FileOptions" is not defined.
+foo.proto: ".google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 671
+file { 
+        name: "foo.proto"
+        edition: EDITION_2024
+        package: "proto2_unittest"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "file_opt1"
+          number: 7739974
+          label: LABEL_OPTIONAL
+          type: TYPE_UINT64
+          extendee: ".google.protobuf.FieldOptions"
+          options {
+            feature_support {
+              edition_introduced: EDITION_2023
+              edition_deprecated: EDITION_2024
+              deprecation_warning: "warning"
+              edition_removed: EDITION_2024
+              removal_error: "Custom feature removal error"
+            }
+          }
+        }
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 141
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: ".google.protobuf.FieldOptions" is not defined.
+
+output 4
+none
+
+set 1045
+file { 
+        name: "foo.proto"
+        edition: EDITION_2024
+        package: "proto2_unittest"
+        dependency: "google/protobuf/descriptor.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "UNKNOWN" number: 0 }
+          value {
+            name: "VALUE"
+            number: 1
+            options {
+              feature_support {
+                edition_deprecated: EDITION_99997_TEST_ONLY
+                deprecation_warning: "warning"
+              }
+            }
+          }
+        }
+        message_type {
+          name: "Bar"
+          extension {
+            name: "bool_field"
+            number: 7739973
+            label: LABEL_OPTIONAL
+            type: TYPE_ENUM
+            type_name: "Foo"
+            extendee: ".google.protobuf.FieldOptions"
+            options {
+              feature_support {
+                edition_introduced: EDITION_2023
+                edition_deprecated: EDITION_2024
+                deprecation_warning: "warning"
+              }
+            }
+          }
+        }
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 141
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: ".google.protobuf.FieldOptions" is not defined.
+
+output 4
+none
+
+set 1096
+file { 
+        name: "foo.proto"
+        edition: EDITION_2024
+        package: "proto2_unittest"
+        dependency: "google/protobuf/descriptor.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "UNKNOWN" number: 0 }
+          value {
+            name: "VALUE"
+            number: 1
+            options {
+              feature_support {
+                edition_introduced: EDITION_2024
+                edition_deprecated: EDITION_99997_TEST_ONLY
+                deprecation_warning: "warning"
+              }
+            }
+          }
+        }
+        message_type {
+          name: "Bar"
+          extension {
+            name: "bool_field"
+            number: 7739971
+            label: LABEL_OPTIONAL
+            type: TYPE_ENUM
+            type_name: "Foo"
+            extendee: ".google.protobuf.FieldOptions"
+            options {
+              feature_support {
+                edition_introduced: EDITION_2023
+                edition_removed: EDITION_99998_TEST_ONLY
+                removal_error: "removed"
+              }
+            }
+          }
+        }
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 141
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: ".google.protobuf.FieldOptions" is not defined.
+
+output 4
+none
+
+set 117
+file { 
+        name: "foo.proto"
+        message_type { name: "Foo" }
+        message_type { name: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 60
+Symbol name "Foo" conflicts with the existing symbol "Foo".
+
+output 4
+none
+
+set 144
+file { 
+        name: "foo.proto"
+        package: "foo.bar"
+        message_type { name: "Foo" }
+        message_type { name: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 76
+Symbol name "foo.bar.Foo" conflicts with the existing symbol "foo.bar.Foo".
+
+output 4
+none
+
+set 80
+file { 
+        name: "foo.proto"
+        message_type { name: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+20 742ffcbda4f531c2
+
+set 80
+file { 
+        name: "bar.proto"
+        message_type { name: "Foo" }
+      
+ }
+file 9
+bar.proto
+exit 1
+0
+stderr 0
+
+output 19
+20 37726370bdcb5c1d
+
+set 80
+file { 
+        name: "foo.proto"
+        message_type { name: "foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+20 5e26dcbd073c2562
+
+set 62
+file { 
+        name: "bar.proto" package: "foo.bar"
+      
+ }
+file 9
+bar.proto
+exit 1
+0
+stderr 0
+
+output 19
+22 87ff06492629587b
+
+set 231
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "FOO" number: 1 }
+        }
+        enum_type {
+          name: "Bar"
+          value { name: "FOO" number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 247
+foo.proto: "FOO" is already defined.
+foo.proto: Note that enum values use C++ scoping rules, meaning that enum values are siblings of their type, not children of it.  Therefore, "FOO" must be unique within the global scope, not just within "Bar".
+
+output 4
+none
+
+set 254
+file { 
+        name: "foo.proto"
+        package: "pkg"
+        enum_type {
+          name: "Foo"
+          value { name: "FOO" number: 1 }
+        }
+        enum_type {
+          name: "Bar"
+          value { name: "FOO" number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 245
+foo.proto: "FOO" is already defined in "pkg".
+foo.proto: Note that enum values use C++ scoping rules, meaning that enum values are siblings of their type, not children of it.  Therefore, "FOO" must be unique within "pkg", not just within "Bar".
+
+output 4
+none
+
+set 67
+file { 
+        name: "foo.proto"
+        message_type {}
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 25
+foo.proto: Missing name.
+
+output 4
+none
+
+set 78
+file { 
+        name: "foo.proto"
+        message_type { name: "$" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 23
+Invalid symbol name: $
+
+output 4
+none
+
+set 60
+file { 
+        name: "foo.proto" package: "foo.$"
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 42
+foo.proto: "$" is not a valid identifier.
+
+output 4
+none
+
+set 157
+file { name: "bar.proto" package: "foo"message_type {   name: '\000\001\013.Bar'   field { name: "foo" number:  9 label:LABEL_OPTIONAL type:TYPE_INT32 } }
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 33
+Invalid symbol name: foo. .Bar
+
+output 4
+none
+
+set 60
+file { name: "bar\000\001\013.proto" package: "outer.foo"
+ }
+file 21
+bar\000\001\013.proto
+exit 1
+1
+stderr 93
+Could not find file in descriptor database: bar\000\001\013.proto: No such file or directory
+
+output 4
+none
+
+set 52
+file { name: "bar.proto" package: "\000\001\013."
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 43
+bar.proto: " ." contains null character.
+
+output 4
+none
+
+set 27
+file { name: "foo.proto"
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+13 d6d92a6ecd759595
+
+set 91
+file { 
+        name: "bar.proto" dependency: "foo.proto" dependency: "foo.proto"
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 166
+bar.proto: Import "foo.proto" was not found or had errors.
+bar.proto: Import "foo.proto" was listed twice.
+bar.proto: Import "foo.proto" was not found or had errors.
+
+output 4
+none
+
+set 67
+file { 
+        name: "bar.proto" dependency: "foo.proto"
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 59
+bar.proto: Import "foo.proto" was not found or had errors.
+
+output 4
+none
+
+set 88
+file { 
+        name: "bar.proto" dependency: "foo.proto" public_dependency: 1
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 103
+bar.proto: Import "foo.proto" was not found or had errors.
+bar.proto: Invalid public dependency index.
+
+output 4
+none
+
+set 64
+file { 
+        name: 'foo.proto' package: 'outer.foo'
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+24 4515c1d00724d406
+
+set 302
+file { 
+        name: 'bar.proto'
+        dependency: 'baz.proto'
+        package: 'outer.bar'
+        message_type {
+          name: 'Bar'
+          field {
+            name: 'bar'
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: 'foo.Foo'
+          }
+        }
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 96
+bar.proto: Import "baz.proto" was not found or had errors.
+bar.proto: "foo.Foo" is not defined.
+
+output 4
+none
+
+set 227
+file { 
+        name: "foo.proto"
+        message_type { name: "Foo" }
+        # Add another type so that the files aren't identical (in which case
+        # there would be no error).
+        enum_type { name: "Bar" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 50
+foo.proto: Enums must contain at least one value.
+
+output 4
+none
+
+set 647
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 9 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: "bar"
+            number: 10
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+          field {
+            name: "baz"
+            number: 19
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+          field {
+            name: "moo"
+            number: 20
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+          extension_range { start: 10 end: 20 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 175
+foo.proto: Extension range 10 to 19 includes field "bar" (10).
+foo.proto: Extension range 10 to 19 includes field "baz" (19).
+foo.proto: Suggested field numbers for Foo: 1, 2
+
+output 4
+none
+
+set 242
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range { start: 10 end: 20 }
+          extension_range { start: 20 end: 30 }
+          extension_range { start: 19 end: 21 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 164
+foo.proto: Extension range 19 to 20 overlaps with already-defined range 10 to 19.
+foo.proto: Extension range 19 to 20 overlaps with already-defined range 20 to 29.
+
+output 4
+none
+
+set 285
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 15
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+          reserved_range { start: 10 end: 20 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 94
+foo.proto: Field "foo" uses reserved number 15.
+foo.proto: Suggested field numbers for Foo: 1
+
+output 4
+none
+
+set 192
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range { start: 10 end: 20 }
+          reserved_range { start: 5 end: 15 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 74
+foo.proto: Extension range 10 to 19 overlaps with reserved range 5 to 14.
+
+output 4
+none
+
+set 192
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range { start: 10 end: 20 }
+          reserved_range { start: 5 end: 10 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+32 300411303b407575
+
+set 191
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          reserved_range { start: 10 end: 20 }
+          reserved_range { start: 5 end: 15 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 80
+foo.proto: Reserved range 5 to 14 overlaps with already-defined range 10 to 19.
+
+output 4
+none
+
+set 580
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 15
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+          field {
+            name: "bar"
+            number: 16
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+          field {
+            name: "baz"
+            number: 17
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+          reserved_name: "foo"
+          reserved_name: "bar"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 82
+foo.proto: Field name "foo" is reserved.
+foo.proto: Field name "bar" is reserved.
+
+output 4
+none
+
+set 122
+file { 
+        name: "foo.proto"
+        message_type { name: "Foo" reserved_name: "foo" reserved_name: "foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 56
+foo.proto: Field name "foo" is reserved multiple times.
+
+output 4
+none
+
+set 252
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          reserved_name: "foo"
+          reserved_name: "bar"
+          reserved_range { start: 5 end: 6 }
+          reserved_range { start: 10 end: 20 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+42 b49d80dce0587782
+
+set 262
+file { 
+    syntax: "editions"
+    edition: EDITION_2023
+    name: "foo.proto"
+    message_type {
+      name: "Foo"
+      reserved_name: "foo"
+      reserved_name: "bar"
+      reserved_range { start: 5 end: 6 }
+      reserved_range { start: 10 end: 20 }
+    }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+55 ea7293f1d6827321
+
+set 185
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "BAR" number: 15 }
+          reserved_range { start: 10 end: 20 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 53
+foo.proto: Enum value "BAR" uses reserved number 15.
+
+output 4
+none
+
+set 188
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "BAR" number: -15 }
+          reserved_range { start: -20 end: -10 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 54
+foo.proto: Enum value "BAR" uses reserved number -15.
+
+output 4
+none
+
+set 230
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "BAR" number: 0 }
+          reserved_range { start: 10 end: 20 }
+          reserved_range { start: 5 end: 15 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 80
+foo.proto: Reserved range 5 to 15 overlaps with already-defined range 10 to 20.
+
+output 4
+none
+
+set 230
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "BAR" number: 0 }
+          reserved_range { start: 10 end: 20 }
+          reserved_range { start: 5 end: 10 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 80
+foo.proto: Reserved range 5 to 10 overlaps with already-defined range 10 to 20.
+
+output 4
+none
+
+set 234
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "BAR" number: 0 }
+          reserved_range { start: -20 end: -10 }
+          reserved_range { start: -15 end: -5 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 84
+foo.proto: Reserved range -15 to -5 overlaps with already-defined range -20 to -10.
+
+output 4
+none
+
+set 233
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "BAR" number: 20 }
+          reserved_range { start: -20 end: 10 }
+          reserved_range { start: -15 end: 5 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 82
+foo.proto: Reserved range -15 to 5 overlaps with already-defined range -20 to 10.
+
+output 4
+none
+
+set 233
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "BAR" number: 20 }
+          reserved_range { start: -20 end: 10 }
+          reserved_range { start: 10 end: 10 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 82
+foo.proto: Reserved range 10 to 10 overlaps with already-defined range -20 to 10.
+
+output 4
+none
+
+set 185
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "BAR" number: 20 }
+          reserved_range { start: 11 end: 10 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 72
+foo.proto: Reserved range end number must be greater than start number.
+
+output 4
+none
+
+set 243
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "FOO" number: 15 }
+          value { name: "BAR" number: 15 }
+          reserved_name: "FOO"
+          reserved_name: "BAR"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 82
+foo.proto: Enum value "FOO" is reserved.
+foo.proto: Enum value "BAR" is reserved.
+
+output 4
+none
+
+set 200
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "FOO" number: 15 }
+          reserved_name: "foo"
+          reserved_name: "foo"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 56
+foo.proto: Enum value "foo" is reserved multiple times.
+
+output 4
+none
+
+set 431
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Foo"
+          value { name: "FOO" number: 3 }
+          reserved_name: "foo"
+          reserved_name: "bar"
+          reserved_range { start: -6 end: -6 }
+          reserved_range { start: -5 end: -4 }
+          reserved_range { start: -1 end: 1 }
+          reserved_range { start: 5 end: 5 }
+          reserved_range { start: 10 end: 19 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+114 9762ba5d36b9d632
+
+set 474
+file { 
+    syntax: "editions"
+    edition: EDITION_2023
+    name: "foo.proto"
+    enum_type {
+      name: "Foo"
+      value { name: "FOO" number: 3 }
+      options { features { enum_type: CLOSED } }
+      reserved_name: "foo"
+      reserved_name: "bar"
+      reserved_range { start: -6 end: -6 }
+      reserved_range { start: -5 end: -4 }
+      reserved_range { start: -1 end: 1 }
+      reserved_range { start: 5 end: 5 }
+      reserved_range { start: 10 end: 19 }
+    }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+134 3f71c524f3c936dc
+
+set 1677
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          # Invalid number.
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            default_value: "abc"
+          }
+          # Empty default value.
+          field {
+            name: "bar"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            default_value: ""
+          }
+          # Invalid boolean.
+          field {
+            name: "baz"
+            number: 3
+            label: LABEL_OPTIONAL
+            type: TYPE_BOOL
+            default_value: "abc"
+          }
+          # Messages can't have defaults.
+          field {
+            name: "moo"
+            number: 4
+            label: LABEL_OPTIONAL
+            type: TYPE_MESSAGE
+            default_value: "abc"
+            type_name: "Foo"
+          }
+          # Same thing, but we don't know that this field has message type until
+          # we look up the type name.
+          field {
+            name: "mooo"
+            number: 5
+            label: LABEL_OPTIONAL
+            default_value: "abc"
+            type_name: "Foo"
+          }
+          # Repeateds can't have defaults.
+          field {
+            name: "corge"
+            number: 6
+            label: LABEL_REPEATED
+            type: TYPE_INT32
+            default_value: "1"
+          }
+          # Invalid CEscaped bytes default.
+          field {
+            name: "bytes_default"
+            number: 7
+            label: LABEL_OPTIONAL
+            type: TYPE_BYTES
+            default_value: "\\"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 335
+foo.proto: Couldn't parse default value "abc".
+foo.proto: Couldn't parse default value "".
+foo.proto: Boolean default must be true or false.
+foo.proto: Messages can't have default values.
+foo.proto: Repeated fields can't have default values.
+foo.proto: Invalid escaping in default value.
+foo.proto: Messages can't have default values.
+
+output 4
+none
+
+set 238
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: -1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 98
+foo.proto: Field numbers must be positive integers.
+foo.proto: Suggested field numbers for Foo: 1
+
+output 4
+none
+
+set 246
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 0x70000000
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 105
+foo.proto: Field numbers cannot be greater than 536870911.
+foo.proto: Suggested field numbers for Foo: 1
+
+output 4
+none
+
+set 241
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "Foo"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 70
+foo.proto: FieldDescriptorProto.extendee not set for extension field.
+
+output 4
+none
+
+set 366
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Bar"
+          extension_range { start: 1 end: 2 }
+        }
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "Foo"
+            extendee: "Bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 70
+foo.proto: FieldDescriptorProto.extendee set for non-extension field.
+
+output 4
+none
+
+set 469
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 1
+          }
+          field {
+            name: "dummy"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 0
+          }
+          oneof_decl { name: "bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 78
+foo.proto: FieldDescriptorProto.oneof_index 1 is out of range for type "Foo".
+
+output 4
+none
+
+set 470
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: -1
+          }
+          field {
+            name: "dummy"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 0
+          }
+          oneof_decl { name: "bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 79
+foo.proto: FieldDescriptorProto.oneof_index -1 is out of range for type "Foo".
+
+output 4
+none
+
+set 551
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo1"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 0
+          }
+          field { name: "bar" number: 2 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: "foo2"
+            number: 3
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 0
+          }
+          oneof_decl { name: "foos" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 145
+foo.proto: Fields in the same oneof must be defined consecutively. "bar" cannot be defined before the completion of the "foos" oneof definition.
+
+output 4
+none
+
+set 844
+file { 
+        name: "foo2.proto"
+        message_type {
+          name: "Foo2"
+          field {
+            name: "foo1"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 0
+          }
+          field {
+            name: "bar1"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 1
+          }
+          field {
+            name: "foo2"
+            number: 3
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 0
+          }
+          field {
+            name: "bar2"
+            number: 4
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 1
+          }
+          oneof_decl { name: "foos" }
+          oneof_decl { name: "bars" }
+        }
+      
+ }
+file 10
+foo2.proto
+exit 1
+1
+stderr 294
+foo2.proto: Fields in the same oneof must be defined consecutively. "bar1" cannot be defined before the completion of the "foos" oneof definition.
+foo2.proto: Fields in the same oneof must be defined consecutively. "foo2" cannot be defined before the completion of the "bars" oneof definition.
+
+output 4
+none
+
+set 758
+file { 
+        name: "foo3.proto"
+        message_type {
+          name: "Foo3"
+          field {
+            name: "foo1"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 0
+          }
+          field {
+            name: "bar1"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 1
+          }
+          field { name: "baz" number: 3 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: "foo2"
+            number: 4
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            oneof_index: 0
+          }
+          oneof_decl { name: "foos" }
+          oneof_decl { name: "bars" }
+        }
+      
+ }
+file 10
+foo3.proto
+exit 1
+1
+stderr 146
+foo3.proto: Fields in the same oneof must be defined consecutively. "baz" cannot be defined before the completion of the "foos" oneof definition.
+
+output 4
+none
+
+set 260
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field { name: "bar" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 107
+foo.proto: Field number 1 has already been used in "Foo" by field "foo". Next available field number is 2.
+
+output 4
+none
+
+set 805
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field { name: "bar" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field { name: "baz" number: 2 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          extension_range { start: 3 end: 6 }
+          field { name: "bak" number: 6 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          extension_range { start: 7 end: 10 }
+          field { name: "bm" number: 10 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          reserved_range { start: 11 end: 20 }
+          field { name: "bt" number: 20 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field { name: "br" number: 22 label: LABEL_OPTIONAL type: TYPE_INT32 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 108
+foo.proto: Field number 1 has already been used in "Foo" by field "foo". Next available field number is 21.
+
+output 4
+none
+
+set 313
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field { name: "bar" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          reserved_range { start: 2 end: 536870913 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 111
+foo.proto: Field number 1 has already been used in "Foo" by field "foo". There are no available field numbers.
+
+output 4
+none
+
+set 288
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 2147483647 type: TYPE_INT32 }
+          field { name: "bar" number: 2147483647 type: TYPE_INT32 }
+          reserved_range { start: 1 end: 2147483647 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 283
+foo.proto: Field numbers cannot be greater than 536870911.
+foo.proto: Field numbers cannot be greater than 536870911.
+foo.proto: Field number 2147483647 has already been used in "Foo" by field "foo". There are no available field numbers.
+foo.proto: Suggested field numbers for Foo: 
+
+output 4
+none
+
+set 327
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 1 type: TYPE_INT32 }
+          field { name: "bar" number: 1 type: TYPE_INT32 }
+          extension_range { start: 2 end: 2147483647 }
+          extension_range { start: 2 end: -2147483648 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 180
+foo.proto: Extension range end number must be greater than start number.
+foo.proto: Field number 1 has already been used in "Foo" by field "foo". Next available field number is 2.
+
+output 4
+none
+
+set 325
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 1 type: TYPE_INT32 }
+          field { name: "bar" number: 1 type: TYPE_INT32 }
+          reserved_range { start: 2 end: 2147483647 }
+          reserved_range { start: 2 end: -2147483648 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 179
+foo.proto: Reserved range end number must be greater than start number.
+foo.proto: Field number 1 has already been used in "Foo" by field "foo". Next available field number is 2.
+
+output 4
+none
+
+set 436
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "MessageSet"
+          options { message_set_wire_format: true }
+          extension_range { start: 4 end: 5 }
+        }
+        message_type {
+          name: "Foo"
+          extension {
+            name: "foo"
+            number: 4
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            extendee: "MessageSet"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 64
+foo.proto: Extensions of MessageSets must be optional messages.
+
+output 4
+none
+
+set 467
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "MessageSet"
+          options { message_set_wire_format: true }
+          extension_range { start: 4 end: 5 }
+        }
+        message_type {
+          name: "Foo"
+          extension {
+            name: "foo"
+            number: 4
+            label: LABEL_REPEATED
+            type: TYPE_MESSAGE
+            type_name: "Foo"
+            extendee: "MessageSet"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 64
+foo.proto: Extensions of MessageSets must be optional messages.
+
+output 4
+none
+
+set 231
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          options { message_set_wire_format: true }
+          field { name: "foo" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 60
+foo.proto: MessageSets cannot have fields, only extensions.
+
+output 4
+none
+
+set 147
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range { start: -10 end: -1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 56
+foo.proto: Extension numbers must be positive integers.
+
+output 4
+none
+
+set 153
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range { start: 1 end: 0x70000000 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 63
+foo.proto: Extension numbers cannot be greater than 536870911.
+
+output 4
+none
+
+set 193
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range { start: 10 end: 10 }
+          extension_range { start: 10 end: 5 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 146
+foo.proto: Extension range end number must be greater than start number.
+foo.proto: Extension range end number must be greater than start number.
+
+output 4
+none
+
+set 587
+file { 
+        name: "foo.proto"
+        enum_type { name: "Foo" }
+        # Also use the empty enum in a message to make sure there are no crashes
+        # during validation (possible if the code attempts to derive a default
+        # value for the field).
+        message_type {
+          name: "Bar"
+          field { name: "foo" number: 1 label: LABEL_OPTIONAL type_name: "Foo" }
+          field {
+            name: "bar"
+            number: 2
+            label: LABEL_OPTIONAL
+            type_name: "Foo"
+            default_value: "NO_SUCH_VALUE"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 113
+foo.proto: Enums must contain at least one value.
+foo.proto: Enum type "Foo" has no value named "NO_SUCH_VALUE".
+
+output 4
+none
+
+set 269
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            extendee: "Bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 33
+foo.proto: "Bar" is not defined.
+
+output 4
+none
+
+set 365
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Bar"
+          value { name: "DUMMY" number: 0 }
+        }
+        message_type {
+          name: "Foo"
+          extension {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            extendee: "Bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 40
+foo.proto: "Bar" is not a message type.
+
+output 4
+none
+
+set 306
+file { 
+        name: "foo.proto"
+        message_type { name: "Bar" }
+        message_type {
+          name: "Foo"
+          extension {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            extendee: "Bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 60
+foo.proto: "Bar" does not declare 1 as an extension number.
+
+output 4
+none
+
+set 380
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Bar"
+          extension_range { start: 1000 end: 10000 }
+        }
+        message_type {
+          name: "Foo"
+          extension {
+            name: "foo"
+            number: 1000
+            label: LABEL_REQUIRED
+            type: TYPE_INT32
+            extendee: "Bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 53
+foo.proto: The extension Foo.foo cannot be required.
+
+output 4
+none
+
+set 179
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 1 label: LABEL_OPTIONAL type_name: "Bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 33
+foo.proto: "Bar" is not defined.
+
+output 4
+none
+
+set 268
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "int"
+            default_value: "1"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 33
+foo.proto: "int" is not defined.
+
+output 4
+none
+
+set 283
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          nested_type { name: "Baz" }
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "Foo.Baz.Bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 41
+foo.proto: "Foo.Baz.Bar" is not defined.
+
+output 4
+none
+
+set 80
+file { 
+        name: "bar.proto"
+        message_type { name: "Bar" }
+      
+ }
+file 9
+bar.proto
+exit 1
+0
+stderr 0
+
+output 19
+20 16aeca70abc4f3bc
+
+set 71
+file { 
+        name: "forward.proto" dependency: "bar.proto"
+      
+ }
+file 13
+forward.proto
+exit 1
+1
+stderr 63
+forward.proto: Import "bar.proto" was not found or had errors.
+
+output 4
+none
+
+set 215
+file { 
+        name: "foo.proto"
+        dependency: "forward.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 1 label: LABEL_OPTIONAL type_name: "Bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 96
+foo.proto: Import "forward.proto" was not found or had errors.
+foo.proto: "Bar" is not defined.
+
+output 4
+none
+
+set 92
+file { 
+        name: "forward.proto" dependency: "bar.proto" public_dependency: 0
+      
+ }
+file 13
+forward.proto
+exit 1
+1
+stderr 63
+forward.proto: Import "bar.proto" was not found or had errors.
+
+output 4
+none
+
+set 113
+file { 
+        name: "forward2.proto"
+        dependency: "forward.proto"
+        public_dependency: 0
+      
+ }
+file 14
+forward2.proto
+exit 1
+1
+stderr 68
+forward2.proto: Import "forward.proto" was not found or had errors.
+
+output 4
+none
+
+set 216
+file { 
+        name: "foo.proto"
+        dependency: "forward2.proto"
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 1 label: LABEL_OPTIONAL type_name: "Bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 97
+foo.proto: Import "forward2.proto" was not found or had errors.
+foo.proto: "Bar" is not defined.
+
+output 4
+none
+
+set 112
+file { 
+        name: 'foo.proto'
+        edition: EDITION_2023
+        option_dependency: "bar.proto"
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 65
+foo.proto: option imports are not supported before edition 2024.
+
+output 4
+none
+
+set 372
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Bar"
+          nested_type { name: "Baz" }
+        }
+        message_type {
+          name: "Foo"
+          nested_type { name: "Bar" }
+          field {
+            name: "baz"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "Bar.Baz"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 213
+foo.proto: "Bar.Baz" is resolved to "Foo.Bar.Baz", which is not defined. The innermost scope is searched first in name resolution. Consider using a leading '.'(i.e., ".Bar.Baz") to start from the outermost scope.
+
+output 4
+none
+
+set 393
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Bar"
+          nested_type { name: "Baz" }
+        }
+        message_type {
+          name: "Foo"
+          field { name: "Bar" number: 1 type: TYPE_BYTES }
+          field {
+            name: "baz"
+            number: 2
+            label: LABEL_OPTIONAL
+            type_name: "Bar.Baz"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+80 22455f89d337ffc3
+
+set 62
+file { 
+        name: "foo.proto" package: "foo.bar"
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+22 6fb2638e1af37528
+
+set 139
+file { 
+        name: "bar.proto"
+        package: "foo.bar"
+        dependency: "foo.proto"
+        message_type { name: "Bar" }
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 59
+bar.proto: Import "foo.proto" was not found or had errors.
+
+output 4
+none
+
+set 296
+file { 
+        name: "baz.proto"
+        package: "foo"
+        dependency: "bar.proto"
+        message_type {
+          name: "Baz"
+          field {
+            name: "moo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "bar.Bar"
+          }
+        }
+      
+ }
+file 9
+baz.proto
+exit 1
+1
+stderr 96
+baz.proto: Import "bar.proto" was not found or had errors.
+baz.proto: "bar.Bar" is not defined.
+
+output 4
+none
+
+set 352
+file { 
+        name: "bar.proto"
+        package: "foo.bar"
+        dependency: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "file_opt1"
+          number: 7736974
+          label: LABEL_OPTIONAL
+          type: TYPE_UINT64
+          extendee: ".google.protobuf.FileOptions"
+        }
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 199
+bar.proto: Import "foo.proto" was not found or had errors.
+bar.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+bar.proto: ".google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 312
+file { 
+        name: "baz.proto"
+        edition: EDITION_2024
+        package: "foo"
+        option_dependency: "bar.proto"
+        options {
+          uninterpreted_option {
+            name { name_part: "bar.file_opt1" is_extension: true }
+            positive_int_value: 1234
+          }
+        }
+      
+ }
+file 9
+baz.proto
+exit 1
+1
+stderr 59
+baz.proto: Import "bar.proto" was not found or had errors.
+
+output 4
+none
+
+set 323
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: ".Foo.bar"
+          }
+          field { name: "bar" number: 2 label: LABEL_OPTIONAL type: TYPE_INT32 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 37
+foo.proto: ".Foo.bar" is not a type.
+
+output 4
+none
+
+set 452
+file { 
+        name: "foo.proto"
+        message_type {
+          nested_type {
+            name: "Bar"
+            field {
+              name: "Baz"
+              number: 2
+              label: LABEL_OPTIONAL
+              type: TYPE_INT32
+            }
+          }
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "Bar.Baz"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 36
+foo.proto: "Bar.Baz" is not a type.
+
+output 4
+none
+
+set 216
+file { 
+        name: "foo.proto"
+        message_type { name: "Bar" }
+        message_type {
+          name: "Foo"
+          field { name: "Bar" number: 1 label: LABEL_OPTIONAL type_name: "Bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+51 974315da17bfb1fc
+
+set 302
+file { 
+        name: "foo.proto"
+        message_type { name: "Bar" }
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_ENUM
+            type_name: "Bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 38
+foo.proto: "Bar" is not an enum type.
+
+output 4
+none
+
+set 364
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Bar"
+          value { name: "DUMMY" number: 0 }
+        }
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_MESSAGE
+            type_name: "Bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 40
+foo.proto: "Bar" is not a message type.
+
+output 4
+none
+
+set 376
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Bar"
+          value { name: "DUMMY" number: 0 }
+        }
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "Bar"
+            default_value: "NO_SUCH_VALUE"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 63
+foo.proto: Enum type "Bar" has no value named "NO_SUCH_VALUE".
+
+output 4
+none
+
+set 364
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Bar"
+          value { name: "DUMMY" number: 0 }
+        }
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "Bar"
+            default_value: "0"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 66
+foo.proto: Default value for an enum field must be an identifier.
+
+output 4
+none
+
+set 266
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            type_name: "Foo"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 52
+foo.proto: Field with primitive type has type_name.
+
+output 4
+none
+
+set 239
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_MESSAGE
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 62
+foo.proto: Field with message or enum type missing type_name.
+
+output 4
+none
+
+set 135
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          oneof_decl { name: "bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 47
+foo.proto: Oneof must have at least one field.
+
+output 4
+none
+
+set 301
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_REPEATED
+            type: TYPE_INT32
+            oneof_index: 0
+          }
+          oneof_decl { name: "bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 71
+foo.proto: Fields of oneofs must themselves have label LABEL_OPTIONAL.
+
+output 4
+none
+
+set 206
+file { 
+        name: "foo.proto"
+        message_type { name: "Foo" }
+        service {
+          name: "TestService"
+          method { name: "A" input_type: "Bar" output_type: "Foo" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 33
+foo.proto: "Bar" is not defined.
+
+output 4
+none
+
+set 109
+file { 
+        name: "foo.proto"
+        message_type { name: "Foo" }
+        service { name: "" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 25
+foo.proto: Missing name.
+
+output 4
+none
+
+set 302
+file { 
+        name: "foo.proto"
+        message_type { name: "Foo" }
+        enum_type {
+          name: "Bar"
+          value { name: "DUMMY" number: 0 }
+        }
+        service {
+          name: "TestService"
+          method { name: "A" input_type: "Bar" output_type: "Foo" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 40
+foo.proto: "Bar" is not a message type.
+
+output 4
+none
+
+set 206
+file { 
+        name: "foo.proto"
+        message_type { name: "Foo" }
+        service {
+          name: "TestService"
+          method { name: "A" input_type: "Foo" output_type: "Bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 33
+foo.proto: "Bar" is not defined.
+
+output 4
+none
+
+set 302
+file { 
+        name: "foo.proto"
+        message_type { name: "Foo" }
+        enum_type {
+          name: "Bar"
+          value { name: "DUMMY" number: 0 }
+        }
+        service {
+          name: "TestService"
+          method { name: "A" input_type: "Foo" output_type: "Bar" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 40
+foo.proto: "Bar" is not a message type.
+
+output 4
+none
+
+set 1137
+file { 
+        name: "foo.proto"
+        message_type {
+
+          name: "Foo"
+          field {
+            name: "packed_string"
+            number: 1
+            label: LABEL_REPEATED
+            type: TYPE_STRING
+            options {
+              uninterpreted_option {
+                name { name_part: "packed" is_extension: false }
+                identifier_value: "true"
+              }
+            }
+          }
+
+          field {
+            name: "packed_message"
+            number: 3
+            label: LABEL_REPEATED
+            type_name: "Foo"
+            options {
+              uninterpreted_option {
+                name { name_part: "packed" is_extension: false }
+                identifier_value: "true"
+              }
+            }
+          }
+
+          field {
+            name: "optional_int32"
+            number: 4
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            options {
+              uninterpreted_option {
+                name { name_part: "packed" is_extension: false }
+                identifier_value: "true"
+              }
+            }
+          }
+
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 240
+foo.proto: [packed = true] can only be specified for repeated primitive fields.
+foo.proto: [packed = true] can only be specified for repeated primitive fields.
+foo.proto: [packed = true] can only be specified for repeated primitive fields.
+
+output 4
+none
+
+set 437
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "TestMessage"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+              uninterpreted_option {
+                name { name_part: "ctype" is_extension: false }
+                positive_int_value: 1
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 97
+foo.proto: Value must be identifier for enum-valued option "google.protobuf.FieldOptions.ctype".
+
+output 4
+none
+
+set 498
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "TestMessage"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options {
+              uninterpreted_option {
+                name { name_part: "ctype" is_extension: false }
+                name { name_part: "foo" is_extension: true }
+                positive_int_value: 1
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 60
+foo.proto: Option "ctype" is an atomic type, not a message.
+
+output 4
+none
+
+set 598
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "TestMessage"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_UINT32
+            options {
+              uninterpreted_option {
+                name { name_part: "ctype" is_extension: false }
+                identifier_value: "CORD"
+              }
+              uninterpreted_option {
+                name { name_part: "ctype" is_extension: false }
+                identifier_value: "CORD"
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 43
+foo.proto: Option "ctype" was already set.
+
+output 4
+none
+
+set 450
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "TestMessage"
+          field {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_BOOL
+            options {
+              uninterpreted_option {
+                name { name_part: "uninterpreted_option" is_extension: false }
+                positive_int_value: 1
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 69
+foo.proto: Option must not use reserved name "uninterpreted_option".
+
+output 4
+none
+
+set 732
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        message_type: {
+          name: "Bar"
+          field: {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+        }
+        extension {
+          name: "bar"
+          number: 7672757
+          label: LABEL_REPEATED
+          type: TYPE_MESSAGE
+          type_name: "Bar"
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "bar" is_extension: true }
+            name { name_part: "foo" is_extension: false }
+            positive_int_value: 1
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 533
+file { 
+        name: "foo.proto"
+        package: "baz"
+        dependency: "google/protobuf/descriptor.proto"
+        message_type: {
+          name: "Bar"
+          field: {
+            name: "foo"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+        }
+        extension {
+          name: "bar"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_MESSAGE
+          type_name: "Bar"
+          extendee: "google.protobuf.FileOptions"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 296
+file { 
+        name: "moo.proto"
+        package: "moo.baz"
+        options {
+          uninterpreted_option {
+            name { name_part: "baz.bar" is_extension: true }
+            name { name_part: "foo" is_extension: false }
+            positive_int_value: 1
+          }
+        }
+      
+ }
+file 9
+moo.proto
+exit 1
+1
+stderr 226
+moo.proto: Option "(baz.bar)" is resolved to "(moo.baz.bar)", which is not defined. The innermost scope is searched first in name resolution. Consider using a leading '.'(i.e., "(.baz.bar)") to start from the outermost scope.
+
+output 4
+none
+
+set 297
+file { 
+        name: "moo.proto"
+        package: "moo.baz"
+        options {
+          uninterpreted_option {
+            name { name_part: "baaz.bar" is_extension: true }
+            name { name_part: "foo" is_extension: false }
+            positive_int_value: 1
+          }
+        }
+      
+ }
+file 9
+moo.proto
+exit 1
+1
+stderr 167
+moo.proto: Option "(baaz.bar)" unknown. Ensure that your proto definition file imports the proto which defines the option (i.e. via import option after edition 2024).
+
+output 4
+none
+
+set 476
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo1"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: "google.protobuf.FieldOptions"
+        }
+        extension {
+          name: "foo2"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: "google.protobuf.FieldOptions"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 198
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FieldOptions" is not defined.
+foo.proto: "google.protobuf.FieldOptions" is not defined.
+
+output 4
+none
+
+set 458
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            positive_int_value: 0x80000000
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 459
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            negative_int_value: -0x80000001
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 445
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            string_value: "5"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 466
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_INT64
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            positive_int_value: 0x8000000000000000
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 449
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_INT64
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            identifier_value: "5"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 460
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_UINT32
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            positive_int_value: 0x100000000
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 447
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_UINT32
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            double_value: -5.6
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 451
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_UINT64
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            negative_int_value: -5
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 447
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_FLOAT
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            string_value: "bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 448
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_DOUBLE
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            string_value: "bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 450
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_BOOL
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            identifier_value: "bar"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 618
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        enum_type {
+          name: "FooEnum"
+          value { name: "BAR" number: 1 }
+          value { name: "BAZ" number: 2 }
+        }
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_ENUM
+          type_name: "FooEnum"
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            string_value: "MOOO"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 622
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        enum_type {
+          name: "FooEnum"
+          value { name: "BAR" number: 1 }
+          value { name: "BAZ" number: 2 }
+        }
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_ENUM
+          type_name: "FooEnum"
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            identifier_value: "MOOO"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 766
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        enum_type {
+          name: "FooEnum1"
+          value { name: "BAR" number: 1 }
+          value { name: "BAZ" number: 2 }
+        }
+        enum_type {
+          name: "FooEnum2"
+          value { name: "MOO" number: 1 }
+          value { name: "MOOO" number: 2 }
+        }
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_ENUM
+          type_name: "FooEnum1"
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            identifier_value: "MOOO"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 453
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "foo"
+          number: 7672757
+          label: LABEL_OPTIONAL
+          type: TYPE_STRING
+          extendee: "google.protobuf.FileOptions"
+        }
+        options {
+          uninterpreted_option {
+            name { name_part: "foo" is_extension: true }
+            identifier_value: "MOOO"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 363
+file { 
+        name: "foo.proto"
+        package: "foo"
+        message_type {
+          name: "Foo"
+          extension_range { start: 10 end: 20 }
+        }
+        extension {
+          name: "value"
+          number: 10
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: "foo.Foo"
+          json_name: "myName"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 64
+foo.proto: option json_name is not allowed on extension fields.
+
+output 4
+none
+
+set 305
+file { 
+        name: "foo.proto"
+        package: "foo"
+        message_type {
+          name: "Foo"
+          field {
+            name: "value"
+            number: 10
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            json_name: "embedded\000null"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 59
+foo.proto: json_name cannot have embedded null characters.
+
+output 4
+none
+
+set 159
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          field { name: "name" number: 1 type: TYPE_STRING }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+40 d121715b50d9462d
+
+set 286
+file { 
+        name: "foo.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "option1"
+          number: 1000
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: "google.protobuf.FileOptions"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 139
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 286
+file { 
+        name: "bar.proto"
+        dependency: "google/protobuf/descriptor.proto"
+        extension {
+          name: "option2"
+          number: 1000
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: "google.protobuf.FileOptions"
+        }
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 139
+bar.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+bar.proto: "google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 90
+file { 
+        name: "bar.proto"
+        options { optimize_for: LITE_RUNTIME }
+      
+ }
+file 9
+bar.proto
+exit 1
+0
+stderr 0
+
+output 19
+17 e7dbfe2327497db5
+
+set 67
+file { 
+        name: "foo.proto" dependency: "bar.proto"
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 59
+foo.proto: Import "bar.proto" was not found or had errors.
+
+output 4
+none
+
+set 148
+file { 
+        name: "bar.proto"
+        message_type: {
+          name: "Bar"
+          extension_range { start: 1 end: 1000 }
+        }
+      
+ }
+file 9
+bar.proto
+exit 1
+0
+stderr 0
+
+output 19
+27 c16bd46515d6c5eb
+
+set 281
+file { 
+        name: "foo.proto"
+        dependency: "bar.proto"
+        options { optimize_for: LITE_RUNTIME }
+        extension {
+          name: "ext"
+          number: 123
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: "Bar"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 92
+foo.proto: Import "bar.proto" was not found or had errors.
+foo.proto: "Bar" is not defined.
+
+output 4
+none
+
+set 214
+file { 
+        name: "foo.proto"
+        options {
+          optimize_for: LITE_RUNTIME
+          cc_generic_services: true
+          java_generic_services: true
+        }
+        service { name: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 157
+foo.proto: Files with optimize_for = LITE_RUNTIME cannot define services unless you set both options cc_generic_services and java_generic_services to false.
+
+output 4
+none
+
+set 216
+file { 
+        name: "bar.proto"
+        options {
+          optimize_for: LITE_RUNTIME
+          cc_generic_services: false
+          java_generic_services: false
+        }
+        service { name: "Bar" }
+      
+ }
+file 9
+bar.proto
+exit 1
+0
+stderr 0
+
+output 19
+30 f0ebcde2ca747b47
+
+set 495
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "TestMessage"
+          field { name: "foo" label: LABEL_OPTIONAL type: TYPE_INT32 number: 1 }
+        }
+        enum_type {
+          name: "TestEnum"
+          value { name: "BAR" number: 1 }
+        }
+        service {
+          name: "TestService"
+          method {
+            name: "Baz"
+            input_type: "NoSuchType"
+            # error
+            output_type: "TestMessage"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 40
+foo.proto: "NoSuchType" is not defined.
+
+output 4
+none
+
+set 476
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "TestMessage"
+          field { name: "foo" label: LABEL_OPTIONAL type: TYPE_INT32 number: 1 }
+        }
+        enum_type {
+          name: "TestEnum"
+          value { name: "BAR" number: 1 }
+        }
+        service {
+          name: "TestService"
+          method {
+            name: "Baz"
+            input_type: "TestMessage"
+            output_type: "TestMessage"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+117 efa6cadad66a9dda
+
+set 261
+file { 
+                                            name: "foo.proto"
+                                            message_type { name: "Foo" }
+                                            message_type { name: "Foo" }
+                                          
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 60
+Symbol name "Foo" conflicts with the existing symbol "Foo".
+
+output 4
+none
+
+set 185
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Bar"
+          value { name: "ENUM_A" number: 0 }
+          value { name: "ENUM_B" number: 0 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 172
+foo.proto: "ENUM_B" uses the same enum value as "ENUM_A". If this is intended, set 'option allow_alias = true;' to the enum definition. The next available enum value is 1.
+
+output 4
+none
+
+set 272
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Bar"
+          value { name: "ENUM_A" number: 10 }
+          value { name: "ENUM_B" number: 10 }
+          value { name: "ENUM_C" number: 11 }
+          value { name: "ENUM_D" number: 20 }
+        }
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 173
+foo.proto: "ENUM_B" uses the same enum value as "ENUM_A". If this is intended, set 'option allow_alias = true;' to the enum definition. The next available enum value is 12.
+
+output 4
+none
+
+set 225
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Bar"
+          value { name: "ENUM_A" number: 0 }
+          value { name: "ENUM_B" number: 0 }
+          options { allow_alias: true }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+48 4bbfdc9041725889
+
+set 82
+file { 
+        name: "base.proto"
+        message_type { name: "Base" }
+      
+ }
+file 10
+base.proto
+exit 1
+0
+stderr 0
+
+output 19
+22 279dd71107086825
+
+set 80
+file { 
+        name: "baz.proto"
+        message_type { name: "Baz" }
+      
+ }
+file 9
+baz.proto
+exit 1
+0
+stderr 0
+
+output 19
+20 b9ea5fef4917d73c
+
+set 91
+file { 
+        name: "public.proto" dependency: "bar.proto" public_dependency: 0
+      
+ }
+file 12
+public.proto
+exit 1
+1
+stderr 62
+public.proto: Import "bar.proto" was not found or had errors.
+
+output 4
+none
+
+set 408
+file { 
+        name: "forward.proto"
+        dependency: "base.proto"
+        dependency: "bar.proto"
+        dependency: "baz.proto"
+        dependency: "public.proto"
+        public_dependency: 2
+        message_type {
+          name: "Forward"
+          field {
+            name: "base"
+            number: 1
+            label: LABEL_OPTIONAL
+            type_name: "Base"
+          }
+        }
+      
+ }
+file 13
+forward.proto
+exit 1
+1
+stderr 294
+forward.proto: Import "base.proto" was not found or had errors.
+forward.proto: Import "bar.proto" was not found or had errors.
+forward.proto: Import "baz.proto" was not found or had errors.
+forward.proto: Import "public.proto" was not found or had errors.
+forward.proto: "Base" is not defined.
+
+output 4
+none
+
+set 124
+file { 
+    name: "unused_dependency.proto"
+    package: "proto2_unittest.subpackage"
+    message_type { name: "Foo" }
+  
+ }
+file 23
+unused_dependency.proto
+exit 1
+0
+stderr 0
+
+output 19
+62 bbeea21868786f1b
+
+set 122
+file { 
+    name: "used_dependency.proto"
+    package: "proto2_unittest.subpackage"
+    message_type { name: "Bar" }
+  
+ }
+file 21
+used_dependency.proto
+exit 1
+0
+stderr 0
+
+output 19
+60 f4c063920ba62cf1
+
+set 647
+file { 
+                        name: "import.proto"
+                        package: "proto2_unittest"
+                        dependency: "unused_dependency.proto"
+                        dependency: "used_dependency.proto"
+                        message_type {
+                          name: "Baz"
+                          field {
+                            name: "bar"
+                            number: 1
+                            label: LABEL_OPTIONAL
+                            type: TYPE_MESSAGE
+                            type_name: "subpackage.Bar"
+                          }
+                        }
+                      
+ }
+file 12
+import.proto
+exit 1
+1
+stderr 197
+import.proto: Import "unused_dependency.proto" was not found or had errors.
+import.proto: Import "used_dependency.proto" was not found or had errors.
+import.proto: "subpackage.Bar" is not defined.
+
+output 4
+none
+
+set 763
+file { 
+        name: 'foo.proto'
+        message_type {
+          name: 'Foo'
+          field {
+            name: 'foo_map'
+            number: 1
+            label: LABEL_REPEATED
+            type_name: 'FooMapEntry'
+          }
+          nested_type {
+            name: 'FooMapEntry'
+            options { map_entry: true }
+            field {
+              name: 'key'
+              number: 1
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: 'value'
+              number: 2
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+          }
+        }
+        message_type {
+          name: 'Bar'
+          extension_range { start: 1 end: 10 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+136 dae1294a99eb7232
+
+set 700
+file { 
+        name: 'group_map.proto'
+        message_type {
+          name: 'Foo'
+          field {
+            name: 'foomapentry'
+            number: 1
+            label: LABEL_REPEATED
+            type: TYPE_GROUP
+            type_name: 'FooMapEntry'
+          }
+          nested_type {
+            name: 'FooMapEntry'
+            options { map_entry: true }
+            field {
+              name: 'key'
+              number: 1
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: 'value'
+              number: 2
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+          }
+        }
+      
+ }
+file 15
+group_map.proto
+exit 1
+1
+stderr 120
+group_map.proto: Groups cannot be map entries. Use a regular message field with map<KeyType, ValueType> syntax instead.
+
+output 4
+none
+
+set 102
+file { name: 'foo.proto' message_type {   name: 'OrphanedMapEntry'   options { map_entry: true } } 
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 68
+foo.proto: Messages with map_entry set must have at least 2 fields.
+
+output 4
+none
+
+set 181
+file { name: 'foo.proto' message_type {   name: 'OrphanedMapEntry'   options { map_entry: true }   field {     name: 'key' number: 1 type: TYPE_INT32 label: LABEL_OPTIONAL   } } 
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 68
+foo.proto: Messages with map_entry set must have at least 2 fields.
+
+output 4
+none
+
+set 868
+file { 
+        name: "foo.proto"
+        package: "pkg"
+        message_type {
+          name: "B"
+          field {
+            name: "x"
+            number: 1
+            type: TYPE_MESSAGE
+            type_name: "AEntry"
+            label: LABEL_OPTIONAL
+          }
+          field {
+            name: "a"
+            number: 2
+            type: TYPE_MESSAGE
+            type_name: "AEntry"
+            label: LABEL_REPEATED
+          }
+          nested_type {
+            name: "AEntry"
+            options { map_entry: true }
+            field {
+              name: "key"
+              number: 1
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: "value"
+              number: 2
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 111
+foo.proto: pkg.B.AEntry is a synthetic MapEntry message type, which is not allowed to be used as a field type.
+
+output 4
+none
+
+set 928
+file { 
+        name: "foo.proto"
+        package: "pkg"
+        message_type {
+          name: "B"
+          field {
+            name: "a"
+            number: 1
+            type: TYPE_MESSAGE
+            type_name: "AEntry"
+            label: LABEL_REPEATED
+          }
+          nested_type {
+            name: "AEntry"
+            options { map_entry: true }
+            field {
+              name: "key"
+              number: 1
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: "value"
+              number: 2
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+          }
+        }
+        message_type {
+          name: "C"
+          field {
+            name: "a"
+            number: 1
+            type: TYPE_MESSAGE
+            type_name: ".pkg.B.AEntry"
+            label: LABEL_OPTIONAL
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 111
+foo.proto: pkg.B.AEntry is a synthetic MapEntry message type, which is not allowed to be used as a field type.
+
+output 4
+none
+
+set 742
+file { 
+        name: "foo.proto"
+        package: "pkg"
+        message_type {
+          name: "Container"
+          field {
+            name: "a"
+            number: 1
+            type: TYPE_MESSAGE
+            type_name: "AEntry"
+            label: LABEL_REPEATED
+          }
+          nested_type {
+            name: "AEntry"
+            options { map_entry: true }
+            field {
+              name: "key"
+              number: 1
+              type: TYPE_UINT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: "value"
+              number: 2
+              type: TYPE_MESSAGE
+              type_name: "AEntry"
+              label: LABEL_OPTIONAL
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 119
+foo.proto: pkg.Container.AEntry is a synthetic MapEntry message type, which is not allowed to be used as a field type.
+
+output 4
+none
+
+set 1018
+file { 
+        name: "foo.proto"
+        package: "pkg"
+        message_type {
+          name: "B"
+          field {
+            name: "a"
+            number: 1
+            type: TYPE_MESSAGE
+            type_name: "AEntry"
+            label: LABEL_REPEATED
+          }
+          nested_type {
+            name: "AEntry"
+            options { map_entry: true }
+            field {
+              name: "key"
+              number: 1
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: "value"
+              number: 2
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+          }
+          nested_type {
+            name: "C"
+            nested_type {
+              name: "D"
+              field {
+                name: "x"
+                number: 1
+                type: TYPE_MESSAGE
+                type_name: "AEntry"
+                label: LABEL_OPTIONAL
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 111
+foo.proto: pkg.B.AEntry is a synthetic MapEntry message type, which is not allowed to be used as a field type.
+
+output 4
+none
+
+set 1058
+file { 
+        name: "foo.proto"
+        package: "pkg"
+        message_type { name: "AEntry" }
+        message_type {
+          name: "B"
+          field {
+            name: "a"
+            number: 1
+            type: TYPE_MESSAGE
+            type_name: "AEntry"
+            label: LABEL_REPEATED
+          }
+          nested_type {
+            name: "AEntry"
+            options { map_entry: true }
+            field {
+              name: "key"
+              number: 1
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: "value"
+              number: 2
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+          }
+          nested_type {
+            name: "C"
+            nested_type {
+              name: "D"
+              field {
+                name: "x"
+                number: 1
+                type: TYPE_MESSAGE
+                type_name: "AEntry"
+                label: LABEL_OPTIONAL
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 142
+foo.proto: pkg.B.AEntry is a synthetic MapEntry message type, which is not allowed to be used as a field type. Maybe you meant ".pkg.AEntry"?
+
+output 4
+none
+
+set 782
+file { 
+        name: "foo.proto"
+        package: "pkg"
+        message_type { name: "AEntry" }
+        message_type {
+          name: "Container"
+          field {
+            name: "a"
+            number: 1
+            type: TYPE_MESSAGE
+            type_name: "AEntry"
+            label: LABEL_REPEATED
+          }
+          nested_type {
+            name: "AEntry"
+            options { map_entry: true }
+            field {
+              name: "key"
+              number: 1
+              type: TYPE_UINT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: "value"
+              number: 2
+              type: TYPE_MESSAGE
+              type_name: "AEntry"
+              label: LABEL_OPTIONAL
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 150
+foo.proto: pkg.Container.AEntry is a synthetic MapEntry message type, which is not allowed to be used as a field type. Maybe you meant ".pkg.AEntry"?
+
+output 4
+none
+
+set 976
+file { 
+        name: "foo.proto"
+        package: "pkg"
+        enum_type {
+          name: "MyEntry"
+          value { name: "VALUE" number: 0 }
+        }
+        message_type {
+          name: "Foo"
+          field {
+            name: "my"
+            number: 1
+            type: TYPE_MESSAGE
+            type_name: "MyEntry"
+            label: LABEL_REPEATED
+          }
+          field {
+            name: "bar"
+            number: 2
+            type: TYPE_MESSAGE
+            type_name: "MyEntry"
+            label: LABEL_OPTIONAL
+          }
+          nested_type {
+            name: "MyEntry"
+            options { map_entry: true }
+            field {
+              name: "key"
+              number: 1
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: "value"
+              number: 2
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 146
+foo.proto: pkg.Foo.MyEntry is a synthetic MapEntry message type, which is not allowed to be used as a field type. Maybe you meant ".pkg.MyEntry"?
+
+output 4
+none
+
+set 208
+file { 
+        syntax: 'proto3'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'BAR' number: 0 }
+          value { name: 'bar' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 201
+foo.proto: Enum name bar has the same name as BAR if you ignore case and strip out the enum name prefix (if any). (If you are using allow_alias, please assign the same number to each enum value name.)
+
+output 4
+none
+
+set 208
+file { 
+        syntax: 'proto2'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'BAR' number: 0 }
+          value { name: 'bar' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 201
+foo.proto: Enum name bar has the same name as BAR if you ignore case and strip out the enum name prefix (if any). (If you are using allow_alias, please assign the same number to each enum value name.)
+
+output 4
+none
+
+set 294
+file { 
+        syntax: 'proto3'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          options { allow_alias: true }
+          value { name: 'UNKNOWN' number: 0 }
+          value { name: 'BAR' number: 1 }
+          value { name: 'bar' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+67 9d76b40525fb4633
+
+set 217
+file { 
+        syntax: 'proto3'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'FOO_ENUM_BAZ' number: 0 }
+          value { name: 'BAZ' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 210
+foo.proto: Enum name BAZ has the same name as FOO_ENUM_BAZ if you ignore case and strip out the enum name prefix (if any). (If you are using allow_alias, please assign the same number to each enum value name.)
+
+output 4
+none
+
+set 216
+file { 
+        syntax: 'proto3'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'FOOENUM_BAZ' number: 0 }
+          value { name: 'BAZ' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 209
+foo.proto: Enum name BAZ has the same name as FOOENUM_BAZ if you ignore case and strip out the enum name prefix (if any). (If you are using allow_alias, please assign the same number to each enum value name.)
+
+output 4
+none
+
+set 226
+file { 
+        syntax: 'proto3'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'FOO_ENUM_BAR_BAZ' number: 0 }
+          value { name: 'BAR__BAZ' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 219
+foo.proto: Enum name BAR__BAZ has the same name as FOO_ENUM_BAR_BAZ if you ignore case and strip out the enum name prefix (if any). (If you are using allow_alias, please assign the same number to each enum value name.)
+
+output 4
+none
+
+set 226
+file { 
+        syntax: 'proto3'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'FOO_ENUM__BAR_BAZ' number: 0 }
+          value { name: 'BAR_BAZ' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 219
+foo.proto: Enum name BAR_BAZ has the same name as FOO_ENUM__BAR_BAZ if you ignore case and strip out the enum name prefix (if any). (If you are using allow_alias, please assign the same number to each enum value name.)
+
+output 4
+none
+
+set 226
+file { 
+        syntax: 'proto2'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'FOO_ENUM__BAR_BAZ' number: 0 }
+          value { name: 'BAR_BAZ' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 219
+foo.proto: Enum name BAR_BAZ has the same name as FOO_ENUM__BAR_BAZ if you ignore case and strip out the enum name prefix (if any). (If you are using allow_alias, please assign the same number to each enum value name.)
+
+output 4
+none
+
+set 215
+file { 
+        syntax: 'proto3'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'BAR_BAZ' number: 0 }
+          value { name: 'BARBAZ' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+57 58d29c9245e6fc04
+
+set 275
+file { 
+        syntax: 'proto3'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          options { deprecated_legacy_json_field_conflicts: true }
+          value { name: 'BAR' number: 0 }
+          value { name: 'bar' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 201
+foo.proto: Enum name bar has the same name as BAR if you ignore case and strip out the enum name prefix (if any). (If you are using allow_alias, please assign the same number to each enum value name.)
+
+output 4
+none
+
+set 293
+file { 
+        syntax: 'proto3'
+        name: 'foo.proto'
+        enum_type {
+          name: 'FooEnum'
+          options { deprecated_legacy_json_field_conflicts: true }
+          value { name: 'FOO_ENUM__BAR_BAZ' number: 0 }
+          value { name: 'BAR_BAZ' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 219
+foo.proto: Enum name BAR_BAZ has the same name as FOO_ENUM__BAR_BAZ if you ignore case and strip out the enum name prefix (if any). (If you are using allow_alias, please assign the same number to each enum value name.)
+
+output 4
+none
+
+set 803
+file { 
+        name: "foo.proto"
+        enum_type {
+          name: "Bar"
+          value { name: "ENUM_A" number: 1 }
+          value { name: "ENUM_B" number: 2 }
+        }
+        message_type {
+          name: 'Foo'
+          field {
+            name: 'foo_map'
+            number: 1
+            label: LABEL_REPEATED
+            type_name: 'FooMapEntry'
+          }
+          nested_type {
+            name: 'FooMapEntry'
+            options { map_entry: true }
+            field {
+              name: 'key'
+              number: 1
+              type: TYPE_INT32
+              label: LABEL_OPTIONAL
+            }
+            field {
+              name: 'value'
+              number: 2
+              type_name: "Bar"
+              label: LABEL_OPTIONAL
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 63
+foo.proto: Enum value in map must define 0 as the first value.
+
+output 4
+none
+
+set 204
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          field { name: 'foo' number: 1 label: LABEL_REQUIRED type: TYPE_INT32 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 54
+foo.proto: Required fields are not allowed in proto3.
+
+output 4
+none
+
+set 334
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          nested_type {
+            name: 'Bar'
+            field {
+              name: 'bar'
+              number: 1
+              label: LABEL_REQUIRED
+              type: TYPE_INT32
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 54
+foo.proto: Required fields are not allowed in proto3.
+
+output 4
+none
+
+set 285
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          field { name: 'foo' number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field { name: 'bar' number: 2 label: LABEL_REPEATED type: TYPE_INT32 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+64 258f75bdbe9ce602
+
+set 293
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          field {
+            name: 'foo'
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            default_value: '1'
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 62
+foo.proto: Explicit default values are not allowed in proto3.
+
+output 4
+none
+
+set 367
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          nested_type {
+            name: 'Bar'
+            field {
+              name: 'bar'
+              number: 1
+              label: LABEL_OPTIONAL
+              type: TYPE_INT32
+              default_value: '1'
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 62
+foo.proto: Explicit default values are not allowed in proto3.
+
+output 4
+none
+
+set 253
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          field { name: 'foo' number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          extension_range { start: 10 end: 100 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 55
+foo.proto: Extension ranges are not allowed in proto3.
+
+output 4
+none
+
+set 385
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          nested_type {
+            name: 'Bar'
+            field {
+              name: 'bar'
+              number: 1
+              label: LABEL_OPTIONAL
+              type: TYPE_INT32
+            }
+            extension_range { start: 10 end: 100 }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 55
+foo.proto: Extension ranges are not allowed in proto3.
+
+output 4
+none
+
+set 175
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          options { message_set_wire_format: true }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 50
+foo.proto: MessageSet is not supported in proto3.
+
+output 4
+none
+
+set 170
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'FOO_FOO' number: 1 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 61
+foo.proto: The first enum value must be zero for open enums.
+
+output 4
+none
+
+set 233
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          enum_type {
+            name: 'FooEnum'
+            value { name: 'FOO_FOO' number: 1 }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 61
+foo.proto: The first enum value must be zero for open enums.
+
+output 4
+none
+
+set 170
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'FOO_FOO' number: 0 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+45 842e580e7a135925
+
+set 345
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          nested_type { name: 'FooGroup' }
+          field {
+            name: 'foo_group'
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_GROUP
+            type_name: 'FooGroup'
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 54
+foo.proto: Groups are not supported in proto3 syntax.
+
+output 4
+none
+
+set 200
+file { 
+        name: 'foo.proto'
+        package: 'foo'
+        syntax: 'proto2'
+        enum_type {
+          name: 'FooEnum'
+          value { name: 'DEFAULT_OPTION' number: 0 }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+49 af548d33800f5396
+
+set 330
+file { 
+        name: 'bar.proto'
+        dependency: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          field {
+            name: 'bar'
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_ENUM
+            type_name: 'foo.FooEnum'
+          }
+        }
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 100
+bar.proto: Import "foo.proto" was not found or had errors.
+bar.proto: "foo.FooEnum" is not defined.
+
+output 4
+none
+
+set 341
+file { name: 'foo.proto'
+                 package: 'foo'
+                 syntax: 'editions'
+                 edition: EDITION_2023
+                 enum_type {
+                   name: 'FooEnum'
+                   value { name: 'DEFAULT_OPTION' number: 0 }
+                   options { features { enum_type: CLOSED } }
+                 }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+68 df0c51fafb9d0cb1
+
+set 350
+file { name: 'bar.proto'
+           dependency: 'foo.proto'
+           syntax: 'proto3'
+           message_type {
+             name: 'Foo'
+             field {
+               name: 'bar'
+               number: 1
+               label: LABEL_OPTIONAL
+               type: TYPE_ENUM
+               type_name: 'foo.FooEnum'
+             }
+           }
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 100
+bar.proto: Import "foo.proto" was not found or had errors.
+bar.proto: "foo.FooEnum" is not defined.
+
+output 4
+none
+
+set 307
+file { name: 'foo.proto'
+                     package: 'foo'
+                     syntax: 'editions'
+                     edition: EDITION_2023
+                     enum_type {
+                       name: 'FooEnum'
+                       value { name: 'DEFAULT_OPTION' number: 0 }
+                     }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+62 ae1b180743728e69
+
+set 190
+file { 
+        name: 'google.protobuf.proto'
+        syntax: 'proto2'
+        message_type {
+          name: 'Container'
+          extension_range { start: 1 end: 1000 }
+        }
+      
+ }
+file 21
+google.protobuf.proto
+exit 1
+0
+stderr 0
+
+output 19
+45 d463980c82e3b1be
+
+set 275
+file { 
+        name: 'bar.proto'
+        syntax: 'proto3'
+        dependency: 'google.protobuf.proto'
+        extension {
+          name: 'bar'
+          number: 1
+          label: LABEL_OPTIONAL
+          type: TYPE_INT32
+          extendee: 'Container'
+        }
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 110
+bar.proto: Import "google.protobuf.proto" was not found or had errors.
+bar.proto: "Container" is not defined.
+
+output 4
+none
+
+set 404
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          field {
+            name: '_name'
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+          field {
+            name: 'Name'
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 113
+foo.proto: The default JSON name of field "Name" ("Name") conflicts with the default JSON name of field "_name".
+
+output 4
+none
+
+set 345
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          field { name: 'AB' number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: '_a__b_'
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 110
+foo.proto: The default JSON name of field "_a__b_" ("AB") conflicts with the default JSON name of field "AB".
+
+output 4
+none
+
+set 345
+file { 
+        name: 'foo.proto'
+        syntax: 'proto2'
+        message_type {
+          name: 'Foo'
+          field { name: 'AB' number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: '_a__b_'
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 119
+foo.proto: warning: The default JSON name of field "_a__b_" ("AB") conflicts with the default JSON name of field "AB".
+
+output 19
+56 8841308b89537ef9
+
+set 412
+file { 
+        name: 'foo.proto'
+        syntax: 'proto3'
+        message_type {
+          name: 'Foo'
+          options { deprecated_legacy_json_field_conflicts: true }
+          field { name: 'AB' number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: '_a__b_'
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+68 06c30ed2447aa1a5
+
+set 412
+file { 
+        name: 'foo.proto'
+        syntax: 'proto2'
+        message_type {
+          name: 'Foo'
+          options { deprecated_legacy_json_field_conflicts: true }
+          field { name: 'AB' number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: '_a__b_'
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+60 aef1813f3f4af74e
+
+set 80
+file { 
+        name: 'bar.proto'
+        message_type { name: 'Bar' }
+      
+ }
+file 9
+bar.proto
+exit 1
+0
+stderr 0
+
+output 19
+20 16aeca70abc4f3bc
+
+set 301
+file { 
+        name: 'foo.proto'
+        dependency: 'bar.proto'
+        message_type {
+          name: 'Foo'
+          extension {
+            name: 'foo'
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT32
+            extendee: 'Baz'
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 92
+foo.proto: Import "bar.proto" was not found or had errors.
+foo.proto: "Baz" is not defined.
+
+output 4
+none
+
+set 126
+file { 
+        name: "foo.proto"
+        syntax: "proto2"
+        options { features { field_presence: IMPLICIT } }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 51
+foo.proto: Features are only valid under editions.
+
+output 4
+none
+
+set 126
+file { 
+        name: "foo.proto"
+        syntax: "proto3"
+        options { features { field_presence: IMPLICIT } }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 51
+foo.proto: Features are only valid under editions.
+
+output 4
+none
+
+set 1145
+file { 
+    name: "foo.proto"
+    message_type {
+      name: "Foo"
+      field { name: "bar" number: 1 label: LABEL_OPTIONAL type: TYPE_INT64 }
+      field {
+        name: "group"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_GROUP
+        type_name: ".Foo"
+      }
+      field { name: "str" number: 3 label: LABEL_OPTIONAL type: TYPE_STRING }
+      field { name: "rep" number: 4 label: LABEL_REPEATED type: TYPE_INT32 }
+      field {
+        name: "packed"
+        number: 5
+        label: LABEL_REPEATED
+        type: TYPE_INT64
+        options { packed: true }
+      }
+      field { name: "utf8" number: 6 label: LABEL_REPEATED type: TYPE_STRING }
+      field { name: "req" number: 7 label: LABEL_REQUIRED type: TYPE_INT32 }
+      field {
+        name: "cord"
+        number: 8
+        label: LABEL_OPTIONAL
+        type: TYPE_BYTES
+        options { ctype: CORD }
+      }
+      field {
+        name: "piece"
+        number: 9
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options { ctype: STRING_PIECE }
+      }
+    }
+    enum_type {
+      name: "Foo2"
+      value { name: "BAR" number: 1 }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+237 4759bd7bc0955ce9
+
+set 682
+file { 
+    name: "foo.proto"
+    syntax: "proto3"
+    message_type {
+      name: "Foo"
+      field { name: "bar" number: 1 label: LABEL_OPTIONAL type: TYPE_INT64 }
+      field { name: "rep" number: 2 label: LABEL_REPEATED type: TYPE_INT64 }
+      field { name: "str" number: 3 label: LABEL_OPTIONAL type: TYPE_STRING }
+      field {
+        name: "expanded"
+        number: 4
+        label: LABEL_REPEATED
+        type: TYPE_INT64
+        options { packed: false }
+      }
+      field { name: "utf8" number: 5 label: LABEL_OPTIONAL type: TYPE_STRING }
+    }
+    enum_type {
+      name: "Foo2"
+      value { name: "DEFAULT" number: 0 }
+      value { name: "BAR" number: 1 }
+    }
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+165 f658e35712c84d8a
+
+set 388
+file { 
+    name: "foo3.proto"
+    syntax: "proto3"
+    enum_type {
+      name: "Enum3"
+      value { name: "DEFAULT_ENUM3" number: 0 }
+      value { name: "BAR_ENUM3" number: 1 }
+    }
+    message_type {
+      name: "Message3"
+      field {
+        name: "enum_field"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".Enum3"
+      }
+    }
+  
+ }
+file 10
+foo3.proto
+exit 1
+0
+stderr 0
+
+output 20
+116 d7186e755f8fc24c
+
+set 547
+file { 
+    name: "foo2.proto"
+    dependency: "foo3.proto"
+    enum_type {
+      name: "Enum2"
+      value { name: "DEFAULT_ENUM2" number: 0 }
+      value { name: "BAR_ENUM2" number: 1 }
+    }
+    message_type {
+      name: "Message2"
+      field {
+        name: "enum_field2"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".Enum2"
+      }
+      field {
+        name: "enum_field3"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_ENUM
+        type_name: ".Enum3"
+      }
+    }
+  
+ }
+file 10
+foo2.proto
+exit 1
+1
+stderr 98
+foo2.proto: Import "foo3.proto" was not found or had errors.
+foo2.proto: ".Enum3" is not defined.
+
+output 4
+none
+
+set 780
+file { 
+    name: "foo.proto"
+    syntax: "proto3"
+    dependency: "google/protobuf/descriptor.proto"
+    message_type {
+      name: "Ext"
+      field { name: "bar" number: 1 label: LABEL_OPTIONAL type: TYPE_STRING }
+      field { name: "baz" number: 2 label: LABEL_OPTIONAL type: TYPE_INT64 }
+    }
+    extension {
+      name: "bar_ext"
+      number: 99999
+      label: LABEL_OPTIONAL
+      type: TYPE_MESSAGE
+      type_name: ".Ext"
+      extendee: ".google.protobuf.EnumValueOptions"
+    }
+    enum_type {
+      name: "Foo"
+      value {
+        name: "BAR"
+        number: 0
+        options {
+          uninterpreted_option {
+            name { name_part: "bar_ext" is_extension: true }
+            aggregate_value: "bar: \"\" baz: 1"
+          }
+        }
+      }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 145
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: ".google.protobuf.EnumValueOptions" is not defined.
+
+output 4
+none
+
+set 652
+file { 
+    name: "foo.proto"
+    syntax: "proto3"
+    dependency: "google/protobuf/descriptor.proto"
+    extension {
+      name: "singular_ext"
+      number: 1001
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      extendee: ".google.protobuf.FileOptions"
+    }
+    extension {
+      name: "singular_proto3_optional_ext"
+      number: 1002
+      label: LABEL_OPTIONAL
+      type: TYPE_STRING
+      extendee: ".google.protobuf.FileOptions"
+      proto3_optional: true
+    }
+    extension {
+      name: "repeated_ext"
+      number: 1003
+      label: LABEL_REPEATED
+      type: TYPE_STRING
+      extendee: ".google.protobuf.FileOptions"
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 256
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: ".google.protobuf.FileOptions" is not defined.
+foo.proto: ".google.protobuf.FileOptions" is not defined.
+foo.proto: ".google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+
+set 84
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+26 7ea86a48b995cffc
+
+set 84
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2024
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+26 7ea50a48b992f705
+
+set 84
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2026
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+26 7eaf3a48b99b9d1a
+
+set 142
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    dependency: "google/protobuf/unittest_features.proto"
+  
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 89
+foo.proto: Import "google/protobuf/unittest_features.proto" was not found or had errors.
+
+output 4
+none
+
+set 174
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options {
+      java_package: "bar"
+      features { field_presence: IMPLICIT }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+38 60f88b719ed86d13
+
+set 368
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options { features { field_presence: IMPLICIT } }
+    message_type {
+      name: "Foo"
+      options { deprecated: true }
+      field {
+        name: "bar"
+        number: 1
+        label: LABEL_REPEATED
+        type: TYPE_INT64
+        options { deprecated: true }
+      }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+66 febfffccfd0f322f
+
+set 609
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options { features { field_presence: IMPLICIT } }
+    message_type {
+      name: "Foo"
+      options { deprecated: true }
+      field {
+        name: "bar1"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_INT64
+        options {
+          deprecated: true
+          features { field_presence: EXPLICIT }
+        }
+      }
+      field {
+        name: "baz"
+        number: 2
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options { features { field_presence: EXPLICIT } }
+      }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+98 3543031fcf0af679
+
+set 138
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options { features { field_presence: IMPLICIT } }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+33 b0259947e60e8bb5
+
+set 138
+file { 
+    name: "bar.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options { features { field_presence: IMPLICIT } }
+  
+ }
+file 9
+bar.proto
+exit 1
+0
+stderr 0
+
+output 19
+33 de743d5214473194
+
+set 308
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    message_type {
+      name: "Foo"
+      field {
+        name: "bar"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options { features { field_presence: LEGACY_REQUIRED } }
+      }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+58 b1954f06e75d36c8
+
+set 473
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    message_type {
+      name: "Foo"
+      nested_type {
+        name: "FooGroup"
+        field { name: "bar" number: 1 label: LABEL_OPTIONAL type: TYPE_STRING }
+      }
+      field {
+        name: "baz"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".Foo.FooGroup"
+        options { features { message_encoding: DELIMITED } }
+      }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+103 fa762fbcef4ebd10
+
+set 547
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options { features { message_encoding: DELIMITED } }
+    message_type {
+      name: "Foo"
+      nested_type {
+        name: "FooGroup"
+        field { name: "bar" number: 1 label: LABEL_OPTIONAL type: TYPE_STRING }
+      }
+      field {
+        name: "baz"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: ".Foo.FooGroup"
+      }
+      field { name: "str" number: 2 label: LABEL_OPTIONAL type: TYPE_STRING }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+121 13d696b09044cbce
+
+set 84
+file { 
+        name: "foo.proto" syntax: "editions" edition: EDITION_2023
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+26 7ea86a48b995cffc
+
+set 91
+file { 
+        name: "foo.proto" syntax: "editions" edition: EDITION_1_TEST_ONLY
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 84
+foo.proto: Edition 1_TEST_ONLY is earlier than the minimum supported edition PROTO2
+
+output 4
+none
+
+set 207
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_99998_TEST_ONLY
+    dependency: "google/protobuf/unittest_features.proto"
+    options { features { field_presence: IMPLICIT } }
+  
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 173
+foo.proto: Edition 99998_TEST_ONLY is later than the maximum supported edition 2026
+foo.proto: Import "google/protobuf/unittest_features.proto" was not found or had errors.
+
+output 4
+none
+
+set 117
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    message_type { name: "Foo" }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+33 d10e01aafa662279
+
+set 171
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options { features { field_presence: IMPLICIT } }
+    message_type { name: "Foo" }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+40 f8cedcf88f47123a
+
+set 204
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    message_type {
+      name: "Foo"
+      field { name: "bar" number: 1 label: LABEL_REPEATED type: TYPE_INT64 }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+51 f0d69f357c10a78c
+
+set 162
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    enum_type {
+      name: "Foo"
+      value { name: "BAR" number: 0 }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+42 14f631feadb3809e
+
+set 209
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options { features { enum_type: CLOSED } }
+    enum_type {
+      name: "Foo"
+      value { name: "BAR" number: 0 }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+49 f855d5191e8910c7
+
+set 312
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    message_type {
+      name: "Foo"
+      field {
+        name: "oneof_field"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_INT64
+        oneof_index: 0
+      }
+      oneof_decl { name: "foo_oneof" }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+81 ca3e704a3e32cc5b
+
+set 171
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    message_type {
+      name: "Foo"
+      extension_range { start: 1 end: 100 }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+39 fa8973936d51de4e
+
+set 112
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    service { name: "Foo" }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+33 6c5723827486e129
+
+set 159
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options { features { enum_type: CLOSED } }
+    service { name: "Foo" }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+40 0bb27a9830aaaf62
+
+set 236
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    message_type { name: "EmptyMsg" }
+    service {
+      name: "Foo"
+      method { name: "Bar" input_type: "EmptyMsg" output_type: "EmptyMsg" }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+74 5fa2821aa559d200
+
+set 1264
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    message_type {
+      name: "Foo"
+      field { name: "def" number: 1 label: LABEL_OPTIONAL type: TYPE_STRING }
+      field { name: "rep" number: 2 label: LABEL_REPEATED type: TYPE_INT32 }
+      field {
+        name: "implicit_field"
+        number: 3
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options { features { field_presence: IMPLICIT } }
+      }
+      field {
+        name: "required_field"
+        number: 4
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options { features { field_presence: LEGACY_REQUIRED } }
+      }
+      field {
+        name: "required_message_field"
+        number: 5
+        label: LABEL_OPTIONAL
+        type: TYPE_MESSAGE
+        type_name: "Foo"
+        options { features { field_presence: LEGACY_REQUIRED } }
+      }
+      field {
+        name: "expanded_field"
+        number: 6
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        options { features { repeated_field_encoding: EXPANDED } }
+      }
+      field {
+        name: "utf8_verify_field"
+        number: 7
+        label: LABEL_REPEATED
+        type: TYPE_STRING
+        options { features { utf8_validation: NONE } }
+      }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+327 a3314d3f4b9a529b
+
+set 234
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        dependency: "google/protobuf/unittest_features.proto"
+        options { features { field_presence: FIELD_PRESENCE_UNKNOWN } }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 89
+foo.proto: Import "google/protobuf/unittest_features.proto" was not found or had errors.
+
+output 4
+none
+
+set 188
+file { 
+        name: "foo.proto"
+        syntax: "proto2"
+        dependency: "google/protobuf/unittest_features.proto"
+        options { features { field_presence: IMPLICIT } }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 89
+foo.proto: Import "google/protobuf/unittest_features.proto" was not found or had errors.
+
+output 4
+none
+
+set 165
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        options { features { field_presence: LEGACY_REQUIRED } }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 60
+foo.proto: Required presence can't be specified by default.
+
+output 4
+none
+
+set 149
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        options { java_string_check_utf8: true }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 145
+foo.proto: File option java_string_check_utf8 is not allowed under editions. Use the (pb.java).utf8_validation feature to control this behavior.
+
+output 4
+none
+
+set 117
+file { 
+        name: "foo.proto"
+        syntax: "proto2"
+        options { java_string_check_utf8: true }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+18 bb87ed3c59c1d635
+
+set 331
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_REPEATED
+            type: TYPE_INT64
+            options { packed: true }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 129
+foo.proto: Field option packed is not allowed under editions.  Use the repeated_field_encoding feature to control this behavior.
+
+output 4
+none
+
+set 412
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2024
+        message_type {
+          name: "Foo"
+          field { name: "foo" number: 1 label: LABEL_OPTIONAL type: TYPE_INT32 }
+          field {
+            name: "bar"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            options { ctype: CORD }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 130
+foo.proto: ctype option is not allowed under edition 2024 and beyond. Use the feature string_type = VIEW|CORD|STRING|... instead.
+
+output 4
+none
+
+set 398
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            default_value: "Hello world"
+            options { features { field_presence: IMPLICIT } }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 60
+foo.proto: Implicit presence fields can't specify defaults.
+
+output 4
+none
+
+set 458
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        options { features { field_presence: IMPLICIT } }
+        message_type {
+          name: "Foo"
+          extension_range { start: 1 end: 100 }
+        }
+        extension {
+          name: "bar"
+          number: 1
+          label: LABEL_OPTIONAL
+          type: TYPE_STRING
+          default_value: "Hello world"
+          extendee: "Foo"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+83 2df9fc67ba64a3a9
+
+set 459
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        options { features { field_presence: IMPLICIT } }
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            default_value: "Hello world"
+            oneof_index: 0
+          }
+          oneof_decl { name: "_foo" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+81 6fbedd17f89d767e
+
+set 533
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_ENUM
+            type_name: "Enum"
+            options { features { field_presence: IMPLICIT } }
+          }
+        }
+        enum_type {
+          name: "Enum"
+          value { name: "BAR" number: 0 }
+          options { features { enum_type: CLOSED } }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 62
+foo.proto: Implicit presence enum fields must always be open.
+
+output 4
+none
+
+set 529
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        options { features { field_presence: IMPLICIT } }
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_REPEATED
+            type: TYPE_ENUM
+            type_name: "Enum"
+          }
+        }
+        enum_type {
+          name: "Enum"
+          value { name: "BAR" number: 0 }
+          options { features { enum_type: CLOSED } }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+88 39cb68eef4109b25
+
+set 594
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        options { features { field_presence: IMPLICIT } }
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_ENUM
+            type_name: "Enum"
+            oneof_index: 0
+          }
+          oneof_decl { name: "_foo" }
+        }
+        enum_type {
+          name: "Enum"
+          value { name: "BAR" number: 0 }
+          options { features { enum_type: CLOSED } }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+98 98a70ebdef3cf02a
+
+set 428
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          extension_range { start: 1 end: 100 }
+        }
+        extension {
+          name: "bar"
+          number: 1
+          label: LABEL_OPTIONAL
+          type: TYPE_STRING
+          options { features { field_presence: LEGACY_REQUIRED } }
+          extendee: "Foo"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 41
+foo.proto: Extensions can't be required.
+
+output 4
+none
+
+set 421
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          extension_range { start: 1 end: 100 }
+        }
+        extension {
+          name: "bar"
+          number: 1
+          label: LABEL_OPTIONAL
+          type: TYPE_STRING
+          options { features { field_presence: IMPLICIT } }
+          extendee: "Foo"
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 52
+foo.proto: Extensions can't specify field presence.
+
+output 4
+none
+
+set 387
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_MESSAGE
+            type_name: "Foo"
+            options { features { field_presence: IMPLICIT } }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 59
+foo.proto: Message fields can't specify implicit presence.
+
+output 4
+none
+
+set 357
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_REPEATED
+            type: TYPE_STRING
+            options { features { field_presence: IMPLICIT } }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 57
+foo.proto: Repeated fields can't specify field presence.
+
+output 4
+none
+
+set 421
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            oneof_index: 0
+            label: LABEL_OPTIONAL
+            type: TYPE_INT64
+            options { features { field_presence: IMPLICIT } }
+          }
+          oneof_decl { name: "_foo" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 54
+foo.proto: Oneof fields can't specify field presence.
+
+output 4
+none
+
+set 364
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_REPEATED
+            type: TYPE_STRING
+            options { features { field_presence: LEGACY_REQUIRED } }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 57
+foo.proto: Repeated fields can't specify field presence.
+
+output 4
+none
+
+set 428
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            oneof_index: 0
+            label: LABEL_OPTIONAL
+            type: TYPE_INT64
+            options { features { field_presence: LEGACY_REQUIRED } }
+          }
+          oneof_decl { name: "_foo" }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 54
+foo.proto: Oneof fields can't specify field presence.
+
+output 4
+none
+
+set 353
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT64
+            options { features { utf8_validation: NONE } }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 59
+foo.proto: Only string fields can specify utf8 validation.
+
+output 4
+none
+
+set 1565
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          nested_type {
+            name: "MapFieldEntry"
+            field {
+              name: "key"
+              number: 1
+              label: LABEL_OPTIONAL
+              type: TYPE_INT32
+              options {
+                uninterpreted_option {
+                  name { name_part: "features" is_extension: false }
+                  name { name_part: "utf8_validation" is_extension: false }
+                  identifier_value: "NONE"
+                }
+              }
+            }
+            field {
+              name: "value"
+              number: 2
+              label: LABEL_OPTIONAL
+              type: TYPE_INT32
+              options {
+                uninterpreted_option {
+                  name { name_part: "features" is_extension: false }
+                  name { name_part: "utf8_validation" is_extension: false }
+                  identifier_value: "NONE"
+                }
+              }
+            }
+            options { map_entry: true }
+          }
+          field {
+            name: "map_field"
+            number: 1
+            label: LABEL_REPEATED
+            type_name: "MapFieldEntry"
+            options {
+              uninterpreted_option {
+                name { name_part: "features" is_extension: false }
+                name { name_part: "utf8_validation" is_extension: false }
+                identifier_value: "NONE"
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 59
+foo.proto: Only string fields can specify utf8 validation.
+
+output 4
+none
+
+set 365
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT64
+            options { features { repeated_field_encoding: EXPANDED } }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 69
+foo.proto: Only repeated fields can specify repeated field encoding.
+
+output 4
+none
+
+set 364
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_REPEATED
+            type: TYPE_STRING
+            options { features { repeated_field_encoding: PACKED } }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 86
+foo.proto: Only repeated primitive fields can specify PACKED repeated field encoding.
+
+output 4
+none
+
+set 359
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_INT64
+            options { features { message_encoding: DELIMITED } }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 61
+foo.proto: Only message fields can specify message encoding.
+
+output 4
+none
+
+set 246
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        enum_type {
+          name: "Enum"
+          value { name: "BAR" number: 1 }
+          options { features { enum_type: OPEN } }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 61
+foo.proto: The first enum value must be zero for open enums.
+
+output 4
+none
+
+set 248
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        enum_type {
+          name: "Enum"
+          value { name: "BAR" number: 9 }
+          options { features { enum_type: CLOSED } }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+49 6c60ea5d2e51ba67
+
+set 302
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options {
+      uninterpreted_option {
+        name { name_part: "features" is_extension: false }
+        name { name_part: "field_presence" is_extension: false }
+        identifier_value: "IMPLICIT"
+      }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+33 b0259947e60e8bb5
+
+set 691
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    options {
+      uninterpreted_option {
+        name { name_part: "features" is_extension: false }
+        name { name_part: "enum_type" is_extension: false }
+        identifier_value: "CLOSED"
+      }
+    }
+    message_type {
+      name: "Foo"
+      field {
+        name: "bar"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+          uninterpreted_option {
+            name { name_part: "features" is_extension: false }
+            name { name_part: "enum_type" is_extension: false }
+            identifier_value: "OPEN"
+          }
+        }
+      }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 99
+foo.proto: Option google.protobuf.FeatureSet.enum_type cannot be set on an entity of type `field`.
+
+output 4
+none
+
+set 1967
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    dependency: "google/protobuf/unittest_features.proto"
+    options {
+      uninterpreted_option {
+        name { name_part: "features" is_extension: false }
+        name { name_part: "pb.test" is_extension: true }
+        name { name_part: "multiple_feature" is_extension: false }
+        identifier_value: "VALUE5"
+      }
+      uninterpreted_option {
+        name { name_part: "features" is_extension: false }
+        name { name_part: "pb.test" is_extension: true }
+        name { name_part: "file_feature" is_extension: false }
+        identifier_value: "VALUE5"
+      }
+    }
+    message_type {
+      name: "Foo"
+      options {
+        uninterpreted_option {
+          name { name_part: "features" is_extension: false }
+          name { name_part: "pb.test" is_extension: true }
+          name { name_part: "multiple_feature" is_extension: false }
+          identifier_value: "VALUE6"
+        }
+        uninterpreted_option {
+          name { name_part: "features" is_extension: false }
+          name { name_part: "pb.test" is_extension: true }
+          name { name_part: "message_feature" is_extension: false }
+          identifier_value: "VALUE6"
+        }
+      }
+      field {
+        name: "bar"
+        number: 1
+        label: LABEL_OPTIONAL
+        type: TYPE_STRING
+        options {
+          uninterpreted_option {
+            name { name_part: "features" is_extension: false }
+            name { name_part: "pb.test" is_extension: true }
+            name { name_part: "multiple_feature" is_extension: false }
+            identifier_value: "VALUE7"
+          }
+          uninterpreted_option {
+            name { name_part: "features" is_extension: false }
+            name { name_part: "pb.test" is_extension: true }
+            name { name_part: "field_feature" is_extension: false }
+            identifier_value: "VALUE7"
+          }
+        }
+      }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 89
+foo.proto: Import "google/protobuf/unittest_features.proto" was not found or had errors.
+
+output 4
+none
+
+set 503
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+          }
+          field {
+            name: "bar_"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+          }
+          options { features { json_format: LEGACY_BEST_EFFORT } }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 119
+foo.proto: warning: The default JSON name of field "bar_" ("bar") conflicts with the default JSON name of field "bar".
+
+output 19
+76 8d0eef64750afac5
+
+set 490
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+          }
+          field {
+            name: "bar_"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+          }
+          options { features { json_format: ALLOW } }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 110
+foo.proto: The default JSON name of field "bar_" ("bar") conflicts with the default JSON name of field "bar".
+
+output 4
+none
+
+set 561
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            json_name: "baz"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+          }
+          field {
+            name: "bar2"
+            json_name: "baz"
+            number: 2
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+          }
+          options { features { json_format: LEGACY_BEST_EFFORT } }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 108
+foo.proto: The custom JSON name of field "bar2" ("baz") conflicts with the custom JSON name of field "bar".
+
+output 4
+none
+
+set 295
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_REQUIRED
+            type: TYPE_STRING
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 133
+foo.proto: Required label is not allowed under editions.  Use the feature field_presence = LEGACY_REQUIRED to control this behavior.
+
+output 4
+none
+
+set 324
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        message_type {
+          name: "Foo"
+          field {
+            name: "bar"
+            number: 1
+            type_name: ".Foo"
+            label: LABEL_OPTIONAL
+            type: TYPE_GROUP
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 127
+foo.proto: Group types are not allowed under editions.  Use the feature message_encoding = DELIMITED to control this behavior.
+
+output 4
+none
+
+set 468
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        dependency: "google/protobuf/unittest_features.proto"
+        options {
+          uninterpreted_option {
+            name { name_part: "features" is_extension: false }
+            name { name_part: "pb.test" is_extension: true }
+            name { name_part: "removed_feature" is_extension: false }
+            identifier_value: "VALUE9"
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 89
+foo.proto: Import "google/protobuf/unittest_features.proto" was not found or had errors.
+
+output 4
+none
+
+set 505
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        dependency: "google/protobuf/unittest_features.proto"
+        options {
+          uninterpreted_option {
+            name { name_part: "features" is_extension: false }
+            name { name_part: "pb.test" is_extension: true }
+            name { name_part: "removed_feature" is_extension: false }
+            identifier_value: "VALUE9"
+          }
+        }
+        message_type { name: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 89
+foo.proto: Import "google/protobuf/unittest_features.proto" was not found or had errors.
+
+output 4
+none
+
+set 358
+file { 
+        name: "bar.proto"
+        syntax: "editions"
+        edition: EDITION_2023
+        dependency: "foo.proto"
+        message_type {
+          name: "Bar"
+          field {
+            name: "bar"
+            number: 1
+            label: LABEL_OPTIONAL
+            type: TYPE_MESSAGE
+            type_name: ".Foo"
+          }
+        }
+      
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 93
+bar.proto: Import "foo.proto" was not found or had errors.
+bar.proto: ".Foo" is not defined.
+
+output 4
+none
+
+set 146
+file { 
+        name: "foo.proto"
+        syntax: "editions"
+        edition: EDITION_2024
+        options { java_multiple_files: true }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 274
+foo.proto: google.protobuf.FileOptions.java_multiple_files has been removed in edition 2024: This behavior is enabled by default in editions 2024 and above. To disable it, you can set `features.(pb.java).nest_in_file_class = YES` on individual messages, enums, or services.
+
+output 4
+none
+
+set 84
+file { 
+        name: "foo.proto" syntax: "editions" edition: EDITION_2024
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+26 7ea50a48b992f705
+
+set 88
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_UNSTABLE
+  
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 108
+foo.proto: is a file using edition UNSTABLE, which is later than the protoc maximum supported edition 2026.
+
+output 4
+none
+
+set 153
+file { name: "foo.proto"
+                                      syntax: "editions"
+                                      edition: EDITION_2023
+        
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+26 7ea86a48b995cffc
+
+set 685
+file { name: "foo.proto"
+                             syntax: "editions"
+                             edition: EDITION_2023
+                             message_type {
+                               name: "Foo"
+                               field {
+                                 name: "bar"
+                                 number: 1
+                                 label: LABEL_OPTIONAL
+                                 type: TYPE_INT64
+                                 options {
+                                   features { field_presence: IMPLICIT }
+                                 }
+                               }
+                             }
+                        
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+58 355f41b95c20846d
+
+set 692
+file { name: "foo.proto"
+                             syntax: "editions"
+                             edition: EDITION_2023
+                             message_type {
+                               name: "Foo"
+                               field {
+                                 name: "bar"
+                                 number: 1
+                                 label: LABEL_OPTIONAL
+                                 type: TYPE_INT64
+                                 options {
+                                   features { field_presence: LEGACY_REQUIRED }
+                                 }
+                               }
+                             }
+                        
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+58 722080d1c3a0967e
+
+set 1145
+file { name: "foo.proto"
+                             syntax: "editions"
+                             edition: EDITION_2023
+                             message_type {
+                               name: "Foo"
+                               nested_type {
+                                 name: "Bar"
+                                 field {
+                                   name: "baz"
+                                   number: 1
+                                   label: LABEL_OPTIONAL
+                                   type: TYPE_INT32
+                                 }
+                               }
+                               field {
+                                 name: "bar"
+                                 number: 1
+                                 label: LABEL_OPTIONAL
+                                 type: TYPE_MESSAGE
+                                 type_name: ".Foo.Bar"
+                                 options {
+                                   features { message_encoding: DELIMITED }
+                                 }
+                               }
+                             }
+                        
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+93 04d34258d94e0e86
+
+set 421
+file { name: "foo.proto"
+                             syntax: "editions"
+                             edition: EDITION_2023
+                             message_type {
+                               name: "Foo"
+                               options {
+                                 features { json_format: LEGACY_BEST_EFFORT }
+                               }
+                             }
+                        
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+39 f209d08f20859bcd
+
+set 403
+file { name: "foo.proto"
+                             syntax: "editions"
+                             edition: EDITION_2023
+                             enum_type {
+                               name: "Foo"
+                               value { name: "BAR" number: 1 }
+                               options { features { enum_type: CLOSED } }
+                             }
+                        
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+48 c03b2f7a5e1074ab
+
+set 86
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_PROTO3
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+21 e92fe30b48144dca
+
+set 206
+file { 
+    name: "foo.proto"
+    syntax: "editions"
+    edition: EDITION_PROTO3
+    message_type {
+      name: "Foo"
+      field { name: "bar" number: 1 label: LABEL_OPTIONAL type: TYPE_INT64 }
+    }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+46 f95bb2bf1d51ec00
+
+set 440
+file { 
+    name: "foo.proto"
+    package: "ext.test"
+    message_type {
+      name: "Foo"
+      extension_range {
+        start: 11
+        end: 999
+        options: {
+          declaration: {
+            number: 100
+            full_name: ".ext.test.foo"
+            type: ".ext.test.Bar"
+          }
+        }
+      }
+    }
+    message_type { name: "Bar" }
+    extension { extendee: "Foo" name: "foo" number: 100 type_name: "Bar" }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+128 30af67d695e0fbc7
+
+set 516
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 11
+            end: 999
+            options: {
+              declaration: {
+                number: 100
+                full_name: ".ext.test.buz"
+                type: ".ext.test.Bar"
+              }
+            }
+          }
+        }
+        message_type { name: "Bar" }
+        extension { extendee: "Foo" name: "foo" number: 100 type_name: "Bar" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 115
+foo.proto: "ext.test.Foo" extension field 100 is expected to have field name ".ext.test.buz", not ".ext.test.foo".
+
+output 4
+none
+
+set 362
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 10
+            end: 11
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext..test.bar"
+                type: ".baz"
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 58
+foo.proto: ".ext..test.bar" contains invalid identifiers.
+
+output 4
+none
+
+set 510
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 11
+            end: 1000
+            options: {
+              declaration: {
+                number: 123
+                full_name: ".foo.Bar.baz",
+                type: ".Bar"
+              }
+              declaration: {
+                number: 999
+                full_name: ".foo.Bar.baz",
+                type: "int32"
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 75
+foo.proto: Extension field name ".foo.Bar.baz" is declared multiple times.
+
+output 4
+none
+
+set 407
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 10
+            end: 11
+            options: { declaration: { number: 10 full_name: ".foo.Bar.foo" } }
+          }
+          extension_range {
+            start: 11
+            end: 12
+            options: { declaration: { number: 11 type: ".Baz" } }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 164
+foo.proto: Extension declaration #10 should have both "full_name" and "type" set.
+foo.proto: Extension declaration #11 should have both "full_name" and "type" set.
+
+output 4
+none
+
+set 293
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 4
+            end: 9999
+            options: {
+              declaration: { number: 9999 full_name: ".abc" type: ".Bar" }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 76
+foo.proto: Extension declaration number 9999 is not in the extension range.
+
+output 4
+none
+
+set 293
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 4
+            end: 9999
+            options: {
+              declaration: { number: 10 full_name: "bar" type: "fixed64" }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 80
+foo.proto: "bar" must have a leading dot to indicate the fully-qualified scope.
+
+output 4
+none
+
+set 515
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 4
+            end: 99999
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.bar"
+                type: ".ext.test.Bar"
+              }
+            }
+          }
+        }
+        message_type { name: "Bar" }
+        extension { extendee: "Foo" name: "bar" number: 10 type_name: "Bar" }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+129 43e30c068876a3ce
+
+set 575
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 4
+            end: 99999
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.bar"
+                type: ".ext.test.Bar"
+              }
+            }
+          }
+        }
+        enum_type {
+          name: "Bar"
+          value: { name: "BUZ" number: 123 }
+        }
+        extension { extendee: "Foo" name: "bar" number: 10 type_name: "Bar" }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+139 467f043e752362da
+
+set 674
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 4
+            end: 99999
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.bar"
+                type: ".ext.test.Bar"
+              }
+            }
+          }
+        }
+        enum_type {
+          name: "Bar"
+          value: { name: "BUZ1" number: 123 }
+        }
+        enum_type {
+          name: "Abc"
+          value: { name: "BUZ2" number: 456 }
+        }
+        extension { extendee: "Foo" name: "bar" number: 10 type_name: "Abc" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 106
+foo.proto: "ext.test.Foo" extension field 10 is expected to be type ".ext.test.Bar", not ".ext.test.Abc".
+
+output 4
+none
+
+set 471
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 4
+            end: 99999
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.bar"
+                type: ".int32"
+              }
+            }
+          }
+        }
+        extension { name: "bar" number: 10 type: TYPE_INT32 extendee: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 91
+foo.proto: "ext.test.Foo" extension field 10 is expected to be type ".int32", not "int32".
+
+output 4
+none
+
+set 412
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 4
+            end: 99999
+            options: {
+              declaration: { number: 10 full_name: ".bar" type: "int32" }
+            }
+          }
+        }
+        message_type { name: "int32" }
+        extension { name: "bar" number: 10 type_name: "int32" extendee: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 82
+foo.proto: "Foo" extension field 10 is expected to be type "int32", not ".int32".
+
+output 4
+none
+
+set 515
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 4
+            end: 99999
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.foo"
+                type: ".ext.test.Foo"
+              }
+            }
+          }
+        }
+        message_type { name: "Bar" }
+        extension { extendee: "Foo" name: "foo" number: 10 type_name: "Bar" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 106
+foo.proto: "ext.test.Foo" extension field 10 is expected to be type ".ext.test.Foo", not ".ext.test.Bar".
+
+output 4
+none
+
+set 373
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 10
+            end: 11
+            options: {
+              declaration: { number: 10 full_name: ".bar" type: "fixed64" }
+            }
+          }
+        }
+        extension { name: "bar" number: 10 type: TYPE_FIXED64 extendee: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+71 07ede6812ee97553
+
+set 470
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 10
+            end: 11
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.bar"
+                type: "int32"
+              }
+            }
+          }
+        }
+        extension { name: "bar" number: 10 type: TYPE_FIXED64 extendee: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 92
+foo.proto: "ext.test.Foo" extension field 10 is expected to be type "int32", not "fixed64".
+
+output 4
+none
+
+set 503
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 10
+            end: 11
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.bar"
+                type: "fixed64"
+                repeated: true
+              }
+            }
+          }
+        }
+        extension { name: "bar" number: 10 type: TYPE_FIXED64 extendee: "Foo" }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 73
+foo.proto: "ext.test.Foo" extension field 10 is expected to be repeated.
+
+output 4
+none
+
+set 552
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 10
+            end: 11
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.bar"
+                type: "fixed64"
+              }
+            }
+          }
+        }
+        extension {
+          name: "bar"
+          number: 10
+          type: TYPE_FIXED64
+          extendee: "Foo"
+          label: LABEL_REPEATED
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 73
+foo.proto: "ext.test.Foo" extension field 10 is expected to be optional.
+
+output 4
+none
+
+set 362
+file { 
+        name: "foo.proto"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 10
+            end: 11
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.bar"
+                type: ".b#az"
+              }
+            }
+          }
+        }
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 49
+foo.proto: ".b#az" contains invalid identifiers.
+
+output 4
+none
+
+set 989
+file { 
+        name: "foo.proto"
+        package: "ext.test"
+        message_type {
+          name: "Foo"
+          extension_range {
+            start: 4
+            end: 99999
+            options: {
+              declaration: {
+                number: 10
+                full_name: ".ext.test.foo"
+                type: ".ext.test.Bar"
+              }
+              declaration: {
+                number: 99998
+                full_name: ".ext.test.bar"
+                type: ".ext.test.Bar"
+              }
+              declaration: {
+                number: 12345
+                full_name: ".ext.test.baz"
+                type: ".ext.test.Bar"
+              }
+            }
+          }
+        }
+        message_type { name: "Bar" }
+        extension { extendee: "Foo" name: "foo" number: 10 type_name: "Bar" }
+        extension { extendee: "Foo" name: "bar" number: 99998 type_name: "Bar" }
+        extension { extendee: "Foo" name: "baz" number: 12345 type_name: "Bar" }
+      
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 20
+300 fa1d05dfb0272218
+
+set 600
+file { 
+        name: "foo.proto"
+        syntax: "proto3"
+        package: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 36
+foo.proto: Package name is too long
+
+output 4
+none
+
+set 109
+file { 
+    name: "foo.proto"
+    syntax: "proto2"
+    package: "test"
+    message_type { name: "Foo" }
+  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+26 cd4753c796f62e3e
+
+set 419
+file { 
+                    name: 'foo.proto'
+                    message_type {
+                      name: 'Foo'
+                      extension_range { start: 1 end: 100 }
+                    }
+                    enum_type {
+                      name: 'TestEnum'
+                      value { name: 'DUMMY' number: 0 }
+                    }
+                    service { name: 'TestService' }
+                  
+ }
+file 9
+foo.proto
+exit 1
+0
+stderr 0
+
+output 19
+64 e2f07526ea36e622
+
+set 406
+file { 
+                    name: 'bar.proto'
+                    dependency: 'foo.proto'
+                    message_type { name: 'Bar' }
+                    extension {
+                      name: 'foo_ext'
+                      extendee: '.Foo'
+                      number: 5
+                      label: LABEL_OPTIONAL
+                      type: TYPE_INT32
+                    }
+                  
+ }
+file 9
+bar.proto
+exit 1
+1
+stderr 93
+bar.proto: Import "foo.proto" was not found or had errors.
+bar.proto: ".Foo" is not defined.
+
+output 4
+none
+
+set 369
+file { 
+                    name: 'baz.proto'
+                    message_type {
+                      name: 'Baz'
+                      field {
+                        name: 'foo'
+                        number: 1
+                        label: LABEL_OPTIONAL
+                        type_name: 'Foo'
+                      }
+                    }
+                  
+ }
+file 9
+baz.proto
+exit 1
+1
+stderr 33
+baz.proto: "Foo" is not defined.
+
+output 4
+none
+
+set 357
+file { 
+    name: "use_option.proto"
+    syntax: "editions"
+    edition: EDITION_2023
+    message_type {
+      name: "FooMessage"
+      options {
+        uninterpreted_option {
+          name { name_part: "foo_extension" is_extension: true }
+          string_value: "test"
+        }
+      }
+      field { name: "bar" number: 1 type: TYPE_INT64 }
+    }
+  
+ }
+file 16
+use_option.proto
+exit 1
+1
+stderr 179
+use_option.proto: Option "(foo_extension)" unknown. Ensure that your proto definition file imports the proto which defines the option (i.e. via import option after edition 2024).
+
+output 4
+none
+
+set 791
+file { 
+          name: "foo.proto"
+          edition: EDITION_2024
+          package: "proto2_unittest"
+          dependency: "google/protobuf/descriptor.proto"
+          extension {
+            name: "some_option"
+            number: 7739973
+            label: LABEL_OPTIONAL
+            type: TYPE_STRING
+            extendee: ".google.protobuf.FileOptions"
+            options {
+              feature_support {
+                edition_introduced: EDITION_PROTO3
+                edition_deprecated: EDITION_PROTO3
+                deprecation_warning: "warning"
+              }
+            }
+          }
+          options {
+            uninterpreted_option {
+              name { name_part: "some_option" is_extension: true }
+              string_value: "test"
+            }
+          }
+ }
+file 9
+foo.proto
+exit 1
+1
+stderr 140
+foo.proto: Import "google/protobuf/descriptor.proto" was not found or had errors.
+foo.proto: ".google.protobuf.FileOptions" is not defined.
+
+output 4
+none
+

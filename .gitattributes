@@ -1,0 +1,3 @@
+# Recorded output of protoc: only compared, never compiled.
+generators/*/tests/expected/** -text linguist-generated
+testdata/official/** -text linguist-generated
