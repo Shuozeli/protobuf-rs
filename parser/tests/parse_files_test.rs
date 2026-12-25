@@ -77,7 +77,7 @@ fn test_parse_complex_proto() {
         .find(|m| m.name.as_deref() == Some("WatchUsers"))
         .unwrap();
     assert_eq!(watch.server_streaming, Some(true));
-    assert_eq!(watch.client_streaming, Some(false));
+    assert_eq!(watch.client_streaming, None);
 }
 
 #[test]

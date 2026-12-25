@@ -2903,6 +2903,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let source = gen_source(&fds);
@@ -2950,6 +2951,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let source = gen_source(&fds);
@@ -2993,6 +2995,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let source = gen_source(&fds);
@@ -3030,6 +3033,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let source = gen_source(&fds);
@@ -3057,6 +3061,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let source = gen_source(&fds);
@@ -3099,6 +3104,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let source = gen_source(&fds);
@@ -3128,6 +3134,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let source = gen_source(&fds);
@@ -3179,6 +3186,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let source = gen_source(&fds);
@@ -3222,6 +3230,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let source = gen_source(&fds);

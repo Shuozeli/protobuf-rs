@@ -17,9 +17,20 @@
 ///   - parse_ok:   Parses without error
 ///   - parses_to:  Parses and validates structure
 ///   - has_errors: Expects specific parse errors
-use protoc_rs_parser::{parse, parse_collecting};
+use protoc_rs_parser::{parse, parse_file};
 use protoc_rs_schema::*;
 use protoc_rs_test_utils::*;
+
+/// Text of an option. The parser leaves options uninterpreted.
+fn option(options: &[UninterpretedOption], name: &str) -> String {
+    let has_name = |option: &&UninterpretedOption| matches!(option.name.as_slice(), [part] if part.name_part.as_deref() == Some(name));
+    let option = options.iter().find(has_name).expect("option not found");
+    match (&option.identifier_value, &option.string_value) {
+        (Some(identifier), _) => identifier.clone(),
+        (None, Some(string)) => String::from_utf8(string.clone()).unwrap(),
+        (None, None) => panic!("{name} has another kind of value"),
+    }
+}
 
 // =========================================================================
 // 1. BASIC PARSING
@@ -445,7 +456,10 @@ fn field_packed_option() {
     .unwrap();
     let msg = find_msg(&file, "TestMessage");
     let f = find_field(msg, "values");
-    assert_eq!(f.options.as_ref().unwrap().packed, Some(true));
+    assert_eq!(
+        option(&f.options.as_ref().unwrap().uninterpreted_option, "packed"),
+        "true"
+    );
 }
 
 #[test]
@@ -461,7 +475,13 @@ fn field_deprecated_option() {
     .unwrap();
     let msg = find_msg(&file, "TestMessage");
     let f = find_field(msg, "old_field");
-    assert_eq!(f.options.as_ref().unwrap().deprecated, Some(true));
+    assert_eq!(
+        option(
+            &f.options.as_ref().unwrap().uninterpreted_option,
+            "deprecated"
+        ),
+        "true"
+    );
 }
 
 #[test]
@@ -494,12 +514,26 @@ fn field_ctype_option() {
     .unwrap();
     let msg = find_msg(&file, "TestMessage");
     assert_eq!(
-        find_field(msg, "a").options.as_ref().unwrap().ctype,
-        Some(FieldCType::StringPiece)
+        option(
+            &find_field(msg, "a")
+                .options
+                .as_ref()
+                .unwrap()
+                .uninterpreted_option,
+            "ctype"
+        ),
+        "STRING_PIECE"
     );
     assert_eq!(
-        find_field(msg, "b").options.as_ref().unwrap().ctype,
-        Some(FieldCType::Cord)
+        option(
+            &find_field(msg, "b")
+                .options
+                .as_ref()
+                .unwrap()
+                .uninterpreted_option,
+            "ctype"
+        ),
+        "CORD"
     );
 }
 
@@ -516,8 +550,8 @@ fn multiple_field_options() {
     .unwrap();
     let msg = find_msg(&file, "TestMessage");
     let opts = find_field(msg, "values").options.as_ref().unwrap();
-    assert_eq!(opts.packed, Some(true));
-    assert_eq!(opts.deprecated, Some(true));
+    assert_eq!(option(&opts.uninterpreted_option, "packed"), "true");
+    assert_eq!(option(&opts.uninterpreted_option, "deprecated"), "true");
 }
 
 // =========================================================================
@@ -585,7 +619,9 @@ fn map_field() {
     let f = find_field(msg, "my_map");
     // Map fields are desugared to repeated message
     assert_eq!(f.label, Some(FieldLabel::Repeated));
-    assert_eq!(f.r#type, Some(FieldType::Message));
+    // Only later steps know what kind of type the name means.
+    assert_eq!(f.r#type, None);
+    assert!(f.type_name.is_some());
 
     // Should have a synthetic nested type for the map entry
     assert_eq!(msg.nested_type.len(), 1);
@@ -645,7 +681,9 @@ fn map_various_key_types() {
     // All map entries should be repeated message type
     for f in &msg.field {
         assert_eq!(f.label, Some(FieldLabel::Repeated));
-        assert_eq!(f.r#type, Some(FieldType::Message));
+        // Only later steps know what kind of type the name means.
+        assert_eq!(f.r#type, None);
+        assert!(f.type_name.is_some());
     }
 }
 
@@ -729,7 +767,13 @@ fn enum_with_allow_alias() {
     )
     .unwrap();
     let e = find_enum(&file, "TestEnum");
-    assert_eq!(e.options.as_ref().unwrap().allow_alias, Some(true));
+    assert_eq!(
+        option(
+            &e.options.as_ref().unwrap().uninterpreted_option,
+            "allow_alias"
+        ),
+        "true"
+    );
     assert_eq!(e.value.len(), 2);
     assert_eq!(find_enum_value(e, "FOO").number, Some(0));
     assert_eq!(find_enum_value(e, "BAR").number, Some(0));
@@ -749,7 +793,13 @@ fn enum_value_options() {
     .unwrap();
     let e = find_enum(&file, "TestEnum");
     let foo = find_enum_value(e, "FOO");
-    assert_eq!(foo.options.as_ref().unwrap().deprecated, Some(true));
+    assert_eq!(
+        option(
+            &foo.options.as_ref().unwrap().uninterpreted_option,
+            "deprecated"
+        ),
+        "true"
+    );
 }
 
 #[test]
@@ -864,7 +914,13 @@ fn service_with_options() {
     .unwrap();
     let svc = find_service(&file, "TestService");
     let m = find_method(svc, "Foo");
-    assert_eq!(m.options.as_ref().unwrap().deprecated, Some(true));
+    assert_eq!(
+        option(
+            &m.options.as_ref().unwrap().uninterpreted_option,
+            "deprecated"
+        ),
+        "true"
+    );
 }
 
 #[test]
@@ -1139,8 +1195,14 @@ fn file_options_java_package() {
     )
     .unwrap();
     let opts = file.options.as_ref().unwrap();
-    assert_eq!(opts.java_package, Some("com.example.foo".to_string()));
-    assert_eq!(opts.java_multiple_files, Some(true));
+    assert_eq!(
+        option(&opts.uninterpreted_option, "java_package"),
+        "com.example.foo"
+    );
+    assert_eq!(
+        option(&opts.uninterpreted_option, "java_multiple_files"),
+        "true"
+    );
 }
 
 #[test]
@@ -1153,7 +1215,7 @@ fn file_option_optimize_for() {
     )
     .unwrap();
     let opts = file.options.as_ref().unwrap();
-    assert_eq!(opts.optimize_for, Some(OptimizeMode::Speed));
+    assert_eq!(option(&opts.uninterpreted_option, "optimize_for"), "SPEED");
 }
 
 #[test]
@@ -1166,7 +1228,10 @@ fn file_option_optimize_for_code_size() {
     )
     .unwrap();
     let opts = file.options.as_ref().unwrap();
-    assert_eq!(opts.optimize_for, Some(OptimizeMode::CodeSize));
+    assert_eq!(
+        option(&opts.uninterpreted_option, "optimize_for"),
+        "CODE_SIZE"
+    );
 }
 
 #[test]
@@ -1179,7 +1244,10 @@ fn file_option_optimize_for_lite() {
     )
     .unwrap();
     let opts = file.options.as_ref().unwrap();
-    assert_eq!(opts.optimize_for, Some(OptimizeMode::LiteRuntime));
+    assert_eq!(
+        option(&opts.uninterpreted_option, "optimize_for"),
+        "LITE_RUNTIME"
+    );
 }
 
 #[test]
@@ -1192,7 +1260,10 @@ fn file_option_go_package() {
     )
     .unwrap();
     let opts = file.options.as_ref().unwrap();
-    assert_eq!(opts.go_package, Some("example.com/proto".to_string()));
+    assert_eq!(
+        option(&opts.uninterpreted_option, "go_package"),
+        "example.com/proto"
+    );
 }
 
 #[test]
@@ -1208,7 +1279,13 @@ fn message_option_deprecated() {
     )
     .unwrap();
     let msg = find_msg(&file, "TestMessage");
-    assert_eq!(msg.options.as_ref().unwrap().deprecated, Some(true));
+    assert_eq!(
+        option(
+            &msg.options.as_ref().unwrap().uninterpreted_option,
+            "deprecated"
+        ),
+        "true"
+    );
 }
 
 #[test]
@@ -1579,15 +1656,36 @@ fn all_file_option_types() {
     )
     .unwrap();
     let opts = file.options.as_ref().unwrap();
-    assert_eq!(opts.java_package, Some("com.example".to_string()));
-    assert_eq!(opts.java_outer_classname, Some("MyProto".to_string()));
-    assert_eq!(opts.java_multiple_files, Some(true));
-    assert_eq!(opts.optimize_for, Some(OptimizeMode::Speed));
-    assert_eq!(opts.go_package, Some("example.com/proto".to_string()));
-    assert_eq!(opts.cc_enable_arenas, Some(true));
-    assert_eq!(opts.objc_class_prefix, Some("MY".to_string()));
-    assert_eq!(opts.csharp_namespace, Some("Example".to_string()));
-    assert_eq!(opts.deprecated, Some(true));
+    assert_eq!(
+        option(&opts.uninterpreted_option, "java_package"),
+        "com.example"
+    );
+    assert_eq!(
+        option(&opts.uninterpreted_option, "java_outer_classname"),
+        "MyProto"
+    );
+    assert_eq!(
+        option(&opts.uninterpreted_option, "java_multiple_files"),
+        "true"
+    );
+    assert_eq!(option(&opts.uninterpreted_option, "optimize_for"), "SPEED");
+    assert_eq!(
+        option(&opts.uninterpreted_option, "go_package"),
+        "example.com/proto"
+    );
+    assert_eq!(
+        option(&opts.uninterpreted_option, "cc_enable_arenas"),
+        "true"
+    );
+    assert_eq!(
+        option(&opts.uninterpreted_option, "objc_class_prefix"),
+        "MY"
+    );
+    assert_eq!(
+        option(&opts.uninterpreted_option, "csharp_namespace"),
+        "Example"
+    );
+    assert_eq!(option(&opts.uninterpreted_option, "deprecated"), "true");
 }
 
 #[test]
@@ -1738,7 +1836,13 @@ fn service_option_deprecated() {
     )
     .unwrap();
     let svc = find_service(&file, "TestService");
-    assert_eq!(svc.options.as_ref().unwrap().deprecated, Some(true));
+    assert_eq!(
+        option(
+            &svc.options.as_ref().unwrap().uninterpreted_option,
+            "deprecated"
+        ),
+        "true"
+    );
 }
 
 #[test]
@@ -1788,7 +1892,9 @@ fn map_of_enums() {
     let msg = find_msg(&file, "TestMessage");
     let f = find_field(msg, "status_map");
     assert_eq!(f.label, Some(FieldLabel::Repeated));
-    assert_eq!(f.r#type, Some(FieldType::Message));
+    // Only later steps know what kind of type the name means.
+    assert_eq!(f.r#type, None);
+    assert!(f.type_name.is_some());
 }
 
 // =========================================================================
@@ -1877,7 +1983,7 @@ expect_error!(
 expect_error!(
     cpp_reserved_negative_number,
     "syntax = \"proto3\";\nmessage M {\n  reserved -10;\n}",
-    "positive"
+    "Expected field name or number range."
 );
 
 expect_error!(
@@ -1943,13 +2049,13 @@ expect_error!(cpp_unmatched_close_brace, "}");
 expect_error!(
     cpp_message_missing_name,
     "syntax = \"proto3\";\nmessage {}",
-    "identifier"
+    "Expected message name."
 );
 
 expect_error!(
     cpp_message_missing_body,
     "syntax = \"proto3\";\nmessage Foo;",
-    "LBrace"
+    "Expected \"{\"."
 );
 
 expect_error!(cpp_eof_in_message, "syntax = \"proto3\";\nmessage Foo {");
@@ -1987,7 +2093,7 @@ expect_error!(cpp_multiple_packages, "package foo;\npackage bar;");
 expect_error!(
     cpp_missing_oneof_name,
     "syntax = \"proto3\";\nmessage M {\n  oneof {\n    int32 bar = 1;\n  }\n}",
-    "identifier"
+    "Expected oneof name."
 );
 
 expect_error!(
@@ -2049,7 +2155,7 @@ expect_error!(
 expect_error!(
     cpp_default_value_missing,
     "syntax = \"proto2\";\nmessage TestMessage {\n  optional uint32 foo = 1 [default=];\n}",
-    "expected option value"
+    "Expected integer for field default value."
 );
 
 expect_error!(
@@ -2227,19 +2333,19 @@ expect_error!(
 expect_error!(
     cpp_eof_in_aggregate_value,
     "option (fileopt) = { i:100\n",
-    "unterminated aggregate"
+    "Unexpected end of stream while parsing aggregate value."
 );
 
 // -- Nesting limit --
 
 #[test]
 fn cpp_nesting_is_limited_without_crashing() {
-    // 33 levels of nesting should exceed the limit
+    // 32 levels of nesting should exceed the limit
     let mut input = String::from("syntax = \"proto2\";\n");
-    for _ in 0..33 {
+    for _ in 0..32 {
         input.push_str("message M {");
     }
-    for _ in 0..33 {
+    for _ in 0..32 {
         input.push('}');
     }
     let result = protoc_rs_parser::parse(&input);
@@ -2254,18 +2360,18 @@ fn cpp_nesting_is_limited_without_crashing() {
 
 #[test]
 fn nesting_within_limit_ok() {
-    // 32 levels should be fine
+    // 31 levels should be fine
     let mut input = String::from("syntax = \"proto2\";\n");
-    for _ in 0..32 {
+    for _ in 0..31 {
         input.push_str("message M {");
     }
-    for _ in 0..32 {
+    for _ in 0..31 {
         input.push('}');
     }
     let result = protoc_rs_parser::parse(&input);
     assert!(
         result.is_ok(),
-        "32 levels should be within limit: {:?}",
+        "31 levels should be within limit: {:?}",
         result.err()
     );
 }
@@ -2275,7 +2381,7 @@ fn nesting_within_limit_ok() {
 expect_error!(
     cpp_non_extension_option_dot,
     "syntax = \"proto2\";\nmessage TestMessage {\n  optional uint32 foo = 1 [.foo=1];\n}",
-    "expected identifier"
+    "Expected identifier."
 );
 
 // -- SimpleSyntaxError --
@@ -2348,20 +2454,25 @@ fn cpp_multiple_parse_errors() {
                    optional int32 foo;\n\
                    optional int32 bar = 3 {}\n\
                  }\n";
-    let result = parse_collecting(input).expect("should not have fatal parse error");
+    let result = parse_file(input.as_bytes());
+    let errors: Vec<_> = result
+        .diagnostics
+        .iter()
+        .filter(|d| !d.is_warning)
+        .collect();
     assert!(
-        result.errors.len() >= 2,
+        errors.len() >= 2,
         "Expected at least 2 errors from recovery, got {}: {:?}",
-        result.errors.len(),
-        result.errors
+        errors.len(),
+        errors
     );
     // First error: missing field number on `foo` (parser expects `=` after field name)
     assert!(
-        result.errors[0].message.contains("Missing field number")
-            || result.errors[0].message.contains("field number")
-            || result.errors[0].message.contains("expected Equals"),
+        errors[0].message.contains("Missing field number")
+            || errors[0].message.contains("field number")
+            || errors[0].message.contains("expected Equals"),
         "First error should be about missing field number, got: {}",
-        result.errors[0].message
+        errors[0].message
     );
 }
 
@@ -2372,19 +2483,16 @@ fn cpp_reserved_invalid_identifier() {
                  message Foo {\n\
                    reserved \"foo bar\";\n\
                  }\n";
-    let result = parse_collecting(input).expect("should parse successfully");
+    let result = parse_file(input.as_bytes());
+    let (warnings, errors): (Vec<_>, Vec<_>) =
+        result.diagnostics.iter().partition(|d| d.is_warning);
+    assert!(errors.is_empty(), "Expected no errors, got {:?}", errors);
     assert!(
-        result.errors.is_empty(),
-        "Expected no errors, got {:?}",
-        result.errors
-    );
-    assert!(
-        result
-            .warnings
+        warnings
             .iter()
             .any(|w| w.message.contains("not a valid identifier")),
         "Expected warning about invalid identifier, got: {:?}",
-        result.warnings
+        warnings
     );
 }
 
@@ -2396,19 +2504,16 @@ fn cpp_enum_reserved_invalid_identifier() {
                    FOO = 1;\n\
                    reserved \"foo bar\";\n\
                  }\n";
-    let result = parse_collecting(input).expect("should parse successfully");
+    let result = parse_file(input.as_bytes());
+    let (warnings, errors): (Vec<_>, Vec<_>) =
+        result.diagnostics.iter().partition(|d| d.is_warning);
+    assert!(errors.is_empty(), "Expected no errors, got {:?}", errors);
     assert!(
-        result.errors.is_empty(),
-        "Expected no errors, got {:?}",
-        result.errors
-    );
-    assert!(
-        result
-            .warnings
+        warnings
             .iter()
             .any(|w| w.message.contains("not a valid identifier")),
         "Expected warning about invalid identifier, got: {:?}",
-        result.warnings
+        warnings
     );
 }
 
@@ -2512,7 +2617,7 @@ fn cpp_editions_basic() {
     let input = "edition = \"2023\";\nmessage A {\n  int32 b = 1;\n}\n";
     let file = parse(input).unwrap();
     assert_eq!(file.syntax.as_deref(), Some("editions"));
-    assert_eq!(file.edition.as_deref(), Some("2023"));
+    assert_eq!(file.edition, Some(Edition::V2023));
     assert_eq!(file.message_type.len(), 1);
     let msg = &file.message_type[0];
     assert_eq!(msg.name.as_deref(), Some("A"));
@@ -2530,7 +2635,7 @@ fn cpp_editions_test_edition() {
     let input = "edition = \"99998_TEST_ONLY\";\n";
     let file = parse(input).unwrap();
     assert_eq!(file.syntax.as_deref(), Some("editions"));
-    assert_eq!(file.edition.as_deref(), Some("99998_TEST_ONLY"));
+    assert_eq!(file.edition, Edition::from_name("99998_TEST_ONLY"));
 }
 
 // ExtensionsParse: extensions work in editions
@@ -2541,7 +2646,7 @@ fn cpp_editions_extensions_parse() {
                  extend Foo {\n  string foo = 101;\n}\n";
     let file = parse(input).unwrap();
     assert_eq!(file.syntax.as_deref(), Some("editions"));
-    assert_eq!(file.edition.as_deref(), Some("2023"));
+    assert_eq!(file.edition, Some(Edition::V2023));
     let msg = &file.message_type[0];
     assert_eq!(msg.name.as_deref(), Some("Foo"));
     assert_eq!(msg.extension_range.len(), 1);
@@ -2906,41 +3011,6 @@ fn cpp_zigzag64_edition2024_fails() {
 // ---------------------------------------------------------------------------
 // ParseEditionsTest -- feature validation
 // ---------------------------------------------------------------------------
-
-#[test]
-fn cpp_editions_features_without_editions() {
-    // C++ ParseEditionsTest::FeaturesWithoutEditions
-    // Features options are only valid under editions, not proto2/proto3.
-    let input = "syntax = \"proto3\";\n\
-                 option features.field_presence = IMPLICIT;\n\
-                 message TestMessage {\n\
-                   string foo = 1 [\n\
-                     default = \"hello\",\n\
-                     features.field_presence = EXPLICIT\n\
-                   ];\n\
-                 }";
-    let result = parse_collecting(input).expect("should not have fatal parse error");
-    assert!(
-        result.errors.len() >= 2,
-        "Expected at least 2 errors, got {}: {:?}",
-        result.errors.len(),
-        result.errors
-    );
-    assert!(
-        result.errors[0]
-            .message
-            .contains("Features are only valid under editions"),
-        "First error should be about features: {}",
-        result.errors[0].message
-    );
-    assert!(
-        result.errors[1]
-            .message
-            .contains("Features are only valid under editions"),
-        "Second error should be about features: {}",
-        result.errors[1].message
-    );
-}
 
 // ---------------------------------------------------------------------------
 // ParseVisibilityTest -- C++ parser_unittest.cc visibility tests

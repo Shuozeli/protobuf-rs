@@ -4,6 +4,6 @@ version = "0.1.0"
 edition = "2021"
 publish = false
 
-[dependencies]
-protoc-rs-parser = { path = "../parser" }
+[dev-dependencies]
 protoc-rs-schema = { path = "../schema" }
+protoc-rs-parser = { path = "../parser" }

@@ -1,23 +1,5 @@
 use std::ops::Range;
 
-/// Source location information for error reporting.
-/// Maps schema elements back to their position in the `.proto` source file.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct SourceCodeInfo {
-    pub location: Vec<SourceLocation>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct SourceLocation {
-    /// Path to the element, encoded as a sequence of field numbers / indices.
-    /// See descriptor.proto for the encoding scheme.
-    pub path: Vec<i32>,
-    pub span: Vec<i32>,
-    pub leading_comments: Option<String>,
-    pub trailing_comments: Option<String>,
-    pub leading_detached_comments: Vec<String>,
-}
-
 /// A span in the source text, used for error reporting.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
 pub struct Span {

@@ -763,6 +763,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let result = generate_rust(&fds).unwrap();
@@ -802,6 +803,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let result = generate_rust(&fds).unwrap();
@@ -833,6 +835,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let result = generate_rust(&fds).unwrap();
@@ -866,6 +869,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let result = generate_rust(&fds).unwrap();
@@ -913,6 +917,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let result = generate_rust(&fds).unwrap();
@@ -956,6 +961,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let result = generate_rust(&fds).unwrap();
@@ -1011,6 +1017,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let result = generate_rust(&fds).unwrap();
@@ -1050,6 +1057,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         let result = generate_rust(&fds).unwrap();

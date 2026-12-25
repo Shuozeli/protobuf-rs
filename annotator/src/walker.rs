@@ -869,6 +869,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         }
     }
 
@@ -984,6 +985,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         // Outer { inner: Inner { value: 123 } }
@@ -1041,6 +1043,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         // Msg { status: ACTIVE (1) }
@@ -1077,6 +1080,7 @@ mod tests {
                 }],
                 ..Default::default()
             }],
+            ..Default::default()
         };
 
         // Packed repeated: field 1, LEN, [1, 2, 3]

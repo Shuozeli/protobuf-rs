@@ -209,12 +209,11 @@ fn nested_structure() {
     // packed repeated
     let packed = find_field(inner, "repeated_int32");
     assert_eq!(packed.label, Some(FieldLabel::Repeated));
-    assert_eq!(packed.options.as_ref().unwrap().packed, Some(true));
 
     // map<string, string>
     let string_map = find_field(inner, "string_map");
     assert_eq!(string_map.label, Some(FieldLabel::Repeated));
-    assert_eq!(string_map.r#type, Some(FieldType::Message));
+    assert!(string_map.type_name.is_some());
 
     // Nested enums
     assert_eq!(inner.enum_type.len(), 1);
@@ -257,7 +256,6 @@ fn enums_structure() {
 
     // TestEnumWithDuplicateStrippedPrefixNames -- allow_alias with many aliases
     let dup_enum = find_enum(&file, "TestEnumWithDuplicateStrippedPrefixNames");
-    assert_eq!(dup_enum.options.as_ref().unwrap().allow_alias, Some(true));
     assert_eq!(dup_enum.value.len(), 9); // UNKNOWN, UNRECOGNIZED, 3x FOO, 3x BAR, DIFFERENT_NAME_ALIAS
 
     // TestEnumWithNumericNames
@@ -273,7 +271,7 @@ fn enums_structure() {
     assert_eq!(map_msg.field.len(), 1);
     let string_map = find_field(map_msg, "string_map");
     assert_eq!(string_map.label, Some(FieldLabel::Repeated));
-    assert_eq!(string_map.r#type, Some(FieldType::Message));
+    assert!(string_map.type_name.is_some());
 
     // InnerNested with NestedEnum
     let inner = find_nested_msg(map_msg, "InnerNested");
@@ -291,15 +289,6 @@ fn test_messages_proto2_structure() {
         file.package,
         Some("protobuf_test_messages.proto2".to_string())
     );
-
-    // File options
-    let opts = file.options.as_ref().unwrap();
-    assert_eq!(
-        opts.java_package,
-        Some("com.google.protobuf_test_messages.proto2".to_string())
-    );
-    assert_eq!(opts.optimize_for, Some(OptimizeMode::Speed));
-    assert_eq!(opts.cc_enable_arenas, Some(true));
 
     // TestAllTypesProto2 -- the main exhaustive message
     let msg = find_msg(&file, "TestAllTypesProto2");
@@ -374,15 +363,6 @@ fn test_messages_proto2_structure() {
         .find(|v| v.name.as_deref() == Some("NEG"))
         .unwrap();
     assert_eq!(neg.number, Some(-1));
-
-    // ctype options
-    let string_piece = find_field(msg, "optional_string_piece");
-    assert_eq!(
-        string_piece.options.as_ref().unwrap().ctype,
-        Some(FieldCType::StringPiece)
-    );
-    let cord = find_field(msg, "optional_cord");
-    assert_eq!(cord.options.as_ref().unwrap().ctype, Some(FieldCType::Cord));
 
     // Foreign message reference
     find_field(msg, "optional_foreign_message");

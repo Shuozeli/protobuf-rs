@@ -56,9 +56,9 @@ impl ResolvedFeatures {
                 match s.as_str() {
                     "editions" => {
                         // Look at the edition field
-                        match file.edition.as_deref() {
-                            Some("2023") => Self::edition_2023(),
-                            Some("2024") => Self::edition_2024(),
+                        match file.edition {
+                            Some(Edition::V2023) => Self::edition_2023(),
+                            Some(Edition::V2024) => Self::edition_2024(),
                             _ => Self::edition_2023(), // default to 2023
                         }
                     }
