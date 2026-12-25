@@ -1,6 +1,6 @@
 //! `compiler::CommandLineInterface` and the code generators.
 
-use protoc_rs_compiler::{CustomGenerator, FeatureExtensions, Program};
+use protoc_rs::{CustomGenerator, FeatureExtensions, Program};
 use protoc_rs_schema::plugin::{CodeGeneratorRequest, CodeGeneratorResponse};
 use protoc_rs_schema::{DescriptorMessage, Edition, FileDescriptorSet};
 use std::ffi::c_void;
@@ -153,7 +153,7 @@ pub unsafe extern "C" fn protoc_rs_generate(flag: Bytes, request: Bytes, result:
     let (flag, request) = unsafe { (flag.text(), request.get()) };
     let response = CodeGeneratorRequest::from_bytes(request)
         .map_err(|error| format!("Invalid request: {error:?}"))
-        .and_then(|request| protoc_rs_compiler::generate(&flag, request))
+        .and_then(|request| protoc_rs::generate(&flag, request))
         .and_then(|response| match response.error {
             Some(error) if !error.is_empty() => Err(error),
             _ => Ok(response),

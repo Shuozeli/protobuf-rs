@@ -1,10 +1,10 @@
 //! `compiler::Importer` and `compiler::DiskSourceTree`.
 
+use protoc_rs::source_tree::{SourceTree, VirtualFile};
 use protoc_rs_analyzer::pool::DescriptorPool;
 use protoc_rs_analyzer::{
     Diagnostic, DiagnosticSink, FileResolver, PoolBuilder, Severity, SourceDatabase,
 };
-use protoc_rs_compiler::source_tree::{SourceTree, VirtualFile};
 use std::ffi::c_void;
 
 use crate::calls::{count, Area};

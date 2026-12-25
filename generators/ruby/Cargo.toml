@@ -1,10 +1,17 @@
 [package]
 name = "protoc-rs-ruby-generator"
-version = "0.1.0"
-edition = "2021"
-description = "Generates the same Ruby code as protoc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Generates the same Ruby code as protoc, for protoc-rs"
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+include.workspace = true
+readme.workspace = true
 
 [dependencies]
-protoc-rs-schema = { path = "../../schema" }
-protoc-rs-analyzer = { path = "../../analyzer" }
-protoc-rs-generator = { path = "../../generator" }
+protoc-rs-schema.workspace = true
+protoc-rs-analyzer.workspace = true
+protoc-rs-generator.workspace = true

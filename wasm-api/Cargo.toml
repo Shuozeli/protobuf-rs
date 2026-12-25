@@ -1,14 +1,16 @@
 [package]
 name = "protoc-rs-wasm"
-version = "0.1.0"
-edition = "2021"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
 description = "WASM bindings for the protobuf Rust compiler"
+publish = false
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-protoc-rs-analyzer = { path = "../analyzer" }
-protoc-rs-codegen = { path = "../codegen" }
+protoc-rs-analyzer.workspace = true
+protoc-rs-codegen.workspace = true
 wasm-bindgen = "0.2"
 serde_json = "1"

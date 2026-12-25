@@ -13,7 +13,7 @@ use crate::{Failed, PROTOC_VERSION};
 const PATH_SEPARATOR: char = if cfg!(windows) { ';' } else { ':' };
 const HELP_OPTIONS: &str = include_str!("help_options.txt");
 const HELP_ARGUMENT_FILE: &str = include_str!("help_argument_file.txt");
-const NOTICES: &str = include_str!("../../LICENSE");
+const NOTICES: &str = include_str!("../LICENSE");
 
 /// What to do with the compiled files.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

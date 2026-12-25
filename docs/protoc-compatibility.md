@@ -1,4 +1,4 @@
-<!-- agent-updated: 2026-12-25T15:35:31Z -->
+<!-- agent-updated: 2026-12-25T18:19:29Z -->
 # Compatibility with protoc
 
 `protoc-rs` is meant to replace the official `protoc` 37.1 (runtime version
@@ -97,6 +97,9 @@ compiled or run: code that is identical to the output of `protoc` also behaves t
 
 ## Known differences
 
+- `--notices` prints the license of this program. `protoc` prints the licenses of
+  the C++ libraries in it, which this program does not have.
+- `--help` also lists the generators that `protoc` does not have.
 - `google/rpc/status.proto` and `google/rpc/error_details.proto` are built in, so
   they can be imported without an import path. `protoc` does not have them.
 - Built-in files are not listed in `--dependency_out`, because they are not files

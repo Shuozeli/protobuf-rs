@@ -1,32 +1,31 @@
 [package]
-name = "protoc-rs-compiler"
-version = "0.1.0"
-edition = "2021"
-description = "Protobuf compiler CLI"
-
-[lib]
-name = "protoc_rs_compiler"
-path = "src/lib.rs"
-
-[[bin]]
 name = "protoc-rs"
-path = "src/main.rs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "A drop-in replacement for protoc, the Protocol Buffers compiler, in pure Rust"
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+include.workspace = true
+readme = "README.md"
 
 [dependencies]
-protoc-rs-schema = { path = "../schema" }
-protoc-rs-parser = { path = "../parser" }
-protoc-rs-analyzer = { path = "../analyzer" }
-protoc-rs-codegen = { path = "../codegen" }
-protoc-rs-generator = { path = "../generator" }
-protoc-rs-cpp-generator = { path = "../generators/cpp" }
-protoc-rs-csharp-generator = { path = "../generators/csharp" }
-protoc-rs-java-generator = { path = "../generators/java" }
-protoc-rs-kotlin-generator = { path = "../generators/kotlin" }
-protoc-rs-objc-generator = { path = "../generators/objc" }
-protoc-rs-php-generator = { path = "../generators/php" }
-protoc-rs-python-generator = { path = "../generators/python" }
-protoc-rs-ruby-generator = { path = "../generators/ruby" }
-protoc-rs-rust-generator = { path = "../generators/rust" }
+protoc-rs-schema.workspace = true
+protoc-rs-parser.workspace = true
+protoc-rs-analyzer.workspace = true
+protoc-rs-codegen.workspace = true
+protoc-rs-generator.workspace = true
+protoc-rs-cpp-generator.workspace = true
+protoc-rs-csharp-generator.workspace = true
+protoc-rs-java-generator.workspace = true
+protoc-rs-kotlin-generator.workspace = true
+protoc-rs-objc-generator.workspace = true
+protoc-rs-php-generator.workspace = true
+protoc-rs-python-generator.workspace = true
+protoc-rs-ruby-generator.workspace = true
+protoc-rs-rust-generator.workspace = true
 
 [dev-dependencies]
 tempfile = "3"

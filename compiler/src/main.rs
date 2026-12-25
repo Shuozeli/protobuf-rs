@@ -1,4 +1,4 @@
-use protoc_rs_compiler::Program;
+use protoc_rs::Program;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {

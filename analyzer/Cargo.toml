@@ -1,13 +1,20 @@
 [package]
 name = "protoc-rs-analyzer"
-version = "0.1.0"
-edition = "2021"
-description = "Semantic analysis for protobuf schemas"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Imports, types, options, features and validation of .proto files, for protoc-rs"
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+include.workspace = true
+readme.workspace = true
 
 [dependencies]
-protoc-rs-schema = { path = "../schema" }
-protoc-rs-parser = { path = "../parser" }
+protoc-rs-schema.workspace = true
+protoc-rs-parser.workspace = true
 
 [dev-dependencies]
-protoc-rs-parser = { path = "../parser" }
+protoc-rs-parser.workspace = true
 protoc-rs-test-utils = { path = "../test-utils" }

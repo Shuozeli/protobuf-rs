@@ -1,7 +1,14 @@
 [package]
 name = "protoc-rs-schema"
-version = "0.1.0"
-edition = "2021"
-description = "Protobuf schema IR types (mirrors descriptor.proto)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Types of descriptor.proto and plugin.proto with their wire format, for protoc-rs"
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+include.workspace = true
+readme.workspace = true
 
 [dependencies]
