@@ -11,7 +11,4 @@ crate-type = ["staticlib", "rlib"]
 doctest = false
 
 [dependencies]
-protoc-rs-analyzer.workspace = true
-protoc-rs.workspace = true
-protoc-rs-parser.workspace = true
-protoc-rs-schema.workspace = true
+protoc-rs = { workspace = true, features = ["default"] }

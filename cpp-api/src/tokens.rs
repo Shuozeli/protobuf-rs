@@ -1,10 +1,10 @@
 //! `io::Tokenizer` and `compiler::Parser`.
 
-use protoc_rs_parser::tokenizer::{
+use protoc_rs::parser::tokenizer::{
     self, CommentStyle, Comments, Diagnostic, Token, TokenKind, Tokenizer,
 };
-use protoc_rs_parser::{parse_tokens, ErrorLocation, ParseOptions};
-use protoc_rs_schema::DescriptorMessage;
+use protoc_rs::parser::{parse_tokens, ErrorLocation, ParseOptions};
+use protoc_rs::schema::DescriptorMessage;
 use std::ffi::c_void;
 
 use crate::calls::{count, Area};

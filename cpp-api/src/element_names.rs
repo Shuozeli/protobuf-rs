@@ -1,8 +1,8 @@
 //! Names of elements in messages, as `DescriptorPool::ErrorCollector` gets
 //! them.
 
-use protoc_rs_parser::ErrorLocation;
-use protoc_rs_schema::{DescriptorProto, EnumDescriptorProto, FileDescriptorProto};
+use protoc_rs::parser::ErrorLocation;
+use protoc_rs::schema::{DescriptorProto, EnumDescriptorProto, FileDescriptorProto};
 
 const FILE_MESSAGE: i32 = 4;
 const FILE_ENUM: i32 = 5;
@@ -94,7 +94,7 @@ mod tests {
         let source = b"syntax = \"proto3\"; package p; message M { message N { int32 f = 1; } \
                        enum E { V = 0; } oneof o { int32 x = 1; } } service S { rpc R(M) returns \
                        (M); }";
-        let mut file = protoc_rs_parser::parse_file(source).file;
+        let mut file = protoc_rs::parser::parse_file(source).file;
         file.name = Some("a.proto".to_string());
         let cases: [(&[i32], &str); 9] = [
             (&[4, 0], "p.M"),

@@ -7,9 +7,8 @@ description = "Protobuf binary walker with byte-level annotation"
 publish = false
 
 [dependencies]
-protoc-rs-schema.workspace = true
+protoc-rs.workspace = true
 thiserror = "2"
 
 [dev-dependencies]
-protoc-rs-analyzer.workspace = true
 protoc-rs-proto-gen = { path = "../proto-gen" }

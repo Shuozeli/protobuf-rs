@@ -3,7 +3,7 @@
 //! Uses proto-gen to generate random schemas + binaries, then verifies
 //! the annotator can walk them without errors.
 
-use protoc_rs_analyzer::analyze;
+use protoc_rs::analyzer::analyze;
 use protoc_rs_annotator::walk_protobuf;
 use protoc_rs_proto_gen::{generate, GenConfig};
 

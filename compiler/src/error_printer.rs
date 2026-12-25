@@ -1,6 +1,6 @@
 //! Prints messages about source files.
 
-use protoc_rs_analyzer::{Diagnostic, DiagnosticSink, Severity};
+use crate::analyzer::{Diagnostic, DiagnosticSink, Severity};
 use std::cell::Cell;
 
 use crate::source_tree::SourceTree;

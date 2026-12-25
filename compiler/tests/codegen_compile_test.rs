@@ -13,9 +13,9 @@ use std::process::Command;
 
 /// Create a temporary Cargo project, write generated code, and `cargo check` it.
 fn compile_check(proto_source: &str, test_name: &str) {
-    let fds = protoc_rs_analyzer::analyze(proto_source)
+    let fds = protoc_rs::analyzer::analyze(proto_source)
         .unwrap_or_else(|e| panic!("{test_name}: analyzer failed: {e}"));
-    let files = protoc_rs_codegen::generate_rust(&fds)
+    let files = protoc_rs::codegen::generate_rust(&fds)
         .unwrap_or_else(|e| panic!("{test_name}: codegen failed: {e}"));
 
     assert!(!files.is_empty(), "{test_name}: codegen produced no files");

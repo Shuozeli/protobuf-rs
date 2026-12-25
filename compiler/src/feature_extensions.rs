@@ -1,9 +1,9 @@
 //! Language features of generators that do not come with this program.
 
-use protoc_rs_analyzer::features::{self, MAXIMUM_EDITION, MINIMUM_EDITION};
-use protoc_rs_analyzer::problem::{FileDatabase, Problem};
-use protoc_rs_analyzer::{BuildConfig, PoolBuilder};
-use protoc_rs_schema::{FeatureSetDefaults, FileDescriptorProto};
+use crate::analyzer::features::{self, MAXIMUM_EDITION, MINIMUM_EDITION};
+use crate::analyzer::problem::{FileDatabase, Problem};
+use crate::analyzer::{BuildConfig, PoolBuilder};
+use crate::schema::{FeatureSetDefaults, FileDescriptorProto};
 
 /// Extensions of `google.protobuf.FeatureSet`.
 #[derive(Debug, Clone, Default)]

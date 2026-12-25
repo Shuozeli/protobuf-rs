@@ -1,34 +1,52 @@
 [package]
 name = "protoc-rs"
-version.workspace = true
+version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
 description = "A drop-in replacement for protoc, the Protocol Buffers compiler, in pure Rust"
-license.workspace = true
-repository.workspace = true
-keywords.workspace = true
-categories.workspace = true
-include.workspace = true
+license = "BSD-3-Clause"
+repository = "https://github.com/Shuozeli/protobuf-rs"
 readme = "README.md"
+keywords = ["protobuf", "protoc", "protocol-buffers", "compiler", "codegen"]
+categories = ["command-line-utilities", "development-tools", "encoding"]
+include = ["/src/**", "/LICENSE", "/README.md"]
+
+# One feature for each code generator. Without them, the crate still parses,
+# checks and describes `.proto` files and runs plugins.
+[features]
+default = [
+    "cpp",
+    "csharp",
+    "dataclass",
+    "java",
+    "kotlin",
+    "objc",
+    "php",
+    "prost",
+    "python",
+    "ruby",
+    "rust",
+    "typescript",
+]
+cpp = []
+csharp = []
+dataclass = ["dep:heck"]
+java = []
+kotlin = ["java"]
+objc = []
+php = []
+prost = ["dep:heck"]
+python = []
+ruby = []
+rust = []
+typescript = ["dep:heck"]
 
 [dependencies]
-protoc-rs-schema.workspace = true
-protoc-rs-parser.workspace = true
-protoc-rs-analyzer.workspace = true
-protoc-rs-codegen.workspace = true
-protoc-rs-generator.workspace = true
-protoc-rs-cpp-generator.workspace = true
-protoc-rs-csharp-generator.workspace = true
-protoc-rs-java-generator.workspace = true
-protoc-rs-kotlin-generator.workspace = true
-protoc-rs-objc-generator.workspace = true
-protoc-rs-php-generator.workspace = true
-protoc-rs-python-generator.workspace = true
-protoc-rs-ruby-generator.workspace = true
-protoc-rs-rust-generator.workspace = true
+heck = { version = "0.5", optional = true }
 
 [dev-dependencies]
-tempfile = "3"
-prost-build = "0.14"
+protoc-rs-test-utils = { path = "../test-utils" }
 prost = "0.14"
+prost-build = "0.14"
 prost-types = "0.14"
+tempfile = "3"

@@ -20,6 +20,16 @@ protoc-rs -I src --java_out=out file.proto
 PROTOC=$(which protoc-rs) cargo build
 ```
 
+## Features
+
+Each code generator has a Cargo feature: `cpp`, `csharp`, `java`, `kotlin`, `objc`, `php`, `python`, `ruby`, `rust`, `prost`, `typescript` and `dataclass`. All are on by default. To build a smaller program:
+
+```bash
+cargo install protoc-rs --no-default-features --features java,prost
+```
+
+Without features, the program still checks `.proto` files, writes descriptor sets and runs plugins. This is all that `buffa-build` and `prost-build` need.
+
 ## More
 
 - [How it is compared with `protoc`, and the known differences](https://github.com/Shuozeli/protobuf-rs/blob/main/docs/protoc-compatibility.md)

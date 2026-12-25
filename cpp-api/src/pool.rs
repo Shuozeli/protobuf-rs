@@ -1,10 +1,10 @@
 //! `DescriptorPool::BuildFile`.
 
-use protoc_rs_analyzer::pool::DescriptorPool;
-use protoc_rs_analyzer::problem::{FileDatabase, Place, Problem};
-use protoc_rs_analyzer::{BuildConfig, ExtensionDeclarations, PoolBuilder, Severity};
-use protoc_rs_parser::ErrorLocation;
-use protoc_rs_schema::{
+use protoc_rs::analyzer::pool::DescriptorPool;
+use protoc_rs::analyzer::problem::{FileDatabase, Place, Problem};
+use protoc_rs::analyzer::{BuildConfig, ExtensionDeclarations, PoolBuilder, Severity};
+use protoc_rs::parser::ErrorLocation;
+use protoc_rs::schema::{
     DescriptorMessage, FeatureSetDefaults, FileDescriptorProto, FileDescriptorSet,
 };
 

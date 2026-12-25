@@ -10,8 +10,8 @@ use std::collections::HashMap;
 /// Generate Rust code using our codegen pipeline (analyzer -> codegen).
 fn our_codegen(proto_source: &str) -> HashMap<String, String> {
     let fds =
-        protoc_rs_analyzer::analyze(proto_source).expect("our analyzer failed to parse proto");
-    protoc_rs_codegen::generate_rust(&fds).expect("our codegen failed")
+        protoc_rs::analyzer::analyze(proto_source).expect("our analyzer failed to parse proto");
+    protoc_rs::codegen::generate_rust(&fds).expect("our codegen failed")
 }
 
 /// Generate Rust code using prost-build (which calls protoc under the hood).

@@ -7,4 +7,4 @@ description = "Shared test infrastructure for protobuf-rs"
 publish = false
 
 [dependencies]
-protoc-rs-schema.workspace = true
+protoc-rs.workspace = true

@@ -18,11 +18,11 @@ fi
 
 # Build the parser test binary
 echo "Building parser..."
-cargo build -p protoc-rs-parser --quiet 2>/dev/null
+cargo build -p protoc-rs --no-default-features --quiet 2>/dev/null
 
 # Create a small Rust program that tries to parse a .proto file
 PARSE_BIN="$PROJECT_ROOT/target/debug/parse_check"
-if [ ! -f "$PARSE_BIN" ] || [ "$PROJECT_ROOT/parser/src/parser.rs" -nt "$PARSE_BIN" ]; then
+if [ ! -f "$PARSE_BIN" ] || [ "$PROJECT_ROOT/compiler/src/parser/file_parser.rs" -nt "$PARSE_BIN" ]; then
     cat > /tmp/parse_check.rs << 'RUST_EOF'
 use std::env;
 use std::fs;
@@ -41,7 +41,7 @@ fn main() {
             process::exit(2);
         }
     };
-    match protoc_rs_parser::parse(&source) {
+    match protoc_rs::parser::parse(&source) {
         Ok(_) => process::exit(0),
         Err(e) => {
             eprintln!("PARSE_ERROR: {}", e);
@@ -55,8 +55,7 @@ RUST_EOF
     rustc /tmp/parse_check.rs \
         --edition 2021 \
         -L "$PROJECT_ROOT/target/debug/deps" \
-        --extern protoc_rs_parser="$(ls "$PROJECT_ROOT/target/debug/libprotoc_rs_parser"*.rlib | head -1)" \
-        --extern protoc_rs_schema="$(ls "$PROJECT_ROOT/target/debug/libprotoc_rs_schema"*.rlib | head -1)" \
+        --extern protoc_rs="$PROJECT_ROOT/target/debug/libprotoc_rs.rlib" \
         -o "$PARSE_BIN" 2>/dev/null
 
     if [ $? -ne 0 ]; then

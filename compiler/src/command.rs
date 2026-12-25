@@ -1,13 +1,13 @@
 //! What one run of the program does.
 
-use protoc_rs_analyzer::pool::{DescriptorPool, FileId, Symbol};
-use protoc_rs_analyzer::problem::FileDatabase;
-use protoc_rs_analyzer::{
+use crate::analyzer::pool::{DescriptorPool, FileId, Symbol};
+use crate::analyzer::problem::FileDatabase;
+use crate::analyzer::{
     features, strip_source_retention_options, BuildConfig, ExtensionDeclarations, PoolBuilder,
     Severity, SourceDatabase, TransitiveFiles,
 };
-use protoc_rs_schema::plugin::{CodeGeneratorRequest, FEATURE_SUPPORTS_EDITIONS};
-use protoc_rs_schema::*;
+use crate::schema::plugin::{CodeGeneratorRequest, FEATURE_SUPPORTS_EDITIONS};
+use crate::schema::*;
 use std::collections::HashSet;
 
 use crate::arguments::{AllowedImports, Arguments, Mode, OutputDirective};

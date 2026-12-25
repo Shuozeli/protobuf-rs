@@ -1,6 +1,6 @@
 //! Understands the command line.
 
-use protoc_rs_schema::Edition;
+use crate::schema::Edition;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 

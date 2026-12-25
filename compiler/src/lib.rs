@@ -1,7 +1,12 @@
-//! The `protoc` command line.
+//! A replacement for `protoc` in pure Rust.
+//!
+//! [`Program`] is the command line. [`parser`] and [`analyzer`] read and check
+//! `.proto` files, [`languages`] and [`codegen`] have the code generators.
 
+pub mod analyzer;
 mod arguments;
 mod checks;
+pub mod codegen;
 mod command;
 mod descriptor_sets;
 mod encoding;
@@ -9,10 +14,14 @@ mod error_printer;
 mod feature_extensions;
 mod files;
 mod free_numbers;
+pub mod generator;
 mod generators;
+pub mod languages;
 mod output;
+pub mod parser;
 mod plugin;
 mod program;
+pub mod schema;
 pub mod source_tree;
 mod symbol_index;
 mod zip;
@@ -21,7 +30,7 @@ pub use feature_extensions::FeatureExtensions;
 pub use generators::{generate, CustomGenerator, GenerateCustom};
 pub use program::Program;
 
-use protoc_rs_schema::plugin::Version;
+use crate::schema::plugin::Version;
 
 /// The release of `protoc` this program behaves like.
 const PROTOC_VERSION: &str = "37.1";

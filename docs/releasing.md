@@ -1,28 +1,23 @@
-<!-- agent-updated: 2026-12-25T18:19:29Z -->
+<!-- agent-updated: 2026-12-25T20:02:49Z -->
 # Releasing
 
-The program `protoc-rs` and the 14 crates it consists of are published on
-crates.io. All other crates of the workspace have `publish = false`.
+Only the crate `protoc-rs` in `compiler/` is published on crates.io. All other
+crates of the workspace have `publish = false`.
 
-1. Set the new version in the root `Cargo.toml`, in `workspace.package` and in
-   every entry of `workspace.dependencies`.
-2. Check the packages. CI does this for every change too:
-
-   ```bash
-   cargo publish --workspace --dry-run
-   ```
-
-3. Log in with `cargo login`, then publish. Cargo finds the right order itself:
+1. Set the new version in `compiler/Cargo.toml`.
+2. Check the package. CI does this for every change too:
 
    ```bash
-   cargo publish --workspace
+   cargo publish -p protoc-rs --dry-run
    ```
 
-A published version cannot be deleted or replaced, only yanked.
+3. Log in with `cargo login`, then publish:
 
-For the first release, note that crates.io limits how many new crates an account
-can publish in a short time. If Cargo stops because of that, wait and publish the
-remaining crates with `cargo publish -p NAME`.
+   ```bash
+   cargo publish -p protoc-rs
+   ```
+
+A published version cannot be replaced, only yanked.
 
 After the first release, change the README from `cargo install --path compiler` to
 `cargo install protoc-rs`.
@@ -30,3 +25,8 @@ After the first release, change the README from `cargo install --path compiler` 
 `compiler/LICENSE` is a copy, because the text is a part of the program
 (`--notices`) and symbolic links do not work everywhere. A test checks that it is
 the same as `LICENSE`.
+
+The crates `protoc-rs-schema`, `-parser`, `-analyzer`, `-generator`, `-codegen`,
+`-cpp-generator`, `-csharp-generator`, `-java-generator` and `-kotlin-generator`
+0.1.0 on crates.io are parts of an earlier layout. They are yanked and get no
+updates.

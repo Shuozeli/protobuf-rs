@@ -1,8 +1,8 @@
 //! Runs code generators that are separate programs.
 
-use protoc_rs_parser::number_format::c_escape;
-use protoc_rs_schema::plugin::{CodeGeneratorRequest, CodeGeneratorResponse};
-use protoc_rs_schema::DescriptorMessage;
+use crate::parser::number_format::c_escape;
+use crate::schema::plugin::{CodeGeneratorRequest, CodeGeneratorResponse};
+use crate::schema::DescriptorMessage;
 use std::io::{Read, Write};
 use std::process::{Child, Command, ExitStatus, Stdio};
 

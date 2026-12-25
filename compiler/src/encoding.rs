@@ -1,10 +1,10 @@
 //! `--encode`, `--decode` and `--decode_raw`.
 
-use protoc_rs_analyzer::dynamic::DynamicMessage;
-use protoc_rs_analyzer::pool::{DescriptorPool, FieldId, MessageId, Symbol};
-use protoc_rs_analyzer::text_format::{self, TypeFinder};
-use protoc_rs_analyzer::{Diagnostic, DiagnosticSink, PoolBuilder, Severity};
-use protoc_rs_schema::UnknownFieldSet;
+use crate::analyzer::dynamic::DynamicMessage;
+use crate::analyzer::pool::{DescriptorPool, FieldId, MessageId, Symbol};
+use crate::analyzer::text_format::{self, TypeFinder};
+use crate::analyzer::{Diagnostic, DiagnosticSink, PoolBuilder, Severity};
+use crate::schema::UnknownFieldSet;
 use std::io::{Read, Write};
 
 use crate::error_printer::{ErrorFormat, ErrorPrinter};

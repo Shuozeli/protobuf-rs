@@ -32,19 +32,24 @@ The program also has generators that `protoc` does not have:
 
 | Crate | Description |
 |-------|-------------|
-| `schema` | Types of `descriptor.proto` and `plugin.proto` with their wire format |
-| `parser` | `.proto` source to unresolved `FileDescriptorProto` |
-| `analyzer` | Imports, types, options, features, validation, text format |
-| `compiler` | The `protoc-rs` program |
-| `generator` | What the ported generators share, such as the template printer |
-| `generators/*` | The generators of `protoc`, one crate per language |
+| `compiler` | The program and library `protoc-rs`, the only crate for users |
 | `cpp-api` | The C++ library API of `protoc` on top of this compiler, to run the C++ tests of protobuf |
-| `codegen` | The generators that `protoc` does not have |
 | `annotator` | Binary walker with byte-level annotation |
 | `proto-gen` | Random `.proto` schema and binary data generator |
 | `conformance` | Tests with real-world `.proto` files |
 | `test-utils` | Shared test helpers |
 | `wasm-api` | WASM bindings for browser-based compilation |
+
+Modules of `protoc-rs`:
+
+| Module | Description |
+|--------|-------------|
+| `schema` | Types of `descriptor.proto` and `plugin.proto` with their wire format |
+| `parser` | `.proto` source to unresolved `FileDescriptorProto` |
+| `analyzer` | Imports, types, options, features, validation, text format |
+| `generator` | What the ported generators share, such as the template printer |
+| `languages` | The generators of `protoc`, one module and Cargo feature per language |
+| `codegen` | The generators that `protoc` does not have, with the features `prost`, `typescript` and `dataclass` |
 
 ## Quick Start
 

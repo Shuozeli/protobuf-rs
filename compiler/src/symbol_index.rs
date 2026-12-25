@@ -1,6 +1,6 @@
 //! Finds the file of a descriptor set that declares a symbol.
 
-use protoc_rs_schema::*;
+use crate::schema::*;
 use std::collections::{BTreeMap, HashSet};
 use std::ops::Bound;
 

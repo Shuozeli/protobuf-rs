@@ -1,8 +1,8 @@
 //! Collects generated files before anything is written to disk.
 
-use protoc_rs_analyzer::text_format;
-use protoc_rs_schema::plugin::CodeGeneratorResponse;
-use protoc_rs_schema::{DescriptorMessage, GeneratedCodeAnnotation, GeneratedCodeInfo};
+use crate::analyzer::text_format;
+use crate::schema::plugin::CodeGeneratorResponse;
+use crate::schema::{DescriptorMessage, GeneratedCodeAnnotation, GeneratedCodeInfo};
 use std::collections::BTreeMap;
 use std::path::Path;
 
@@ -304,20 +304,20 @@ fn moved(
 }
 
 fn update_text_metadata(text: &[u8], insertion: &Insertion) -> Option<Vec<u8>> {
-    let pool = protoc_rs_analyzer::builtin_pool();
+    let pool = crate::analyzer::builtin_pool();
     let message_type = pool.find_message(GeneratedCodeInfo::FULL_NAME)?;
     let (message, _) = text_format::parse(&mut PoolTypes(pool), message_type, text);
     let info = GeneratedCodeInfo::from_bytes(&message?.to_bytes(pool)).ok()?;
     let updated = insertion.update(&info).to_bytes();
     let message =
-        protoc_rs_analyzer::dynamic::DynamicMessage::from_bytes(pool, message_type, &updated);
+        crate::analyzer::dynamic::DynamicMessage::from_bytes(pool, message_type, &updated);
     Some(text_format::print(pool, &message.ok()?).into_bytes())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use protoc_rs_schema::plugin::GeneratedFile;
+    use crate::schema::plugin::GeneratedFile;
 
     fn file(name: &str, insertion_point: &str, content: &str) -> GeneratedFile {
         GeneratedFile {

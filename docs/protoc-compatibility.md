@@ -1,4 +1,4 @@
-<!-- agent-updated: 2026-12-25T18:19:29Z -->
+<!-- agent-updated: 2026-12-25T20:02:49Z -->
 # Compatibility with protoc
 
 `protoc-rs` is meant to replace the official `protoc` 37.1 (runtime version
@@ -54,7 +54,7 @@ As with `protoc`, the output directory must exist.
    text messages with the results of the official program.
    `scripts/update_official_cases.py` records them again.
 2. **Snapshots** of the official output for every generator, in
-   `generators/*/tests`.
+   `compiler/tests/languages`.
 3. **Comparison on many files** with `scripts/compare_with_protoc.py`. It runs
    both programs on every `.proto` file of a directory with one project per
    subdirectory:

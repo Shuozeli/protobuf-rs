@@ -7,7 +7,7 @@
 //!
 //! Run: cargo test -p protobuf-conformance
 
-use protoc_rs_parser::parse;
+use protoc_rs::parser::parse;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -194,7 +194,7 @@ fn tier2b_structural_validation() {
     let mut issues = Vec::new();
 
     // Files with known structure we can validate
-    type CheckFn = Box<dyn Fn(&protoc_rs_schema::FileDescriptorProto) -> Option<String>>;
+    type CheckFn = Box<dyn Fn(&protoc_rs::schema::FileDescriptorProto) -> Option<String>>;
     let checks: Vec<(&str, CheckFn)> = vec![
         (
             "googleapis/google/api/http.proto",

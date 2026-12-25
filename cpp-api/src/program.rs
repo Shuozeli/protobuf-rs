@@ -1,8 +1,8 @@
 //! `compiler::CommandLineInterface` and the code generators.
 
+use protoc_rs::schema::plugin::{CodeGeneratorRequest, CodeGeneratorResponse};
+use protoc_rs::schema::{DescriptorMessage, Edition, FileDescriptorSet};
 use protoc_rs::{CustomGenerator, FeatureExtensions, Program};
-use protoc_rs_schema::plugin::{CodeGeneratorRequest, CodeGeneratorResponse};
-use protoc_rs_schema::{DescriptorMessage, Edition, FileDescriptorSet};
 use std::ffi::c_void;
 use std::io::Write;
 

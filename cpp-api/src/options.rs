@@ -1,9 +1,9 @@
 //! `StripSourceRetentionOptions` and `FeatureResolver`.
 
-use protoc_rs_analyzer::features::{self, FeatureResolver};
-use protoc_rs_analyzer::pool::{DescriptorPool, Symbol};
-use protoc_rs_analyzer::{strip_source_retention_options, Severity};
-use protoc_rs_schema::{
+use protoc_rs::analyzer::features::{self, FeatureResolver};
+use protoc_rs::analyzer::pool::{DescriptorPool, Symbol};
+use protoc_rs::analyzer::{strip_source_retention_options, Severity};
+use protoc_rs::schema::{
     DescriptorMessage, Edition, FeatureSet, FeatureSetDefaults, FeatureSupport, FileDescriptorProto,
 };
 

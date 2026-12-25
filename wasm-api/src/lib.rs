@@ -7,7 +7,7 @@ struct MemoryResolver {
     files: HashMap<String, String>,
 }
 
-impl protoc_rs_analyzer::FileResolver for MemoryResolver {
+impl protoc_rs::analyzer::FileResolver for MemoryResolver {
     fn resolve(&self, name: &str) -> Option<String> {
         self.files.get(name).cloned()
     }
@@ -43,10 +43,11 @@ where
 pub fn compile_proto_to_rust(source: &str) -> Result<String, JsError> {
     let source = source.to_string();
     catch(move || {
-        let fds = protoc_rs_analyzer::analyze(&source).map_err(|e| JsError::new(&e.to_string()))?;
+        let fds =
+            protoc_rs::analyzer::analyze(&source).map_err(|e| JsError::new(&e.to_string()))?;
 
         let files =
-            protoc_rs_codegen::generate_rust(&fds).map_err(|e| JsError::new(&e.to_string()))?;
+            protoc_rs::codegen::generate_rust(&fds).map_err(|e| JsError::new(&e.to_string()))?;
 
         serde_json::to_string(&files).map_err(|e| JsError::new(&e.to_string()))
     })
@@ -74,11 +75,11 @@ pub fn compile_protos_to_rust(root_file: &str, sources_json: &str) -> Result<Str
             serde_json::from_str(&sources_json).map_err(|e| JsError::new(&e.to_string()))?;
 
         let resolver = MemoryResolver { files: sources };
-        let fds = protoc_rs_analyzer::analyze_files(&[root_file.as_str()], &resolver)
+        let fds = protoc_rs::analyzer::analyze_files(&[root_file.as_str()], &resolver)
             .map_err(|e| JsError::new(&e.to_string()))?;
 
         let files =
-            protoc_rs_codegen::generate_rust(&fds).map_err(|e| JsError::new(&e.to_string()))?;
+            protoc_rs::codegen::generate_rust(&fds).map_err(|e| JsError::new(&e.to_string()))?;
 
         serde_json::to_string(&files).map_err(|e| JsError::new(&e.to_string()))
     })

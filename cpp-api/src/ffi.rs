@@ -1,7 +1,7 @@
 //! The types of the C interface. `cpp/protoc_rs.h` declares the same ones.
 
-use protoc_rs_analyzer::Severity;
-use protoc_rs_parser::ErrorLocation;
+use protoc_rs::analyzer::Severity;
+use protoc_rs::parser::ErrorLocation;
 use std::ffi::c_void;
 
 /// Bytes that belong to the caller.

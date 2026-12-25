@@ -1,6 +1,6 @@
 //! Maps the names used in `import` to files on disk.
 
-use protoc_rs_analyzer::{FileResolver, WellKnownResolver};
+use crate::analyzer::{FileResolver, WellKnownResolver};
 use std::fs::File;
 use std::io::{ErrorKind, Read};
 use std::path::Path;

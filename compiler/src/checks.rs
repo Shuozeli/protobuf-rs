@@ -1,10 +1,10 @@
 //! Checks of the command line tool that are not part of compiling a file.
 
-use protoc_rs_analyzer::dynamic::{DynamicMessage, Value};
-use protoc_rs_analyzer::pool::*;
-use protoc_rs_analyzer::{features, Severity};
-use protoc_rs_schema::plugin::{FEATURE_PROTO3_OPTIONAL, FEATURE_SUPPORTS_EDITIONS};
-use protoc_rs_schema::{Edition, FieldType, OptionTargetType};
+use crate::analyzer::dynamic::{DynamicMessage, Value};
+use crate::analyzer::pool::*;
+use crate::analyzer::{features, Severity};
+use crate::schema::plugin::{FEATURE_PROTO3_OPTIONAL, FEATURE_SUPPORTS_EDITIONS};
+use crate::schema::{Edition, FieldType, OptionTargetType};
 use std::collections::{HashMap, HashSet};
 
 use crate::error_printer::ErrorPrinter;
@@ -123,7 +123,7 @@ fn check_option_targets(pool: &DescriptorPool, file: FileId, printer: &ErrorPrin
         let (pool, message_type) = match pool.find_message(type_name) {
             Some(id) => (pool, Some(id)),
             None => {
-                let pool = protoc_rs_analyzer::builtin_pool();
+                let pool = crate::analyzer::builtin_pool();
                 (pool, pool.find_message(type_name))
             }
         };

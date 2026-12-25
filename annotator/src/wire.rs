@@ -4,7 +4,7 @@ use std::ops::Range;
 use thiserror::Error;
 
 // Re-export WireType from the schema crate (single source of truth).
-pub use protoc_rs_schema::WireType;
+pub use protoc_rs::schema::WireType;
 
 #[derive(Debug, Error)]
 pub enum WireError {

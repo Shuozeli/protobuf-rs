@@ -1,6 +1,6 @@
 //! `--print_free_field_numbers`.
 
-use protoc_rs_analyzer::pool::{DescriptorPool, MessageId, MAX_FIELD_NUMBER};
+use crate::analyzer::pool::{DescriptorPool, MessageId, MAX_FIELD_NUMBER};
 use std::collections::BTreeSet;
 
 /// One line for every nested message and one for the message itself.

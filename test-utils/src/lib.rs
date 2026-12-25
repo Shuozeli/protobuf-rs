@@ -1,4 +1,4 @@
-use protoc_rs_schema::*;
+use protoc_rs::schema::*;
 
 pub fn find_msg<'a>(file: &'a FileDescriptorProto, name: &str) -> &'a DescriptorProto {
     file.message_type

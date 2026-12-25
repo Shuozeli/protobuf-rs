@@ -1,7 +1,7 @@
 //! Files read from `--descriptor_set_in`.
 
-use protoc_rs_analyzer::problem::{FileDatabase, Problem};
-use protoc_rs_schema::*;
+use crate::analyzer::problem::{FileDatabase, Problem};
+use crate::schema::*;
 use std::collections::HashMap;
 
 use crate::error_printer::ErrorPrinter;

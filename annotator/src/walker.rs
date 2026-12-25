@@ -5,7 +5,7 @@
 
 use crate::region::{AnnotatedRegion, ProtoRegionKind};
 use crate::wire::{self, WireType};
-use protoc_rs_schema::*;
+use protoc_rs::schema::*;
 use std::collections::HashMap;
 use thiserror::Error;
 

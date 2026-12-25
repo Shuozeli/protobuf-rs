@@ -1,21 +1,19 @@
 //! The code generators that run inside this program.
 
+use crate::analyzer::pool::FileId;
+use crate::analyzer::problem::{FileDatabase, Problem};
+use crate::analyzer::{features, BuildConfig, PoolBuilder, Severity};
+use crate::codegen;
 use crate::feature_extensions::FeatureExtensions;
-use protoc_rs_analyzer::pool::FileId;
-use protoc_rs_analyzer::problem::{FileDatabase, Problem};
-use protoc_rs_analyzer::{features, BuildConfig, PoolBuilder, Severity};
-use protoc_rs_codegen::CodeGenError;
-use protoc_rs_generator::{Generate, Request};
-use protoc_rs_schema::plugin::{
+use crate::generator::{BuiltInGenerator, Generate, Request};
+use crate::languages;
+use crate::schema::plugin::{
     CodeGeneratorRequest, CodeGeneratorResponse, GeneratedFile, FEATURE_PROTO3_OPTIONAL,
     FEATURE_SUPPORTS_EDITIONS,
 };
-use protoc_rs_schema::{Edition, FileDescriptorProto, FileDescriptorSet};
+use crate::schema::{Edition, FileDescriptorProto, FileDescriptorSet};
 use std::borrow::Cow;
 use std::collections::BTreeMap;
-
-/// Newest edition the generators that `protoc` does not have know.
-const MAXIMUM_EDITION: Edition = Edition::V2024;
 
 /// Generates code for a request like the one that plugins get.
 pub type GenerateCustom =
@@ -41,9 +39,8 @@ pub struct CustomGenerator {
 pub(crate) enum Backend {
     /// A generator that `protoc` has too.
     Official(Generate),
-    Prost,
-    TypeScript,
-    PythonDataclass,
+    /// A generator that `protoc` does not have.
+    Additional(codegen::Generate),
     Custom(GenerateCustom),
 }
 
@@ -75,21 +72,21 @@ impl From<CustomGenerator> for Generator {
     }
 }
 
-fn generator(
-    flag: &'static str,
-    option_flag: &'static str,
-    help: &'static str,
+fn built_in<F>(
+    built_in: &BuiltInGenerator<F>,
+    maximum_edition: Edition,
     backend: Backend,
 ) -> Generator {
-    let maximum_edition = match backend {
-        Backend::Official(_) => features::MAXIMUM_EDITION,
-        _ => MAXIMUM_EDITION,
+    let supported_features = if built_in.supports_editions {
+        FEATURE_PROTO3_OPTIONAL | FEATURE_SUPPORTS_EDITIONS
+    } else {
+        FEATURE_PROTO3_OPTIONAL
     };
     Generator {
-        flag: flag.into(),
-        option_flag: Some(option_flag.into()),
-        help: help.into(),
-        supported_features: FEATURE_PROTO3_OPTIONAL | FEATURE_SUPPORTS_EDITIONS,
+        flag: built_in.flag.into(),
+        option_flag: built_in.option_flag.map(Cow::from),
+        help: built_in.help.into(),
+        supported_features,
         minimum_edition: features::MINIMUM_EDITION,
         maximum_edition,
         features: None,
@@ -99,104 +96,17 @@ fn generator(
 
 /// All generators of this program, sorted by flag.
 pub(crate) fn built_in_generators() -> Vec<Generator> {
-    vec![
-        generator(
-            "--cpp_out",
-            "--cpp_opt",
-            "Generate C++ header and source.",
-            Backend::Official(protoc_rs_cpp_generator::generate),
-        ),
-        generator(
-            "--csharp_out",
-            "--csharp_opt",
-            "Generate C# source file.",
-            Backend::Official(protoc_rs_csharp_generator::generate),
-        ),
-        generator(
-            "--dataclass_out",
-            "--dataclass_opt",
-            "Generate Python dataclasses.",
-            Backend::PythonDataclass,
-        ),
-        generator(
-            "--java_out",
-            "--java_opt",
-            "Generate Java source file.",
-            Backend::Official(protoc_rs_java_generator::generate),
-        ),
-        generator(
-            "--kotlin_out",
-            "--kotlin_opt",
-            "Generate Kotlin file.",
-            Backend::Official(protoc_rs_kotlin_generator::generate),
-        ),
-        generator(
-            "--nodejs_out",
-            "--nodejs_opt",
-            "Same as --ts_out.",
-            Backend::TypeScript,
-        ),
-        generator(
-            "--objc_out",
-            "--objc_opt",
-            "Generate Objective-C header and source.",
-            Backend::Official(protoc_rs_objc_generator::generate),
-        ),
-        generator(
-            "--php_out",
-            "--php_opt",
-            "Generate PHP source file.",
-            Backend::Official(protoc_rs_php_generator::generate),
-        ),
-        generator(
-            "--prost_out",
-            "--prost_opt",
-            "Generate Rust types for prost.",
-            Backend::Prost,
-        ),
-        Generator {
-            option_flag: None,
-            ..generator(
-                "--pyi_out",
-                "",
-                "Generate python pyi stub.",
-                Backend::Official(protoc_rs_python_generator::generate_pyi),
-            )
-        },
-        generator(
-            "--python_out",
-            "--python_opt",
-            "Generate Python source file.",
-            Backend::Official(protoc_rs_python_generator::generate),
-        ),
-        Generator {
-            supported_features: FEATURE_PROTO3_OPTIONAL,
-            ..generator(
-                "--rbs_out",
-                "--rbs_opt",
-                "Generate RBS type definition.",
-                Backend::Official(protoc_rs_ruby_generator::generate_rbs),
-            )
-        },
-        generator(
-            "--ruby_out",
-            "--ruby_opt",
-            "Generate Ruby source file.",
-            Backend::Official(protoc_rs_ruby_generator::generate),
-        ),
-        generator(
-            "--rust_out",
-            "--rust_opt",
-            "Generate Rust sources.",
-            Backend::Official(protoc_rs_rust_generator::generate),
-        ),
-        generator(
-            "--ts_out",
-            "--ts_opt",
-            "Generate TypeScript interfaces.",
-            Backend::TypeScript,
-        ),
-    ]
+    let official = languages::GENERATORS.iter().map(|generator| {
+        let backend = Backend::Official(generator.generate);
+        built_in(generator, features::MAXIMUM_EDITION, backend)
+    });
+    let additional = codegen::GENERATORS.iter().map(|generator| {
+        let backend = Backend::Additional(generator.generate);
+        built_in(generator, codegen::MAXIMUM_EDITION, backend)
+    });
+    let mut generators: Vec<Generator> = official.chain(additional).collect();
+    generators.sort_by(|a, b| a.flag.cmp(&b.flag));
+    generators
 }
 
 /// The files of a request. They have been checked before.
@@ -243,56 +153,60 @@ impl Generator {
         &self,
         request: CodeGeneratorRequest,
     ) -> Result<CodeGeneratorResponse, String> {
-        if let Backend::Custom(generate) = &self.backend {
-            return generate(with_source_options(request));
+        match &self.backend {
+            Backend::Official(generate) => generate_official(*generate, request),
+            Backend::Additional(generate) => generate_additional(*generate, request),
+            Backend::Custom(generate) => generate(with_source_options(request)),
         }
-        let parameters = request.parameter.unwrap_or_default();
-        if let Backend::Official(generate) = self.backend {
-            let mut database = RequestFiles {
-                files: request.proto_file,
-                errors: Vec::new(),
-            };
-            let mut builder = PoolBuilder::new(&mut database, BuildConfig::for_generators());
-            let names = request.file_to_generate.iter();
-            let files: Option<Vec<FileId>> = names.map(|name| builder.find_file(name)).collect();
-            let pool = builder.into_pool();
-            let Some(files) = files else {
-                return Err(database.errors.join("\n"));
-            };
-            return generate(&Request {
-                pool: &pool,
-                files: &files,
-                parameter: &parameters,
-            });
-        }
-        let files = FileDescriptorSet {
-            file: request.proto_file,
-            ..Default::default()
-        };
-        let files = &files;
-        let mut parameters = parameters.split(',');
-        if let Some(parameter) = parameters.find(|parameter| !parameter.is_empty()) {
-            return Err(format!("Unknown generator option: {parameter}"));
-        }
-        let generated = match self.backend {
-            Backend::Prost => protoc_rs_codegen::generate_rust(files),
-            Backend::TypeScript => protoc_rs_codegen::generate_typescript(files),
-            Backend::PythonDataclass | Backend::Official(_) | Backend::Custom(_) => {
-                protoc_rs_codegen::generate_python(files)
-            }
-        };
-        let generated = generated.map_err(|error: CodeGenError| error.to_string())?;
-        let sorted: BTreeMap<String, String> = generated.into_iter().collect();
-        let file = sorted.into_iter().map(|(name, content)| GeneratedFile {
-            name: Some(name),
-            content: Some(content.into_bytes()),
-            ..Default::default()
-        });
-        Ok(CodeGeneratorResponse {
-            file: file.collect(),
-            ..Default::default()
-        })
     }
+}
+
+fn generate_official(
+    generate: Generate,
+    request: CodeGeneratorRequest,
+) -> Result<CodeGeneratorResponse, String> {
+    let mut database = RequestFiles {
+        files: request.proto_file,
+        errors: Vec::new(),
+    };
+    let mut builder = PoolBuilder::new(&mut database, BuildConfig::for_generators());
+    let names = request.file_to_generate.iter();
+    let files: Option<Vec<FileId>> = names.map(|name| builder.find_file(name)).collect();
+    let pool = builder.into_pool();
+    let Some(files) = files else {
+        return Err(database.errors.join("\n"));
+    };
+    generate(&Request {
+        pool: &pool,
+        files: &files,
+        parameter: &request.parameter.unwrap_or_default(),
+    })
+}
+
+fn generate_additional(
+    generate: codegen::Generate,
+    request: CodeGeneratorRequest,
+) -> Result<CodeGeneratorResponse, String> {
+    let parameters = request.parameter.unwrap_or_default();
+    let mut parameters = parameters.split(',');
+    if let Some(parameter) = parameters.find(|parameter| !parameter.is_empty()) {
+        return Err(format!("Unknown generator option: {parameter}"));
+    }
+    let generated = generate(&FileDescriptorSet {
+        file: request.proto_file,
+        ..Default::default()
+    });
+    let generated = generated.map_err(|error| error.to_string())?;
+    let sorted: BTreeMap<String, String> = generated.into_iter().collect();
+    let file = sorted.into_iter().map(|(name, content)| GeneratedFile {
+        name: Some(name),
+        content: Some(content.into_bytes()),
+        ..Default::default()
+    });
+    Ok(CodeGeneratorResponse {
+        file: file.collect(),
+        ..Default::default()
+    })
 }
 
 /// Runs a generator of this program, given by its flag such as `--cpp_out`.
