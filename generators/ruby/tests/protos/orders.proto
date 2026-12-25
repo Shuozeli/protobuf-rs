@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package shop.order_types;
+
+import "common.proto";
+import "google/protobuf/descriptor.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+
+option ruby_package = "Shop::V1";
+
+extend google.protobuf.MessageOptions {
+  string hint = 50001;
+  string only_in_source = 50002 [retention = RETENTION_SOURCE];
+}
+
+// An order.
+//
+//   Its second paragraph is indented.
+message Order {
+  option (hint) = "#{x} #$y #@z # \001a";
+  option (only_in_source) = "not in the output";
+
+  // Text.
+  string name = 1;  // Not part of the output.
+  bytes data = 2;
+  /* Numbers. */
+  repeated double weights = 3;
+  map<string, common_types.v1.value> values = 4;
+  map<int32, State> states = 5;
+  repeated State history = 6;
+  State state = 7;
+  google.protobuf.Timestamp created = 8 [deprecated = true];
+  repeated google.protobuf.Duration delays = 9;
+  google.protobuf.StringValue note = 10;
+  google.protobuf.BoolValue is_paid = 11;
+  optional float discount = 12;
+
+  // Either of them.
+  oneof payment {
+    uint64 cash = 13;
+    State check = 14;
+    Order other = 15;
+    fixed32 coins = 16;
+  }
+}
+
+message Empty {}
+
+enum State {
+  UNKNOWN = 0;
+  DONE = 1;
+}

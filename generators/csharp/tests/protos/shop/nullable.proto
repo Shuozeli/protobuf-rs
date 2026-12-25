@@ -1,0 +1,38 @@
+edition = "2026";
+
+package shop;
+
+import "google/protobuf/wrappers.proto";
+import option "google/protobuf/c_sharp_features.proto";
+
+option features.(pb.csharp).nullable_reference_types = true;
+
+message Nullable {
+  string name = 1;
+  string implicit_name = 2 [features.field_presence = IMPLICIT];
+  bytes data = 3;
+  int32 number = 4;
+  Nullable next = 5;
+  Nullable delimited = 6 [features.message_encoding = DELIMITED];
+  repeated string names = 7;
+  repeated google.protobuf.StringValue wrapped_names = 8;
+  google.protobuf.StringValue wrapped_name = 9;
+  google.protobuf.BoolValue wrapped_flag = 10;
+  map<int32, google.protobuf.BytesValue> wrapped_by_number = 11;
+
+  oneof choice {
+    string chosen_name = 12;
+    Nullable chosen_message = 13;
+    google.protobuf.BytesValue chosen_bytes = 14;
+    google.protobuf.FloatValue chosen_ratio = 15;
+  }
+
+  extensions 100 to max;
+}
+
+extend Nullable {
+  string extra = 100;
+  Nullable extra_message = 101;
+  google.protobuf.StringValue extra_wrapped = 102;
+  repeated google.protobuf.Int32Value extra_wrapped_numbers = 103;
+}

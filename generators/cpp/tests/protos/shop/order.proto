@@ -1,0 +1,66 @@
+syntax = "proto2";
+
+package shop.orders;
+
+import public "shop/item.proto";
+
+option cc_generic_services = true;
+option cc_enable_arenas = true;
+
+enum Priority {
+  option allow_alias = true;
+
+  PRIORITY_NORMAL = 0;
+  PRIORITY_DEFAULT = 0;
+  PRIORITY_LOW = -1;
+  PRIORITY_HIGH = 1000;
+}
+
+// One order of a customer.
+message Order {
+  message Address {
+    required string street = 1;
+    optional string city = 2 [default = "Berlin \"Mitte\"\n"];
+  }
+
+  enum State {
+    OPEN = 1;
+    PAID = 2;
+    SENT = 3;
+  }
+
+  repeated items.Item items = 3;
+  optional State state = 4 [default = PAID];
+  map<string, items.Item> gifts = 5;
+  map<int32, Priority> history = 6;
+  oneof payment {
+    string card = 7;
+    bytes token = 8 [ctype = CORD];
+    Address invoice = 11;
+  }
+  repeated sint32 class = 12 [packed = true, deprecated = true];
+  repeated group Details = 14 {
+    optional float weight = 1 [default = -inf];
+  }
+  repeated Priority priorities = 16;
+  reserved 20 to 30;
+  extensions 100 to max;
+}
+
+message Batch {
+  extend Order {
+    optional Batch batch = 100;
+  }
+}
+
+extend Order {
+  optional string comment = 101 [default = "none"];
+  repeated Priority old_priorities = 102;
+}
+
+service Orders {
+  rpc Place(Order) returns (items.Item);
+  rpc Cancel(Order) returns (Order) {
+    option deprecated = true;
+  }
+}

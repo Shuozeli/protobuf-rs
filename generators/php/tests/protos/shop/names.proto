@@ -1,0 +1,18 @@
+edition = "2026";
+
+package shop;
+
+import option "google/protobuf/json_enumvalue_options.proto";
+
+message Outer {
+  enum Inner {
+    INNER_ZERO = 0 [(pb.enumvalue.json).string = "zero"];
+    INNER_ONE = 1;
+  }
+  Inner inner = 1;
+}
+
+enum Named {
+  NAMED_A = 0;
+  NAMED_B = 1 [(pb.enumvalue.json).string = "b$\"\n"];
+}

@@ -1,0 +1,76 @@
+syntax = "proto2";
+
+package google.protobuf;
+
+import public "base-types.proto";
+
+message FeatureSet {
+  enum FieldPresence {
+    FIELD_PRESENCE_UNKNOWN = 0;
+    EXPLICIT = 1;
+    IMPLICIT = 2;
+    LEGACY_REQUIRED = 3;
+  }
+
+  enum EnumType {
+    ENUM_TYPE_UNKNOWN = 0;
+    OPEN = 1;
+    CLOSED = 2;
+  }
+
+  enum EnforceNamingStyle {
+    ENFORCE_NAMING_STYLE_UNKNOWN = 0;
+    STYLE2024 = 1;
+    STYLE_LEGACY = 2;
+  }
+
+  optional FieldPresence field_presence = 1;
+  optional EnumType enum_type = 2;
+  optional EnforceNamingStyle enforce_naming_style = 7 [retention = RETENTION_SOURCE];
+
+  extensions 1000 to 9994;
+  extensions 10000;
+}
+
+enum Level {
+  option deprecated = true;
+
+  LOW = -1 [deprecated = true];
+  HIGH = 7;
+}
+
+message Defaults {
+  option deprecated = true;
+
+  message Nested {
+    optional Defaults parent = 1;
+    optional base.Outer.Base base = 2;
+  }
+
+  extend FeatureSet {
+    optional Nested nested = 10000;
+  }
+
+  required int32 number = 1 [default = -5];
+  optional uint64 big = 2 [default = 18446744073709551615, json_name = "large"];
+  optional int64 small = 3;
+  optional uint32 unsigned = 4 [deprecated = true];
+  optional double infinite = 5 [default = inf];
+  optional float negative = 6 [default = -inf];
+  optional float not_a_number = 7 [default = nan];
+  optional double tenth = 8 [default = 0.1];
+  optional float third = 9 [default = 0.333333343];
+  optional bool is_set = 10 [default = true];
+  optional string text = 11 [default = "a\"\n\303\244"];
+  optional bytes data = 12 [default = "\000\377"];
+  optional Level level = 13 [default = HIGH];
+  repeated Level levels = 14 [packed = true];
+  oneof choice {
+    string one = 15;
+    Nested two = 16;
+  }
+}
+
+extend FeatureSet {
+  optional string lambda = 1000;
+}

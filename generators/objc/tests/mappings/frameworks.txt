@@ -1,0 +1,2 @@
+FirstKit: features.proto
+SecondKit: dir/imported_types.proto, unused.proto

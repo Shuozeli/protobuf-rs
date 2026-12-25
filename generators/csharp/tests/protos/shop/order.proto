@@ -1,0 +1,92 @@
+syntax = "proto2";
+
+package shop;
+
+import "google/protobuf/wrappers.proto";
+import "shop/plain.proto";
+
+option csharp_namespace = "Example.Shop";
+
+// How an order is paid.
+//
+// Two values stand for the same.
+enum PaymentKind {
+  option allow_alias = true;
+  PAYMENT_KIND_UNKNOWN = 0;
+  // Cash & <coins> */ or /* notes.
+  PAYMENT_KIND_CASH = 1 [deprecated = true];
+  CASH = 1;
+  PAYMENT_KIND_3D = 3;
+}
+
+// An order.
+message Order {
+  option deprecated = true;
+
+  required int64 id = 1;
+  optional string name = 2 [default = "caf\303\251 \"x\""];
+  optional bytes data = 3 [default = "\001\377"];
+  optional double weight = 4 [default = 1234567.5];
+  optional float ratio = 5 [default = -inf];
+  optional double no_ratio = 6 [default = nan];
+  optional uint64 number = 7 [default = 18446744073709551615];
+  optional bool is_open = 8 [default = true, deprecated = true];
+  optional PaymentKind kind = 9 [default = CASH];
+  repeated sint32 packed_numbers = 10 [packed = true];
+  repeated fixed64 numbers = 11;
+  repeated string tags = 12;
+  repeated Item items = 13;
+  repeated PaymentKind kinds = 14;
+  optional group Extra = 15 {
+    optional int32 value = 1;
+  }
+  repeated group Note = 16 {
+    optional string text = 1;
+  }
+  map<string, Item> items_by_name = 17;
+  map<int32, PaymentKind> kinds_by_number = 18;
+  optional Address address = 19;
+
+  // The one who gets it.
+  oneof receiver {
+    // By name.
+    string receiver_name = 20;
+    Address receiver_address = 21;
+    PaymentKind receiver_kind = 22;
+    google.protobuf.Int32Value receiver_code = 23;
+    float receiver_ratio = 24;
+    group Pickup = 25 {
+      optional bool today = 1;
+    }
+  }
+
+  // Names that are not valid in C#.
+  optional int32 order = 30;
+  optional int32 descriptor = 31;
+  optional int32 _2nd_value = 32;
+
+  extensions 100 to 199;
+
+  message Item {
+    optional int32 count = 1;
+    enum State {
+      STATE_NEW = 0;
+      STATE_SOLD = -1;
+    }
+    optional State state = 2;
+    extend Order {
+      optional Item main_item = 100;
+    }
+  }
+}
+
+extend Order {
+  // A discount.
+  optional int32 discount = 101 [default = 5];
+  repeated PaymentKind other_kinds = 102;
+  repeated sfixed32 codes = 103 [packed = true];
+  optional google.protobuf.StringValue comment = 104;
+  optional group Wrapping = 105 {
+    optional string color = 1;
+  }
+}

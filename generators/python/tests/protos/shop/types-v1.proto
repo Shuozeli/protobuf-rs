@@ -1,0 +1,17 @@
+syntax = "proto2";
+
+package shop.types;
+
+enum Color {
+  RED = 0;
+  GREEN = 1;
+}
+
+message Money {
+  optional int64 amount = 1;
+  extensions 100 to 199;
+}
+
+extend Money {
+  optional string note = 100;
+}

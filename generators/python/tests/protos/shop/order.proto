@@ -1,0 +1,98 @@
+syntax = "proto2";
+
+package shop;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/cpp_features.proto";
+import "google/protobuf/descriptor.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "shop/import/all.proto";
+
+option java_package = "com.example.shop";
+option py_generic_services = true;
+
+extend google.protobuf.FieldOptions {
+  optional string label = 50001;
+  optional string only_in_source = 50002 [retention = RETENTION_SOURCE];
+}
+
+extend google.protobuf.EnumValueOptions {
+  optional bytes code = 50001;
+}
+
+extend google.protobuf.OneofOptions {
+  optional int32 weight = 50001;
+}
+
+extend google.protobuf.MethodOptions {
+  optional bool is_slow = 50001;
+}
+
+enum Status {
+  option allow_alias = true;
+
+  UNKNOWN = 0 [(code) = "\001a'\"\n\377"];
+  OPEN = 1 [deprecated = true];
+  STARTED = 1;
+}
+
+message Order {
+  option deprecated = true;
+
+  message Item {
+    // Has the same name as the message around it.
+    message Order {}
+
+    optional Order order = 1;
+    repeated .shop.types.Money prices = 2;
+  }
+
+  message Status {}
+
+  enum Kind {
+    SMALL = 0;
+    LARGE = 1;
+  }
+
+  extend .shop.types.Money {
+    optional Order order = 101 [(label) = "extension"];
+  }
+
+  extensions 1000 to max;
+
+  required string self = 1 [(label) = "a", (only_in_source) = "b"];
+  optional string self_ = 2 [(only_in_source) = "b"];
+  optional int32 from = 3 [json_name = "sender"];
+  optional bytes data = 4 [default = "\000x"];
+  optional .shop.types.Color color = 5;
+  repeated Kind kinds = 6;
+  repeated double weights = 7 [packed = true];
+  map<string, Item> items = 8;
+  map<int32, Kind> kind_by_number = 9;
+  map<bool, google.protobuf.Timestamp> times = 10;
+  optional google.protobuf.Duration delay = 11;
+  repeated google.protobuf.Any details = 12;
+  oneof payment {
+    option (weight) = 3;
+
+    float cash = 13;
+    Item voucher = 14;
+  }
+  repeated group Line = 15 {
+    optional bool is_free = 1;
+  }
+}
+
+message Single {
+  optional uint64 value = 1;
+}
+
+service Orders {
+  option deprecated = true;
+
+  rpc Get(Single) returns (Order);
+  rpc List(Single) returns (stream Order) {
+    option (is_slow) = true;
+  }
+}

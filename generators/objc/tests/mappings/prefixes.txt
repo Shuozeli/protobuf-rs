@@ -1,0 +1,3 @@
+# Prefixes of packages.
+test.objc_names = "MAP"
+test.other=OTH # A comment.

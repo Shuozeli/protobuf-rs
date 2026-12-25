@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package shop;
+
+import "google/protobuf/any.proto";
+
+message Small {
+  int32 id = 1;
+  optional string name = 2;
+  repeated Small children = 3;
+  google.protobuf.Any extra = 4;
+}

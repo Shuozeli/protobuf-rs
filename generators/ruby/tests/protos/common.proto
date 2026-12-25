@@ -1,0 +1,26 @@
+syntax = "proto2";
+
+package common_types.v1;
+
+message value {
+  message _Hidden {}
+
+  enum lower_case {
+    option allow_alias = true;
+    option deprecated = true;
+
+    first = 0;
+    // Has the same number.
+    SECOND = 0;
+    THIRD = 1 [deprecated = true];
+    _FOURTH = -1;
+  }
+
+  extensions 100 to max;
+
+  required int32 number = 1;
+  optional lower_case kind = 2 [default = THIRD];
+  optional group Part = 3 {
+    optional _Hidden hidden = 1;
+  }
+}

@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+import public "shop/item.proto";
+
+enum Status {
+  STATUS_OPEN = 0;
+  STATUS_SENT = 300;
+}
+
+message Order {
+  shop.Item item = 1;
+  optional Status status = 2;
+  repeated string has_item = 3;
+}

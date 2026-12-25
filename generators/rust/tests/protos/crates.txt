@@ -1,0 +1,3 @@
+shop-items
+1
+shop/item.proto

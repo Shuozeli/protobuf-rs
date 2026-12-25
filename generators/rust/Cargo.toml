@@ -1,0 +1,10 @@
+[package]
+name = "protoc-rs-rust-generator"
+version = "0.1.0"
+edition = "2021"
+description = "Generates the same Rust code as protoc"
+
+[dependencies]
+protoc-rs-schema = { path = "../../schema" }
+protoc-rs-analyzer = { path = "../../analyzer" }
+protoc-rs-generator = { path = "../../generator" }

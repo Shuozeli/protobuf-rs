@@ -1,0 +1,10 @@
+[package]
+name = "protoc-rs-java-generator"
+version = "0.1.0"
+edition = "2021"
+description = "Generates the same Java code as protoc"
+
+[dependencies]
+protoc-rs-schema = { path = "../../schema" }
+protoc-rs-analyzer = { path = "../../analyzer" }
+protoc-rs-generator = { path = "../../generator" }

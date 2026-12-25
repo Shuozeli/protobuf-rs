@@ -1,0 +1,10 @@
+[package]
+name = "protoc-rs-generator"
+version = "0.1.0"
+edition = "2021"
+description = "What the code generators of the Protobuf compiler share"
+
+[dependencies]
+protoc-rs-schema = { path = "../schema" }
+protoc-rs-parser = { path = "../parser" }
+protoc-rs-analyzer = { path = "../analyzer" }

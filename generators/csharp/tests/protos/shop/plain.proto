@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package shop;
+
+import "google/protobuf/wrappers.proto";
+
+/* An address
+ * with lines. */
+message Address {
+  string street = 1;
+  optional int32 number = 2;
+  optional string floor = 3;
+  double latitude = 4;
+  bytes key = 5;
+  Kind kind = 6;
+  google.protobuf.DoubleValue height = 7;
+  google.protobuf.BytesValue note = 8;
+  repeated google.protobuf.StringValue names = 9;
+  map<string, google.protobuf.Int64Value> counts = 10;
+  bool is_open = 11;
+
+  enum Kind {
+    KIND_HOME = 0;
+    KIND_WORK = 1;
+  }
+}
+
+message Empty {}

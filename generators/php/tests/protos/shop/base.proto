@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package shop.list;
+
+import "google/protobuf/descriptor.proto";
+
+extend google.protobuf.FieldOptions {
+  optional string label = 50001;
+  Money limit = 50002;
+}
+
+// Kinds of things.
+enum Kind {
+  option allow_alias = true;
+  option deprecated = true;
+  KIND_UNKNOWN = 0;
+  // The class, not @deprecated */ yet.
+  CLASS = 1;
+  KIND_OLD = 1 [deprecated = true];
+  NULL = -2;
+}
+
+message Money {
+  int64 units = 1;
+}

@@ -1,0 +1,39 @@
+// Kinds of fields without presence.
+syntax = "proto3";
+
+package shop;
+
+option java_package = "com.example.shop";
+option java_generic_services = true;
+
+import "legacy.proto";
+
+// An item. The end */ of a comment and <tags> & signs are escaped.
+message Item {
+  // Its name.
+  string name = 1;
+  repeated int32 sizes = 2;
+  map<string, Color> colors = 3;
+  optional double price = 4 [deprecated = true];
+  oneof origin {
+    string town = 5;
+    example.old.Record record = 6;
+  }
+  repeated Item parts = 7 [(example.old.note) = "nested"];
+  //
+  Color main_color = 8;
+  bytes class = 9;
+}
+
+enum Color {
+  COLOR_UNKNOWN = 0;
+  RED = 1;
+  // The same color.
+  CRIMSON = 1 [deprecated = true];
+  option allow_alias = true;
+}
+
+service Shop {
+  // Finds an item.
+  rpc Find(Item) returns (example.old.Record);
+}

@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package test.other;
+
+option deprecated = true;
+
+message Imported {
+  int32 implicit = 1;
+  optional int32 explicit = 2;
+  ImportedEnum mode = 3;
+  repeated int32 numbers = 4;
+  bool is_set = 5;
+  map<string, ImportedEnum> modes = 6;
+}
+
+enum ImportedEnum {
+  IMPORTED_ENUM_UNSPECIFIED = 0;
+  IMPORTED_ENUM_A = 1;
+}
+
+// Only in the header.
+message Empty {}

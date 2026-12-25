@@ -1,0 +1,10 @@
+[package]
+name = "protoc-rs-cpp-generator"
+version = "0.1.0"
+edition = "2021"
+description = "Generates the same C++ code as protoc"
+
+[dependencies]
+protoc-rs-schema = { path = "../../schema" }
+protoc-rs-analyzer = { path = "../../analyzer" }
+protoc-rs-generator = { path = "../../generator" }

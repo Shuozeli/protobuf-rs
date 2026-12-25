@@ -1,0 +1,2 @@
+com/example/shop/ShopOuterClassKt.proto.kt
+com/example/shop/ItemKt.kt

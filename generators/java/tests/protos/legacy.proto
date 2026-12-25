@@ -1,0 +1,30 @@
+syntax = "proto2";
+
+package example.old;
+
+import "google/protobuf/descriptor.proto";
+
+option java_multiple_files = true;
+option java_outer_classname = "OldFile";
+
+extend google.protobuf.FieldOptions {
+  optional string note = 50000;
+}
+
+message Record {
+  required int64 id = 1 [default = -5];
+  optional group Part = 2 {
+    optional bytes data = 1 [default = "a\001\"b"];
+  }
+  repeated Level levels = 3 [packed = true];
+  extensions 100 to 199;
+
+  extend Record {
+    repeated Record related = 100;
+  }
+
+  enum Level {
+    LOW = 1;
+    HIGH = -2;
+  }
+}

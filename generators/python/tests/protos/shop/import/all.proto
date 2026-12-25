@@ -1,0 +1,5 @@
+syntax = "proto3";
+
+package shop.all;
+
+import public "shop/types-v1.proto";

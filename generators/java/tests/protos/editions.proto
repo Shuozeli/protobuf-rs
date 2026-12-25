@@ -1,0 +1,19 @@
+edition = "2024";
+
+package example.editions;
+
+import option "google/protobuf/java_features.proto";
+
+message Outer {
+  option features.(pb.java).nest_in_file_class = YES;
+
+  int32 count = 1 [features.field_presence = IMPLICIT];
+  string text = 2;
+}
+
+enum Big {
+  option features.(pb.java).large_enum = true;
+
+  BIG_UNKNOWN = 0;
+  BIG_ONE = 1;
+}

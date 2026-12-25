@@ -1,0 +1,108 @@
+// Detached comment.
+
+syntax = "proto2";
+
+package test.objc_names;
+
+import "dir/imported_types.proto";
+import "google/protobuf/descriptor.proto";
+import public "google/protobuf/timestamp.proto";
+
+option objc_class_prefix = "TST";
+
+// An enum with @markers and /* nested */ comments.
+enum Color {
+  COLOR_RED = 0; // trailing
+  // Several
+  //   lines.
+  COLOR_DARK_BLUE = -2147483648 [deprecated = true];
+  colorOther = 7;
+}
+
+enum Aliases {
+  option allow_alias = true;
+  FOO_BAR = 1;
+  FooBar = 1;
+  OTHER = 1;
+}
+
+// A message.
+message Everything {
+  extensions 200 to 210, 100 to 199, 300 to max;
+
+  // Comment of a field.
+  required int32 id = 3;
+  optional int32 lowest = 1 [default = -2147483648];
+  optional int64 lowest_long = 2 [default = -9223372036854775808];
+  optional uint32 unsigned_value = 4 [default = 5];
+  optional uint64 big = 5 [default = 6];
+  optional float ratio = 6 [default = 1.5];
+  optional double infinite = 7 [default = inf];
+  optional float exact = 8 [default = 2];
+  optional bool flag = 9 [default = true];
+  optional string text = 10 [default = "a\"b??\n\303\251"];
+  optional bytes raw = 11 [default = "\001x"];
+  optional Color color = 12 [default = COLOR_DARK_BLUE];
+  repeated sint32 packed_numbers = 13 [packed = true];
+  repeated string names = 14;
+  repeated Color colors = 15;
+  repeated Everything children = 16;
+  optional bool plain_flag = 17;
+  optional group HTTPGroup = 18 {
+    optional string new_value = 1;
+  }
+  repeated group Items = 19 {
+    optional bytes init_data = 1;
+    repeated fixed64 init_list = 2;
+  }
+  optional string description = 20;
+  optional int32 some_array = 21;
+  optional int32 URL2http = 22 [deprecated = true];
+  optional test.other.Imported imported = 23;
+  optional test.other.ImportedEnum imported_enum = 24;
+  optional google.protobuf.Timestamp time = 25;
+
+  // Comment of a oneof.
+  oneof first_choice {
+    string choice_text = 30;
+    bool choice_flag = 31;
+    // Comment in a oneof.
+    Nested choice_nested = 32;
+  }
+  oneof second {
+    double choice_number = 33;
+  }
+
+  message Nested {
+    option deprecated = true;
+    enum Size {
+      SMALL = 0;
+    }
+    optional Size size = 1;
+    extend Everything {
+      optional Nested nested_extension = 100;
+    }
+  }
+
+  map<string, string> strings = 40;
+  map<int32, Color> color_map = 41;
+  map<uint64, Nested> nested_map = 42;
+  map<bool, bytes> data_map = 43;
+  map<fixed32, double> number_map = 44;
+}
+
+message SetHolder {
+  option message_set_wire_format = true;
+  extensions 4 to max;
+}
+
+extend Everything {
+  // Comment of an extension.
+  optional int32 new_number = 101 [default = 9];
+  repeated Color color_list = 102 [packed = true];
+  repeated string string_list = 103 [deprecated = true];
+}
+
+extend google.protobuf.FieldOptions {
+  optional string custom_option = 50000;
+}

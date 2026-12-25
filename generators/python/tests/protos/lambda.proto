@@ -1,0 +1,23 @@
+edition = "2023";
+
+import "shop/import/all.proto";
+
+option features.field_presence = IMPLICIT;
+
+message None {
+  message pass {
+    int32 number = 1;
+  }
+
+  pass inner = 1;
+  pass is = 2;
+}
+
+message Later {
+  None first = 1;
+  None.pass second = 2;
+}
+
+extend shop.types.Money {
+  Later global = 102 [deprecated = true];
+}

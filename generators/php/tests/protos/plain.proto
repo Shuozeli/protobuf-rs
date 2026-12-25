@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+import "shop/base.proto";
+
+message Plain {
+  shop.list.Money money = 1;
+  optional int32 count = 2;
+  required_name name = 3;
+
+  message required_name {}
+}
+
+message Function {
+  message Trait {}
+}

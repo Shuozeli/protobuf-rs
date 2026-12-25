@@ -1,0 +1,54 @@
+edition = "2023";
+
+package shop;
+
+import public "shop/base.proto";
+import "google/protobuf/any.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/wrappers.proto";
+
+option php_class_prefix = "Pre";
+option php_namespace = "Example\\Shop";
+option php_metadata_namespace = "Example\\Meta";
+
+/* A catalog
+/ of things. */
+message Catalog {
+  option deprecated = true;
+
+  // The number.
+  //
+  // It is unique.
+  int64 id = 1 [default = -5];
+  uint64 count = 2;
+  string name = 3 [default = "it's\n", json_name = "n\"ame"];
+  bytes data = 4 [deprecated = true];
+  float ratio = 5 [default = 1234567.5];
+  double weight = 6 [default = inf];
+  bool is_open = 7 [default = true, deprecated = true];
+  list.Kind kind = 8 [default = NULL];
+  int32 plain = 9 [features.field_presence = IMPLICIT, deprecated = true];
+  repeated int64 numbers = 10 [deprecated = true, features.repeated_field_encoding = EXPANDED];
+  repeated list.Kind kinds = 11;
+  repeated Entry entries = 12;
+  map<string, Entry> entries_by_name = 13;
+  map<int32, list.Kind> kinds_by_number = 14;
+  google.protobuf.Any any = 15;  // Anything.
+  google.protobuf.Int64Value size = 16 [deprecated = true];
+  string cord = 17 [ctype = CORD, (list.label) = "a\"b", (list.limit) = { units: 5 }];
+
+  oneof choice {
+    string text = 20;
+    Entry entry = 21 [deprecated = true];
+    google.protobuf.StringValue wrapped = 22;
+  }
+
+  message Entry {
+    fixed32 value = 1;
+    google.protobuf.Empty empty = 2;
+    enum Class {
+      CLASS_NONE = 0;
+    }
+    Class class = 3;
+  }
+}

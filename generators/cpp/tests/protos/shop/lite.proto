@@ -1,0 +1,21 @@
+syntax = "proto2";
+
+package shop.lite;
+
+option optimize_for = LITE_RUNTIME;
+
+enum Kind {
+  FIRST = 1;
+  SECOND = 2;
+}
+
+message Small {
+  extensions 10;
+
+  optional Kind kind = 1;
+  map<int32, bytes> parts = 2;
+}
+
+extend Small {
+  optional Kind other_kind = 10;
+}

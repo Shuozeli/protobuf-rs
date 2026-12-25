@@ -1,0 +1,24 @@
+syntax = "proto2";
+
+package google.protobuf;
+
+message Outer {
+  required Kind kind = 1;
+  repeated Outer outers = 2;
+  map<string, Kind> kinds = 3;
+  oneof choice {
+    Empty empty = 4;
+  }
+
+  enum Kind {
+    KIND_NONE = 0;
+    CLASS = 1;
+  }
+  message Empty {
+    message Nested {}
+  }
+}
+
+enum State {
+  STATE_ON = 1;
+}

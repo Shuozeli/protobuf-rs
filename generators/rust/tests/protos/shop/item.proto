@@ -1,0 +1,26 @@
+edition = "2023";
+
+package shop;
+
+// Refers to itself through a map, so that its tables are linked together.
+message Item {
+  enum Kind {
+    KIND_UNKNOWN = 0;
+    KIND_TOY = 1;
+    KIND_GAME = 1;
+    KIND_2D = -2;
+    option allow_alias = true;
+    option features.enum_type = CLOSED;
+  }
+
+  string name = 1 [default = "\"new\"\n"];
+  Kind kind = 2;
+  bytes picture = 3 [ctype = CORD];
+  map<string, Item> parts = 4;
+  repeated Kind other_kinds = 5;
+  double weight = 6 [default = inf];
+  oneof type {
+    int64 code = 7;
+    Item set = 8;
+  }
+}
