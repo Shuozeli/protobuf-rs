@@ -1,18 +1,21 @@
+<!-- agent-updated: 2026-12-25T00:50:35Z -->
 # Runtime Architecture
 
 ## Overview
 
-protobuf-rs has a dual-backend architecture: the original **prost backend** (`--rust_out`) and the new **runtime backend** (`--runtime_out`). The runtime backend owns the entire stack -- wire format, message traits, type-safe enums, zero-copy views, and serialization -- instead of depending on prost.
+protobuf-rs has two Rust backends of its own, next to the generators that `protoc` has too (see [protoc-compatibility.md](protoc-compatibility.md)): the original **prost backend** (`--prost_out`) and the **runtime backend** (`--runtime_out`). The runtime backend owns the entire stack -- wire format, message traits, type-safe enums, zero-copy views, and serialization -- instead of depending on prost.
 
 ## Crate Map
 
 ```
 protobuf-rs workspace
 ├── schema/          # IR types (FieldDescriptorProto, etc.) -- shared by both backends
-├── parser/          # Hand-written recursive descent .proto parser
+├── parser/          # Tokenizer and parser, ported from protoc
 ├── analyzer/        # Import resolution, type resolution, validation, WKT embedding
-├── codegen/         # Code generation
-│   ├── rust_gen.rs           # Prost-compatible backend (--rust_out)
+├── generator/       # What the ported protoc generators share
+├── generators/      # The generators of protoc, one crate per language
+├── codegen/         # The other generators
+│   ├── rust_gen.rs           # Prost-compatible backend (--prost_out)
 │   ├── rust_gen_runtime.rs   # Runtime backend (--runtime_out)
 │   └── features.rs           # Editions feature resolution (proto2/proto3 as presets)
 ├── compiler/        # CLI binary (protoc-rs)
@@ -133,4 +136,3 @@ Benchmark results (from `cargo bench -p protoc-rs-runtime`):
 - 6 compile-check integration tests (generates code, compiles in temp project)
 - 4 end-to-end tests (parse proto -> generate -> compile -> encode -> decode -> verify)
 - 4 fuzz targets (decode, encode-decode roundtrip, varint, JSON enum)
-- All existing 670+ parser/analyzer/compiler tests continue passing

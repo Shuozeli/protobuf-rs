@@ -1,3 +1,4 @@
+<!-- agent-updated: 2026-12-25T00:50:35Z -->
 # Runtime Roadmap
 
 ## Completed (Phases 1-5)
@@ -42,7 +43,7 @@
 - [x] Fully-qualified `Result`/`Ok`/`Err` in generated code (prevents `google.protobuf.Result`-style collisions)
 - [x] Deterministic map encoding (`BTreeMap` instead of `HashMap`)
 - [x] Proto2 custom default values (`[default = 42]`)
-- [x] `protoc-rs-build` crate (build.rs helper for compile-time codegen)
+- `protoc-rs-build` crate (build.rs helper for compile-time codegen): built, later removed
 - [x] Extension support (ExtensionDescriptor + MessageExtensionDescriptor with typed accessors)
 - [x] gRPC service generation (server traits + client stubs with runtime Message types)
 
@@ -99,7 +100,7 @@
 
 ## Phase 7: Polish
 
-#### build.rs helper crate
+#### build.rs helper crate (removed)
 - **What**: `protoc-rs-build` crate for compile-time code generation from `build.rs`.
 - **Why**: Standard pattern for protobuf in Rust (like `prost-build`).
 - **How**: Wraps `protoc_rs_analyzer::analyze_files` + `protoc_rs_codegen::generate_rust_runtime`.

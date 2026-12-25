@@ -1,3 +1,4 @@
+<!-- agent-updated: 2026-12-25T00:50:35Z -->
 # Code Quality Findings
 
 Last updated: 2026-03-26 (Phase 3 fixes applied)
@@ -67,7 +68,7 @@ Last updated: 2026-03-26 (Phase 3 fixes applied)
 - **Status:** Skipped -- harmless, no functional impact.
 
 ### L2. Duplicate varint/tag encoding across crates
-- **Location:** `compiler/src/descriptor_set.rs:20-34` and `proto-gen/src/data_gen.rs:166-182`
+- **Location:** `schema/src/wire.rs` and `proto-gen/src/data_gen.rs:166-182`
 - **Problem:** Identical varint and tag encoding logic implemented independently. Not trivially consolidatable because `proto-gen` deliberately does not depend on `schema`.
 - **Status:** Skipped -- accepted as cost of crate independence.
 
