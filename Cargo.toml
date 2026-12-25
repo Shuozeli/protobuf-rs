@@ -21,6 +21,7 @@ members = [
     "test-utils",
     "proto-gen",
     "conformance",
+    "conformance-testee",
     "wasm-api",
     "runtime",
     "wkt",

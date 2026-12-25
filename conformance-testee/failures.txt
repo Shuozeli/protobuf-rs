@@ -1,0 +1,5 @@
+# Tests of the official suite that the runtime does not pass.
+
+# Extensions are kept as unknown fields, so their values are only checked when
+# they are read.
+Recommended.Editions.ProtobufInput.RejectInvalidUtf8.String.Extension # Should have failed to parse, but didn't.
